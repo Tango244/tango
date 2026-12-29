@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>穴埋め暗記</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="穴埋め暗記">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADJElEQVR4Xu3dsXHUUABFUZmhCgLIoAI6IaYEciLsiJwSiOmECgjphECJh7E8eivPk750Tm7PX+3ba49XLHdv3r6f4CmvXBaWGAfGQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIvc6/5GXcf//xMt/oGu6/fuk/0Lv+f+NlFjcrT6T9O4dlbFG+etVxlB/bKTWvYW8czUd1brUr2RsHwymNozb2i+hcz9I4GJFxsMg4MA5yyoFykFMOlIOccqAc5ErlKN+IcHqd61kaByPqjaMz9iuoXcneOKap96hOrLaMaeqOwz42ai5jmva4wXjWuSPhNMqzmO1w9zmjqP7OwViMg0XGgXGQUw6Ug5xyoBzklAPlIKccKAe53T4T7OO3P/lpt/r98GHLt9jxneSrvCu7yyweu2EiO87isfJE2r9z7L6MaYrPcJBl9G+CqY7jCMuYrT/JcZYxa56nN471z0fHmvM0n4n1aqfqjYPhlMax5mXa9/ypai/QG3TOVhoHIzIOFhkHxkFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgVyrHDbdtFjx/qvINm5HO2UrjYES9cRwtHmvO03mBpmqn6o1jmlY9Hx1rljGrPRMrNc9THcdB9rF+GUfbR3MZe37U5C53laaz+E/nzs0nlWcx8zmkLGr/WGEgxoFykFMOlIOccqAc5JQD5SCnHCgHOeVg0T6fQ/ru5yfPServ51/pl2zUflfWLDZqTqT6Y8Uytmtew944mo/q3GpXsjcOhlMaR23sF9G5nqVxMCLjYJFxYBzkSuVo/unmCjrXszQORtQbR2fsV1C7kr1xTFPvUZ1YbRm7/XPIzt9wTqY5i1n7XVkGUv2xwliMg0XGgXGQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIPcP2PPgxFFXPkmAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADJElEQVR4Xu3dsXHUUABFUZmhCgLIoAI6IaYEciLsiJwSiOmECgjphECJh7E8eivPk750Tm7PX+3ba49XLHdv3r6f4CmvXBaWGAfGQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIvc6/5GXcf//xMt/oGu6/fuk/0Lv+f+NlFjcrT6T9O4dlbFG+etVxlB/bKTWvYW8czUd1brUr2RsHwymNozb2i+hcz9I4GJFxsMg4MA5yyoFykFMOlIOccqAc5ErlKN+IcHqd61kaByPqjaMz9iuoXcneOKap96hOrLaMaeqOwz42ai5jmva4wXjWuSPhNMqzmO1w9zmjqP7OwViMg0XGgXGQUw6Ug5xyoBzklAPlIKccKAe53T4T7OO3P/lpt/r98GHLt9jxneSrvCu7yyweu2EiO87isfJE2r9z7L6MaYrPcJBl9G+CqY7jCMuYrT/JcZYxa56nN471z0fHmvM0n4n1aqfqjYPhlMax5mXa9/ypai/QG3TOVhoHIzIOFhkHxkFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgVyrHDbdtFjx/qvINm5HO2UrjYES9cRwtHmvO03mBpmqn6o1jmlY9Hx1rljGrPRMrNc9THcdB9rF+GUfbR3MZe37U5C53laaz+E/nzs0nlWcx8zmkLGr/WGEgxoFykFMOlIOccqAc5JQD5SCnHCgHOeVg0T6fQ/ru5yfPServ51/pl2zUflfWLDZqTqT6Y8Uytmtew944mo/q3GpXsjcOhlMaR23sF9G5nqVxMCLjYJFxYBzkSuVo/unmCjrXszQORtQbR2fsV1C7kr1xTFPvUZ1YbRm7/XPIzt9wTqY5i1n7XVkGUv2xwliMg0XGgXGQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIPcP2PPgxFFXPkmAAAAAElFTkSuQmCC">
+<style>
+  :root{--bg:#0f1115;--card:#1a1e26;--card2:#222835;--ink:#e8ecf3;--sub:#9aa5b8;
+    --line:#2b3240;--accent:#4f9dff;--good:#39c07a;--bad:#ff6b6b;--warn:#ffcf5c;
+    --A:#ff6b6b;--B:#ffcf5c;--C:#8a93a6;--blank:#2d3a52;--blankb:#4f9dff;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    font-size:16px;line-height:1.6;overscroll-behavior:none;}
+  #app{max-width:560px;margin:0 auto;padding:0 16px 120px;min-height:100vh;}
+  .topbar{position:sticky;top:0;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);
+    padding:14px 0 10px;z-index:10;border-bottom:1px solid var(--line);}
+  .stats{display:flex;gap:8px;}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;}
+  .stat .v{font-size:20px;font-weight:700;line-height:1.1;}
+  .stat .l{font-size:10px;color:var(--sub);margin-top:2px;}
+  .stat .v.score{color:var(--accent);}.stat .v.streak{color:var(--warn);}
+  h1{font-size:17px;margin:16px 0 8px;font-weight:700;}
+  .hint{color:var(--sub);font-size:13px;margin:4px 0 14px;}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:17px;
+    font-weight:700;color:#fff;background:var(--accent);margin:10px 0;cursor:pointer;transition:transform .08s;}
+  .btn:active{transform:scale(.98);}
+  .btn.sub{background:var(--card2);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:13px;}
+  .btn.good{background:var(--good);}.btn.bad{background:var(--bad);}
+  .btn.rec{background:var(--good);}.btn.stop{background:var(--bad);}
+  .btn.sm{width:auto;padding:8px 16px;margin:0;font-size:14px;display:inline-block;}
+  .koma-list .item{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;margin:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;color:#0f1115;}
+  .badge.A{background:var(--A);}.badge.B{background:var(--B);}.badge.C{background:var(--C);}
+  .item .mid{flex:1;}.item .nm{font-weight:700;font-size:15px;}
+  .item .pg{font-size:11px;color:var(--sub);margin-top:3px;}
+  .bar{height:5px;background:var(--line);border-radius:3px;margin-top:7px;overflow:hidden;}
+  .bar>i{display:block;height:100%;background:var(--good);}
+  .group-tag{display:inline-block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:14px 0;}
+  .q{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--sub);}
+  .body{font-size:17px;line-height:2.1;}
+  .blank{display:inline-block;background:var(--blank);border-bottom:2px solid var(--blankb);
+    border-radius:6px;padding:1px 10px;margin:0 2px;cursor:pointer;color:transparent;min-width:40px;
+    text-align:center;position:relative;transition:all .15s;}
+  .blank.hint{color:var(--sub);}
+  .blank.shown{background:transparent;border-bottom:2px solid var(--good);color:var(--good);cursor:default;font-weight:700;}
+  .blank .lv{position:absolute;top:-8px;right:-6px;font-size:9px;background:var(--card2);
+    border:1px solid var(--line);border-radius:6px;padding:0 4px;color:var(--sub);}
+  .meta{display:flex;justify-content:space-between;color:var(--sub);font-size:12px;margin:16px 2px 0;}
+  .grade{display:flex;gap:10px;margin-top:8px;}.grade .btn{margin:0;}
+  .allrevealed{text-align:center;color:var(--sub);font-size:13px;margin:10px 0;}
+  .judge-q{text-align:center;font-size:15px;font-weight:700;margin:14px 0 8px;}
+  .judge-q b{color:var(--accent);}
+  #judgerow.active{position:sticky;bottom:12px;z-index:20;background:var(--card);
+    border:1px solid var(--blankb);border-radius:16px;padding:12px 14px 14px;margin:14px 0;
+    box-shadow:0 6px 24px rgba(0,0,0,.45);}
+  #judgerow.flash{animation:flashPulse .5s ease;}
+  @keyframes flashPulse{0%{box-shadow:0 0 0 0 rgba(79,157,255,.7);transform:scale(1);}
+    50%{box-shadow:0 0 0 10px rgba(79,157,255,0);transform:scale(1.015);}100%{box-shadow:0 6px 24px rgba(0,0,0,.45);transform:scale(1);}}
+  .blank.shake{animation:shake .35s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+  .blank.awaiting{outline:2px solid var(--blankb);outline-offset:1px;}
+  .blank.pingblank{animation:ping .5s;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,157,255,.6)}100%{box-shadow:0 0 0 8px rgba(79,157,255,0)}}
+  .seg{display:flex;gap:6px;margin:8px 0 2px;}
+  .seg button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--sub);
+    border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;}
+  .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .seg-lbl{font-size:12px;color:var(--sub);margin:12px 0 2px;}
+  .sumbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;}
+  .sumrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .sumrow:last-child{border:none;}.sumrow .k{color:var(--sub);}.sumrow .v{font-weight:700;}
+  .copybox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;
+    font-size:13px;color:var(--sub);margin-top:10px;white-space:pre-wrap;}
+  .big-score{text-align:center;margin:18px 0;}
+  .big-score .n{font-size:52px;font-weight:800;color:var(--accent);line-height:1;}
+  .big-score .u{font-size:14px;color:var(--sub);}
+  .scoredelta{font-size:14px;margin-left:6px;}.up{color:var(--good);}.down{color:var(--bad);}
+  .rec-banner{background:var(--card2);border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px;font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:space-between;margin:10px 0;}
+  .rec-banner.on{border-color:var(--good);color:var(--good);}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;margin-right:6px;animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--good);
+    color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:700;z-index:50;opacity:0;transition:opacity .3s;}
+  .toast.show{opacity:1;}
+  .note{font-size:11px;color:var(--sub);text-align:center;margin-top:24px;line-height:1.5;}
+  input.typing{background:var(--card2);border:1px solid var(--blankb);border-radius:6px;color:var(--ink);
+    font-size:16px;padding:2px 8px;width:120px;text-align:center;}
+  .lvtag{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:700;}
+  .lv-b{background:#3a2d52;color:#c9a6ff;}.lv-a{background:#2d3a52;color:#9ac4ff;}.lv-c{background:#2d523a;color:#9affc4;}
+  .exitbtn{background:transparent;border:1px solid var(--line);color:var(--sub);
+    border-radius:10px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+  .exitbtn:active{background:var(--card2);}
+  .cardnav{display:flex;align-items:center;gap:10px;}
+  .cardnav span{font-size:13px;color:var(--sub);font-weight:700;min-width:44px;text-align:center;}
+  .navb{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:9px;
+    width:38px;height:32px;font-size:18px;font-weight:800;cursor:pointer;}
+  .navb:disabled{opacity:.3;}.navb:active{background:var(--bg);}
+  /* edit mode */
+  .editbody{font-size:17px;line-height:2.4;}
+  .etok{cursor:pointer;padding:1px 0;}
+  .eblank{background:var(--blank);border-bottom:2px solid var(--blankb);border-radius:6px;
+    padding:1px 4px;cursor:pointer;position:relative;}
+  .eblank.editing{outline:2px solid var(--warn);background:#3a3420;}
+  .handle{display:inline-block;width:14px;text-align:center;color:var(--warn);font-weight:900;cursor:pointer;user-select:none;}
+  .edit-toolbar{position:sticky;bottom:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px;margin:14px 0;box-shadow:0 6px 24px rgba(0,0,0,.4);}
+  .edit-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .arrow{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;
+    width:44px;height:40px;font-size:20px;cursor:pointer;}
+  .arrow:disabled{opacity:.3;}
+  .ehint{font-size:12px;color:var(--sub);text-align:center;margin:8px 0;}
+  .editing-word{text-align:center;font-weight:700;font-size:14px;margin:4px 0 10px;color:var(--warn);}
+  .len-ctl{display:flex;gap:10px;}
+  .len-grp{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px;}
+  .len-lbl{font-size:11px;color:var(--sub);text-align:center;margin-bottom:6px;}
+  .len-btns{display:flex;gap:6px;}
+  .lenb{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:9px;
+    padding:10px 0;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;}
+  .lenb span{font-size:10px;color:var(--sub);font-weight:700;}
+  .lenb:disabled{opacity:.3;}
+  .lenb:active{background:var(--card2);}
+  .subjinput{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:17px;padding:14px;margin:6px 0 10px;}
+  .rankchip{border:1px solid;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .rankmove{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:14px;flex-wrap:wrap;}
+  .verdict{text-align:center;padding:26px 0 6px;}.verdict .vt{font-size:26px;font-weight:800;letter-spacing:.08em;}
+  .verdict.ok .vt,.verdict.ok .vr{color:var(--good);}.verdict.ng .vt,.verdict.ng .vr{color:var(--warn);}
+  .verdict .vr{font-size:60px;font-weight:800;line-height:1.1;}.verdict .vr span{font-size:24px;}.verdict .vs{font-size:13px;color:var(--sub);}
+  .slotbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;text-align:center;}
+  .slotbox .btn{margin-bottom:0;touch-action:manipulation;}
+  .reels{position:relative;display:flex;gap:8px;justify-content:center;}
+  .reel{width:76px;height:168px;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:12px;}
+  .reel .strip div{height:56px;line-height:56px;font-size:34px;text-align:center;}
+  .payline{position:absolute;left:0;right:0;top:56px;height:58px;border-top:2px solid var(--warn);border-bottom:2px solid var(--warn);pointer-events:none;}
+  .slotmsg{margin-top:12px;font-size:14px;color:var(--sub);}.slotmsg.win{font-size:20px;font-weight:800;color:var(--warn);}
+  .quote .qt{font-size:18px;font-weight:700;line-height:1.7;}.quote .qs{font-size:12px;color:var(--sub);margin:8px 0;}.quote .qm{font-size:14px;}
+  .voice{font-size:15px;line-height:1.7;margin:14px 2px;}
+  .newbadge{background:#3a3420;color:var(--warn);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin:8px 0;}
+  .rw{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700;font-size:15px;}
+  .rw small{color:var(--sub);font-weight:400;}.btn:disabled{opacity:.35;}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px;}
+  .bd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--sub);}
+  .bd i{display:block;font-style:normal;font-size:22px;}.bd.on{color:var(--ink);border-color:var(--warn);}
+  .gamebar{display:flex;gap:8px;margin:10px 0;}.gamebar button,.gamebar div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;font-size:11px;color:var(--sub);font-family:inherit;}
+  .gamebar b{display:block;font-size:16px;color:var(--ink);line-height:1.4;}
+  details.setbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;}
+  details.setbox summary{font-weight:700;font-size:14px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+// 動作確認用のサンプル問題（一般常識）。教材は含めない
+window.SAMPLE = [
+  { id:"SMP1", name:"お試し問題", importance:"B", items:[
+    { id:"SMP1-1", group:"1.地理", q:"日本の地理", text:"日本でいちばん高い山は[[富士山]]、いちばん長い川は[[信濃川]]、いちばん大きい湖は[[琵琶湖]]である。" },
+    { id:"SMP1-2", group:"1.地理", q:"県庁所在地", text:"愛知県の県庁所在地は[[名古屋市]]、兵庫県は[[神戸市]]、宮城県は[[仙台市]]、石川県は[[金沢市]]である。" },
+    { id:"SMP1-3", group:"2.理科", q:"水の変化", text:"水は、ふつう[[0]]度で凍って[[氷]]になり、[[100]]度で沸騰して[[水蒸気]]になる。" },
+    { id:"SMP1-4", group:"2.理科", q:"太陽と月", text:"地球は[[太陽]]のまわりを約[[1年]]かけて回り、[[月]]は地球のまわりを回っている。" },
+    { id:"SMP1-5", group:"3.歴史", q:"幕府を開いた人", text:"鎌倉幕府を開いたのは[[源頼朝]]、室町幕府は[[足利尊氏]]、江戸幕府は[[徳川家康]]である。" },
+    { id:"SMP1-6", group:"4.くらし", q:"時間と暦", text:"1日は[[24]]時間、1時間は[[60]]分である。うるう年の2月は[[29]]日まである。" }
+  ]}
+];
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const app=$('#app'),toastEl=$('#toast');
+const DAY=86400000,EXAM=new Date(2027,7,3) /* 第77回 R9.8.3〜8.5(予定) */;
+// ===== 科目(subject)レイヤー =====
+// グローバル保存(科目一覧・現在科目・アプリ全体設定)は接頭辞 zhg_
+const GS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('zhg_'+k))??d}catch(e){return d}},
+          set:(k,v)=>{try{localStorage.setItem('zhg_'+k,JSON.stringify(v))}catch(e){}}};
+// 科目一覧: [{id,title,headColor,createdAt}]。初回はお試し用の科目を用意。
+let subjects=GS.get('subjects',null);
+if(!subjects){ subjects=[{id:'sample',title:'お試し',headColor:'#4f9dff',createdAt:Date.now()}]; GS.set('subjects',subjects); }
+let currentSubjectId=GS.get('current', subjects[0]? subjects[0].id : null);
+if(!subjects.find(s=>s.id===currentSubjectId)) currentSubjectId=subjects[0]?subjects[0].id:null;
+// 各科目のデータ(問題・進捗・設定)は zhs_<subjectId>_<key> に保存
+function subjKey(k){ return 'zhs_'+currentSubjectId+'_'+k; }
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(subjKey(k)))??d}catch(e){return d}},
+          set:(k,v)=>{try{localStorage.setItem(subjKey(k),JSON.stringify(v))}catch(e){}}};
+// 科目ごとの問題データ(KOMA_DATA相当)。お試し科目はサンプル(window.SAMPLE)を使う。
+function loadKomaData(){
+  const saved=LS.get('komaData',null);
+  if(saved)return saved;
+  if(currentSubjectId==='sample') return window.SAMPLE; // 初期科目
+  return []; // 空科目
+}
+let KOMA_DATA = loadKomaData();
+function curSubject(){ return subjects.find(s=>s.id===currentSubjectId); }
+
+// ---- plain text + default ranges from [[...]] ----
+function plainAndRanges(text){
+  let plain='', ranges=[], re=/\[\[(.+?)\]\]/g, last=0, m;
+  while((m=re.exec(text))){
+    plain+=text.slice(last,m.index);
+    const st=plain.length; plain+=m[1]; ranges.push([st,plain.length]);
+    last=re.lastIndex;
+  }
+  plain+=text.slice(last);
+  return {plain,ranges};
+}
+// user override ranges stored per item id
+let userRanges=LS.get('userRanges',{}); // {itemId:[[s,e],...]}
+function rangesFor(it){
+  if(userRanges[it.id]) return userRanges[it.id].slice();
+  return it._defRanges.slice();
+}
+// build parts from plain + ranges; stable bid by range index after sorting
+function buildParts(it){
+  const plain=it._plain; let ranges=rangesFor(it).slice().sort((a,b)=>a[0]-b[0]);
+  // clamp & dedup/merge overlaps
+  ranges=ranges.filter(r=>r[0]>=0&&r[1]<=plain.length&&r[1]>r[0]);
+  const merged=[]; ranges.forEach(r=>{ const last=merged[merged.length-1];
+    if(last&&r[0]<last[1]) last[1]=Math.max(last[1],r[1]); else merged.push(r.slice()); });
+  const parts=[]; let pos=0, bi=0;
+  merged.forEach(r=>{ if(r[0]>pos)parts.push({t:'text',v:plain.slice(pos,r[0])});
+    parts.push({t:'blank',v:plain.slice(r[0],r[1]),bid:it.id+'#'+bi,range:r.slice()}); bi++; pos=r[1]; });
+  if(pos<plain.length)parts.push({t:'text',v:plain.slice(pos)});
+  return parts;
+}
+function parseItem(it){ return buildParts(it); } // 互換
+// flatten
+let ITEMS=[];
+function rebuildAllItems(){
+  ITEMS=[];
+  (KOMA_DATA||[]).forEach(k=>k.items.forEach(it=>{
+    const pr=plainAndRanges(it.text);
+    const obj={...it,koma:k.name,komaId:k.id,importance:k.importance,_plain:pr.plain,_defRanges:pr.ranges};
+    obj.parts=buildParts(obj); obj.blanks=obj.parts.filter(p=>p.t==='blank');
+    ITEMS.push(obj);
+  }));
+  ITEMS.forEach(it=>{ initSrs(it.id); it.blanks.forEach(b=>bs(b.bid)); });
+}
+function rebuildItem(it){ it.parts=buildParts(it); it.blanks=it.parts.filter(p=>p.t==='blank');
+  it.blanks.forEach(b=>bs(b.bid)); }
+// 穴を増減しても、各単語の成績が隣の単語へずれないよう、文中の位置が重なる穴へ引き継ぐ
+function saveRanges(it,ranges){
+  const old=it.blanks.map(b=>({r:b.range,s:blankState[b.bid]}));
+  it.blanks.forEach(b=>{ delete blankState[b.bid]; });
+  userRanges[it.id]=ranges.map(r=>r.slice()); LS.set('userRanges',userRanges);
+  it.parts=buildParts(it); it.blanks=it.parts.filter(p=>p.t==='blank');
+  it.blanks.forEach(b=>{ const i=old.findIndex(o=>o.s&&o.r[0]<b.range[1]&&b.range[0]<o.r[1]);
+    if(i>=0) blankState[b.bid]=old.splice(i,1)[0].s; else bs(b.bid); });
+  LS.set('blanks',blankState);
+}
+
+// ---- per-blank state: {rank, hist:[], reps, due, interval, ease} ----
+// rank: 'b'(頭文字ヒント) < 'a'(めくる) < 'c'(タイピング)
+let blankState=LS.get('blanks',{});
+function bs(bid){ if(!blankState[bid]) blankState[bid]={rank:'b',reps:0,ok:0,interval:0,due:0,ease:2.3,last:0}; return blankState[bid]; }
+ITEMS.forEach(it=>it.blanks.forEach(b=>bs(b.bid)));
+
+// ---- item-level SRS (出題間隔は問題単位) ----
+let srs=LS.get('srs',{});
+function initSrs(id){ if(!srs[id]) srs[id]={interval:0,due:0,reps:0,ease:2.3}; return srs[id]; }
+ITEMS.forEach(it=>initSrs(it.id));
+
+let stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
+let session=LS.get('session',null);
+let settings=LS.get('settings',{mode:'auto',manualRank:'b',manualReveal:'a',autoScroll:true});
+if(settings.autoScroll===undefined)settings.autoScroll=true;
+rebuildAllItems(); // 全状態の宣言後に項目を構築
+// 選択した穴が「上に前文1行分」見える位置に来るよう自動スクロール
+function scrollToBlank(bid){
+  if(!settings.autoScroll)return;
+  requestAnimationFrame(()=>{ setTimeout(()=>{
+    const target = bid? document.querySelector(`.blank[data-bid="${bid}"]`)
+                      : document.querySelector('.eblank.editing');
+    if(!target)return;
+    const rect=target.getBoundingClientRect();
+    const lineH=(parseFloat(getComputedStyle(target).fontSize)||16)*2.1;
+    // 穴の上に前文1行分が見えるよう、画面の約1/3の高さに穴を置く
+    const want=window.innerHeight*0.33;
+    const dy=rect.top - want - lineH;
+    if(Math.abs(dy)>8) window.scrollBy({top:dy,behavior:'smooth'});
+  },40); });
+}
+// mode: 'auto' | 'manual'
+
+const RANK_ORDER=['b','a','c'];
+const RANK_LABEL={b:'頭文字ヒント',a:'めくる',c:'タイピング'};
+const RANK_ROMAN={b:'Ⅰ',a:'Ⅱ',c:'Ⅲ'};
+function rankUp(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.min(i+1,2)]; }
+function rankDown(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.max(i-1,0)]; }
+
+// effective rank for a blank this session (auto uses stored rank; manual overrides)
+function effRank(bid){ return settings.mode==='manual'? settings.manualRank : bs(bid).rank; }
+
+// ---- importance weight & predicted score (blank mastery based) ----
+const W={A:3,B:2,C:1};
+function blankMastery(bid){ const b=bs(bid);
+  if(b.reps===0) return 0;
+  // rankが高いほど＆intervalが長いほど定着
+  const rankScore={b:0.33,a:0.66,c:1}[b.rank];
+  const ivScore=Math.min(1,b.interval/14);
+  return (rankScore*0.6 + ivScore*0.4);
+}
+function predictedScore(){
+  let num=0,den=0;
+  ITEMS.forEach(it=>{ const w=W[it.importance];
+    it.blanks.forEach(b=>{ den+=w; num+=w*blankMastery(b.bid); }); });
+  if(den===0) return 0;
+  return Math.round((num/den)*50);
+}
+
+// ---- grading a blank ----
+function gradeBlank(bid,ok){
+  const b=bs(bid); b.reps++; b.last=Date.now(); if(ok)b.ok++;
+  if(ok){ b.rank=rankUp(b.rank);
+    if(b.interval===0)b.interval=1; else if(b.interval===1)b.interval=3; else b.interval=Math.round(b.interval*b.ease);
+    b.ease=Math.min(2.8,b.ease+0.08);
+  } else { b.rank=rankDown(b.rank); b.interval=0.5; b.ease=Math.max(1.6,b.ease-0.2); }
+  b.due=Date.now()+b.interval*DAY;
+  blankState[bid]=b; LS.set('blanks',blankState);
+}
+function gradeItem(id,allOk){
+  const s=srs[id]; s.reps++;
+  if(allOk){ if(s.interval===0)s.interval=1; else if(s.interval===1)s.interval=3; else s.interval=Math.round(s.interval*s.ease); s.ease=Math.min(2.8,s.ease+0.08); }
+  else { s.interval=0.5; s.ease=Math.max(1.6,s.ease-0.2); }
+  s.due=Date.now()+s.interval*DAY; LS.set('srs',srs);
+}
+
+function isDue(id){ return (srs[id].due||0)<=Date.now(); }
+function dueCount(){ return ITEMS.filter(it=>isDue(it.id)).length; }
+// ===== 1ゲーム＝標準20穴 =====
+// 20穴なら1ミス=5%で、ランク基準(75/80/85/90/95/100%)と1問ずつ対応する
+let askSet={}; // itemId -> 今回出題する穴のbid配列（小論点を途中で区切った時だけ入る）
+function gameSize(){ return settings.gameSize||20; }
+function curCard(){ const it=ITEMS.find(x=>x.id===queue[qIdx]); const ask=askSet[it.id]; if(!ask)return it;
+  return {...it,blanks:it.blanks.filter(b=>ask.includes(b.bid)),
+    parts:it.parts.map(p=>p.t==='blank'&&!ask.includes(p.bid)?{t:'text',v:p.v}:p)}; }
+function packGame(items){
+  askSet={}; const out=[]; let left=gameSize();
+  for(const it of items){ if(left<=0)break; const n=it.blanks.length; if(!n)continue;
+    if(n>left) askSet[it.id]=it.blanks.slice().sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)).slice(0,left).map(b=>b.bid);
+    out.push(it.id); left-=Math.min(n,left); }
+  return out;
+}
+function nextGameBlanks(){ return Math.min(gameSize(), ITEMS.filter(it=>isDue(it.id)).reduce((n,it)=>n+it.blanks.length,0)); }
+function buildQueue(){
+  const due=ITEMS.filter(it=>isDue(it.id));
+  due.sort((a,b)=>(srs[a.id].reps-srs[b.id].reps)||(W[b.importance]-W[a.importance]));
+  return due.map(it=>it.id);
+}
+
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function markStudiedToday(){const t=todayStr(); if(stats.lastDay===t)return;
+  const y=new Date(Date.now()-DAY),yStr=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  stats.streak=(stats.lastDay===yStr)?stats.streak+1:1; stats.lastDay=t; LS.set('stats',stats);}
+function daysToExam(){return Math.max(0,Math.ceil((EXAM-Date.now())/DAY));}
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),1500);}
+
+// ---- study-time session ----
+let idleTimer=null;
+function studiedSeconds(){ if(!session)return 0; return session.accumSec+(session.running?Math.floor((Date.now()-session.runStart)/1000):0); }
+['click','touchstart','scroll'].forEach(e=>document.addEventListener(e,()=>{
+  if(session){ if(!session.running){session.running=true;session.runStart=Date.now();}
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{ if(session&&session.running){session.accumSec+=Math.floor((Date.now()-session.runStart)/1000);session.running=false;LS.set('session',session);} },90000);
+    LS.set('session',session);
+  }},{passive:true}));
+function fmtDur(sec){const m=Math.floor(sec/60),s=sec%60;return m+'分'+(s<10?'0':'')+s+'秒';}
+function fmtClock(ts){const d=new Date(ts);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}
+
+// ================= VIEWS =================
+let view='home',queue=[],qIdx=0,sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:''};
+let curBlankStatus={}; // bid -> 'hidden'|'shown'|'correct'|'wrong' for current card
+let cardProgress={}; // itemId -> saved curBlankStatus（小論点移動で保持）
+let committedItems={}; // itemId -> true（この回で確定済み）
+
+function render(){ clearInterval(window._tick); window.scrollTo(0,0);
+  if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
+  else if(view==='home')renderHome(); else if(view==='card')renderCard();
+  else if(view==='sessionend')renderSessionEnd(); else if(view==='summary')renderSummary();
+  else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
+  else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
+
+// ===== 科目選択画面 =====
+function renderSubjects(){
+  app.innerHTML=`
+    <div class="topbar"><h1 style="margin:4px 0">科目を選ぶ</h1></div>
+    <p class="hint">学習する科目を選んでください。</p>
+    <div class="koma-list">
+      ${subjects.map(s=>{
+        const n=subjectItemCount(s.id);
+        return `<div class="item" onclick="openSubject('${s.id}')">
+          <span style="width:10px;height:36px;border-radius:5px;background:${s.headColor||'#4f9dff'};display:inline-block"></span>
+          <div class="mid"><div class="nm">${escHtml(s.title)}</div>
+            <div class="pg">${n}問${n===0?'（教材は未登録）':''}</div></div>
+          <button class="exitbtn" onclick="editSubject(event,'${s.id}')">編集</button></div>`;
+      }).join('')}
+    </div>
+    <button class="btn" onclick="createSubject()">＋ 新しい科目をつくる</button>
+    ${ioHtml()}
+    <p class="note">科目ごとに、教材と記録を別々に保存します。</p>`;
+}
+function escHtml(s){ return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+function subjectItemCount(sid){
+  if(sid===currentSubjectId) return ITEMS.length;
+  try{ const d=JSON.parse(localStorage.getItem('zhs_'+sid+'_komaData'));
+    if(d)return d.reduce((n,k)=>n+(k.items?k.items.length:0),0);
+    if(sid==='sample')return window.SAMPLE.reduce((n,k)=>n+k.items.length,0);
+  }catch(e){}
+  return 0;
+}
+function openSubject(sid){
+  if(sid!==currentSubjectId){ switchSubject(sid); }
+  view='home'; render();
+}
+function switchSubject(sid){
+  currentSubjectId=sid; GS.set('current',sid);
+  reloadSubjectState();
+}
+// 科目の作成・編集（画面内フォーム。ダイアログは使わない）
+const SUBJ_COLORS=['#4f9dff','#39c07a','#ff6b6b','#ffcf5c','#b98cff','#ff9f5c'];
+let subjEdit=null; // {id|null,title,color,confirmDel}
+function createSubject(){ subjEdit={id:null,title:'',color:'#39c07a',confirmDel:false}; view='subjedit'; render(); }
+function editSubject(ev,id){ ev.stopPropagation(); const s=subjects.find(x=>x.id===id);
+  subjEdit={id,title:s.title,color:s.headColor||'#4f9dff',confirmDel:false}; view='subjedit'; render(); }
+function keepTitle(){ const i=$('#subjtitle'); if(i)subjEdit.title=i.value; }
+function renderSubjEdit(){
+  const e=subjEdit;
+  app.innerHTML=`<div class="topbar"><div style="display:flex;justify-content:space-between;align-items:center">
+    <h1 style="margin:0">${e.id?'科目の編集':'新しい科目'}</h1>
+    <button class="exitbtn" onclick="view='subjects';render()">✕ 閉じる</button></div></div>
+    <div class="seg-lbl">科目名</div>
+    <input id="subjtitle" class="subjinput" maxlength="30" placeholder="例：簿記論、消費税法">
+    <div class="seg-lbl">見出し色</div>
+    <div style="display:flex;gap:12px;margin:8px 0 18px">${SUBJ_COLORS.map(c=>`<button aria-label="色 ${c}" onclick="keepTitle();subjEdit.color='${c}';render()"
+      style="width:44px;height:44px;border-radius:50%;background:${c};border:3px solid ${e.color===c?'#fff':'transparent'}"></button>`).join('')}</div>
+    <button class="btn" onclick="saveSubject()">${e.id?'保存する':'この科目をつくる'}</button>
+    ${e.id&&subjects.length>1?`<button class="btn ${e.confirmDel?'bad':'sub'}" onclick="deleteSubject()">${e.confirmDel?'もう一度押すと、学習記録ごと削除します':'この科目を削除'}</button>`:''}`;
+  $('#subjtitle').value=e.title;
+}
+function saveSubject(){
+  keepTitle(); const t=subjEdit.title.trim(); if(!t){ toast('科目名を入れてください'); $('#subjtitle').focus(); return; }
+  if(subjEdit.id){ const s=subjects.find(x=>x.id===subjEdit.id); s.title=t; s.headColor=subjEdit.color; }
+  else subjects.push({id:'s'+Date.now(),title:t,headColor:subjEdit.color,createdAt:Date.now()});
+  GS.set('subjects',subjects); view='subjects'; render();
+}
+function deleteSubject(){
+  if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
+  const id=subjEdit.id;
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
+  if(currentSubjectId===id) switchSubject(subjects[0].id);
+  view='subjects'; render();
+}
+function reloadSubjectState(){
+  KOMA_DATA=loadKomaData();
+  blankState=LS.get('blanks',{});
+  srs=LS.get('srs',{});
+  stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
+  userRanges=LS.get('userRanges',{});
+  session=LS.get('session',null);
+  settings=LS.get('settings',{mode:'auto',manualRank:'b',manualReveal:'a',autoScroll:true});
+  if(settings.autoScroll===undefined)settings.autoScroll=true;
+  ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]);
+  rebuildAllItems();
+}
+
+// ================= 編集モード =================
+let editKomaId=null, editIdx=0, editItem=null, editingRange=null; // editingRange: 現在長さ変更中の穴 range参照
+function openEditPicker(){ view='editpick'; render(); }
+function renderEditPicker(){
+  app.innerHTML=`<div class="topbar"><div style="display:flex;justify-content:space-between;align-items:center">
+    <h1 style="margin:0">穴埋め箇所の編集</h1>
+    <button class="exitbtn" onclick="view='home';render()">✕ 閉じる</button></div></div>
+    <p class="hint">編集する論点を選んでください。</p>
+    <div class="koma-list">${KOMA_DATA.map(k=>`<div class="item" onclick="startEdit('${k.id}')">
+      <span class="badge ${k.importance}">${k.importance}</span>
+      <div class="mid"><div class="nm">${k.name}</div>
+      <div class="pg">${ITEMS.filter(it=>it.komaId===k.id).length}問</div></div>
+      <span style="color:var(--sub)">›</span></div>`).join('')}</div>`;
+}
+function startEdit(kid){ editKomaId=kid; editIdx=0; editingRange=null; view='edit'; render(); }
+function editItems(){ return ITEMS.filter(it=>it.komaId===editKomaId); }
+function renderEdit(){
+  const items=editItems(); editItem=items[editIdx]; editingRange=null;
+  const plain=editItem._plain; const ranges=rangesFor(editItem).slice().sort((a,b)=>a[0]-b[0]);
+  app.innerHTML=`
+    <div class="topbar"><div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700">${editItem.koma}</div>
+      <button class="exitbtn" onclick="finishEdit()">設定終了</button></div></div>
+    <div class="group-tag">${editItem.group}</div>
+    <div class="qcard"><div class="q">◆ ${editItem.q}</div>
+      <div class="editbody" id="editbody">${renderEditBody(plain,ranges)}</div></div>
+    <div class="edit-toolbar">
+      <div class="edit-nav">
+        <button class="arrow" ${editIdx===0?'disabled':''} onclick="editMove(-1)">‹</button>
+        <span style="font-size:13px;color:var(--sub)">${editIdx+1} / ${items.length} 小論点</span>
+        <button class="arrow" ${editIdx===items.length-1?'disabled':''} onclick="editMove(1)">›</button>
+      </div>
+      <div class="ehint" id="ehint">穴をシングルタップ→長さ変更。穴をダブルタップ→削除。文字のない所をダブルタップ→新規の穴。</div>
+      <div id="edittools"></div>
+    </div>`;
+  bindEditTaps();
+}
+function renderEditBody(plain,ranges){
+  // 文字を1つずつspan化。穴の範囲はeblankでくるむ（ハンドル付きは編集中のみ）
+  let html='', i=0;
+  const inRange=(idx)=>ranges.find(r=>idx>=r[0]&&idx<r[1]);
+  while(i<plain.length){
+    const r=inRange(i);
+    if(r){ // 穴の塊
+      const editing=editingRange&&r[0]===editingRange[0]&&r[1]===editingRange[1];
+      let inner='';
+      for(let j=r[0];j<r[1];j++) inner+=`<span class="etok" data-i="${j}">${esc(plain[j])}</span>`;
+      html+=`<span class="eblank ${editing?'editing':''}" data-r="${r[0]},${r[1]}">${inner}</span>`;
+      i=r[1];
+    } else { html+=`<span class="etok" data-i="${i}">${esc(plain[i])}</span>`; i++; }
+  }
+  return html;
+}
+function esc(c){ return c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c===' '?'&nbsp;':c; }
+// ダブルタップ検出
+let lastTap=0,lastTapI=-1;
+let singleTapTimer=null;
+function bindEditTaps(){
+  const body=$('#editbody');
+  body.querySelectorAll('.etok').forEach(el=>{
+    el.onclick=(e)=>{ const idx=parseInt(el.dataset.i); const now=Date.now();
+      const isDbl=(now-lastTap<350 && Math.abs(idx-lastTapI)<=1);
+      const inBlank=curRanges().some(r=>idx>=r[0]&&idx<r[1]);
+      if(isDbl){ // ダブルタップ
+        clearTimeout(singleTapTimer); singleTapTimer=null; lastTap=0;
+        onDblTapChar(idx);
+      } else {
+        lastTap=now; lastTapI=idx;
+        if(inBlank){ // 既存穴：シングルタップ候補 → 350ms後に長さ変更モードへ
+          clearTimeout(singleTapTimer);
+          singleTapTimer=setTimeout(()=>{ onSingleTapBlank(idx); singleTapTimer=null; },360);
+        }
+      }
+    };
+  });
+  renderEditTools();
+}
+function curRanges(){ return rangesFor(editItem).slice().sort((a,b)=>a[0]-b[0]); }
+// 既存穴のシングルタップ → 長さ変更モードに入る（既に編集中の別穴があれば切替）
+function onSingleTapBlank(idx){
+  const hit=curRanges().find(r=>idx>=r[0]&&idx<r[1]); if(!hit)return;
+  editingRange=hit.slice(); refreshEditBody();
+  scrollToBlank(null);
+}
+// ダブルタップ：既存穴の上なら削除／空白部なら新規作成
+function onDblTapChar(idx){
+  const ranges=curRanges();
+  const hit=ranges.find(r=>idx>=r[0]&&idx<r[1]);
+  if(hit){ // 既存穴をダブルタップ → 削除
+    const nr=ranges.filter(r=>!(r[0]===hit[0]&&r[1]===hit[1]));
+    if(editingRange&&editingRange[0]===hit[0]&&editingRange[1]===hit[1])editingRange=null;
+    saveRanges(editItem,nr);
+  } else { // 新規穴：その付近2文字 → 長さ変更モードへ
+    if(editingRange)editingRange=null;
+    let s=idx, e=Math.min(editItem._plain.length, idx+2); if(e-s<1)e=s+1;
+    const nr=curRanges(); nr.push([s,e]); saveRanges(editItem,nr);
+    editingRange=[s,e];
+  }
+  refreshEditBody(); scrollToBlank(null);
+}
+function refreshEditBody(){
+  const plain=editItem._plain; const ranges=curRanges();
+  $('#editbody').innerHTML=renderEditBody(plain,ranges);
+  bindEditTaps();
+}
+function renderEditTools(){
+  const t=$('#edittools'); if(!t)return;
+  if(editingRange){
+    const plain=editItem._plain,[s,e]=editingRange;
+    const word=plain.slice(s,e);
+    t.innerHTML=`
+      <div class="editing-word">「${esc2(word)}」を調整</div>
+      <div class="len-ctl">
+        <div class="len-grp">
+          <div class="len-lbl">前の境界</div>
+          <div class="len-btns">
+            <button class="lenb" ${s<=0?'disabled':''} onclick="adjustEdge('Lext')">←<span>伸</span></button>
+            <button class="lenb" ${e-s<=1?'disabled':''} onclick="adjustEdge('Lcut')"><span>縮</span>→</button>
+          </div>
+        </div>
+        <div class="len-grp">
+          <div class="len-lbl">後の境界</div>
+          <div class="len-btns">
+            <button class="lenb" ${e-s<=1?'disabled':''} onclick="adjustEdge('Rcut')">←<span>縮</span></button>
+            <button class="lenb" ${e>=plain.length?'disabled':''} onclick="adjustEdge('Rext')"><span>伸</span>→</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn bad" style="margin:0" onclick="removeEditingBlank()">この穴を解除</button>
+        <button class="btn good" style="margin:0" onclick="commitEditing()">決定</button>
+      </div>`;
+  } else { t.innerHTML=''; }
+}
+function esc2(s){ return s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+// 4方向の境界調整: Lext=前を伸ばす Lcut=前を縮める Rcut=後を縮める Rext=後を伸ばす
+function adjustEdge(which){
+  if(!editingRange)return;
+  let [s,e]=editingRange; const plain=editItem._plain;
+  if(which==='Lext'){ if(s>0)s--; }
+  else if(which==='Lcut'){ if(e-s>1)s++; }
+  else if(which==='Rcut'){ if(e-s>1)e--; }
+  else if(which==='Rext'){ if(e<plain.length)e++; }
+  const ranges=curRanges().filter(r=>!(r[0]===editingRange[0]&&r[1]===editingRange[1]));
+  ranges.push([s,e]); editingRange=[s,e]; saveRanges(editItem,ranges); refreshEditBody();
+}
+function removeEditingBlank(){
+  const ranges=curRanges().filter(r=>!(r[0]===editingRange[0]&&r[1]===editingRange[1]));
+  saveRanges(editItem,ranges); editingRange=null; refreshEditBody();
+}
+function commitEditing(){ editingRange=null; refreshEditBody(); }
+function editMove(d){ if(editingRange)editingRange=null; editIdx+=d; render(); }
+function finishEdit(){ editingRange=null; view='home'; render(); }
+
+function renderHome(){
+  const ps=predictedScore(), studying=!!session;
+  const subj=curSubject();
+  app.innerHTML=`
+    <div class="topbar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700">
+          <span style="width:8px;height:20px;border-radius:4px;background:${subj&&subj.headColor?subj.headColor:'#4f9dff'};display:inline-block"></span>
+          ${subj?escHtml(subj.title):''}
+        </div>
+        <button class="exitbtn" onclick="view='subjects';render()">科目を変える</button>
+      </div>
+      <div class="stats">
+      <div class="stat"><div class="v score">${ps}</div><div class="l">予想点(50)</div></div>
+      <div class="stat"><div class="v streak">${stats.streak}</div><div class="l">連続日数</div></div>
+      <div class="stat"><div class="v">${dueCount()}</div><div class="l">復習待ち</div></div>
+      <div class="stat"><div class="v">${daysToExam()}</div><div class="l">本番まで</div></div>
+    </div></div>
+    <div class="rec-banner ${studying?'on':''}" id="recban">
+      <span>${studying?'<span class="dot"></span>学習記録中 '+fmtDur(studiedSeconds()):'学習記録：停止中'}</span>
+      <button class="btn ${studying?'stop':'rec'} sm" onclick="toggleStudy()">${studying?'学習終了':'学習開始'}</button>
+    </div>
+    <div class="gamebar">
+      <div>今日の目標<b>${gamesToday()>=goalGames?'達成 🎯':gamesToday()+'/'+goalGames+' ゲーム'}</b></div>
+      <button onclick="view='rewards';render()">ご褒美券 ›<b>${wallet.points.toLocaleString()}pt</b></button>
+      <button onclick="view='badges';render()">バッジ ›<b>${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}</b></button>
+    </div>
+    ${ITEMS.length===0?`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「科目を変える」の画面から、教材ファイルを読み込んでください。</p></div>`:`<button class="btn" onclick="startSession()" style="margin-top:14px">
+      ${dueCount()?`学習スタート（${nextGameBlanks()}穴）`:'今日の復習は完了！（先取りする）'}
+    </button><p class="hint" style="text-align:center;margin:0">正答率${clearRate()}%以上でクリア</p>`}
+    <div class="koma-list">
+      ${KOMA_DATA.map(k=>{const its=ITEMS.filter(it=>it.komaId===k.id);const learned=its.filter(it=>srs[it.id].reps>0).length;
+        const pct=Math.round(learned/its.length*100);const nb=its.reduce((n,it)=>n+it.blanks.length,0);
+        return `<div class="item" onclick="startKoma('${k.id}')">
+          <span class="badge ${k.importance}">${k.importance}</span>
+          <div class="mid"><div class="nm">${k.name} ${rankChip(komaRank(k.id))}</div>
+          <div class="pg">${its.length}問 ・ ${nb}穴 ・ 学習済 ${learned}/${its.length}</div>
+          <div class="bar"><i style="width:${pct}%"></i></div></div><span style="color:var(--sub)">›</span>
+        </div>`;}).join('')}
+    </div>
+    <details class="setbox" ${setOpen?'open':''} ontoggle="setOpen=this.open"><summary>⚙ 出題とゲームの設定</summary>
+    <div class="seg-lbl">出題レベル設定</div>
+    <div class="seg">
+      <button class="${settings.mode==='auto'?'on':''}" onclick="setMode('auto')">AIオート（単語ごと最適化）</button>
+      <button class="${settings.mode==='manual'?'on':''}" onclick="setMode('manual')">マニュアル（一律）</button>
+    </div>
+    ${settings.mode==='manual'?`
+      <div class="seg-lbl">回答方法（全論点に一律適用）</div>
+      <div class="seg">${[['b','頭文字ヒント'],['a','めくる'],['c','タイピング']].map(([v,l])=>`<button class="${settings.manualRank===v?'on':''}" onclick="setManual('${v}')">${l}</button>`).join('')}</div>
+      <p class="hint" style="margin-top:8px">※マニュアルの結果もAIオートの単語ランクに反映されます。</p>
+    `:`<p class="hint" style="margin-top:10px">各単語を、過去の正答率で自動レベル調整。初回=頭文字ヒント→正答でめくる→タイピングへ昇格、誤答で降格。弱い単語だけ手厚くなります。</p>`}
+    <div class="seg-lbl">1ゲームの穴の数</div>
+    <div class="seg">${[[10,'10 サクッと'],[20,'20 標準'],[30,'30 じっくり']].map(([n,l])=>`<button class="${gameSize()===n?'on':''}" onclick="setGameSize(${n})">${l}</button>`).join('')}</div>
+    <div class="seg-lbl">自動スクロール（選択した穴を見やすい位置へ）</div>
+    <div class="seg">
+      <button class="${settings.autoScroll?'on':''}" onclick="setScroll(true)">ON</button>
+      <button class="${!settings.autoScroll?'on':''}" onclick="setScroll(false)">OFF</button>
+    </div>
+    <div class="seg-lbl">クリアに必要な正答率（自動は試験日に向けて上がります）</div>
+    <div class="seg">${[[0,'自動 '+autoClearRate()+'%'],[75,'75'],[80,'80'],[85,'85'],[90,'90'],[95,'95']].map(([v,l])=>`<button class="${(settings.clearRate||0)===v?'on':''}" ${v?'':'style="flex:2"'} onclick="setClearRate(${v})">${l}</button>`).join('')}</div>
+    <div class="seg-lbl">1日の目標（全科目の合計）</div>
+    <div class="seg">${[1,2,3].map(v=>`<button class="${goalGames===v?'on':''}" onclick="setGoal(${v})">${v}ゲーム</button>`).join('')}</div>
+    </details>
+    ${ITEMS.length?`<button class="btn sub" onclick="openEditPicker()">⚙ 穴埋め箇所を編集</button>`:''}
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。</p>`;
+  if(studying){clearInterval(window._tick);window._tick=setInterval(()=>{const b=$('#recban span');if(b&&session)b.innerHTML='<span class="dot"></span>学習記録中 '+fmtDur(studiedSeconds());},1000);}
+}
+function setMode(m){settings.mode=m;LS.set('settings',settings);renderHome();}
+function setManual(r){settings.manualRank=r;LS.set('settings',settings);renderHome();}
+function setScroll(v){settings.autoScroll=v;LS.set('settings',settings);renderHome();}
+
+function toggleStudy(){
+  if(session){ if(session.running)session.accumSec+=Math.floor((Date.now()-session.runStart)/1000);
+    view='summary';render(); }
+  else{ session={start:Date.now(),accumSec:0,running:true,runStart:Date.now(),log:{items:0,groups:[],komaNames:[]}};
+    LS.set('session',session);renderHome(); }
+}
+function beginGame(items,name){ queue=packGame(items); if(!queue.length){toast('出題できる穴がありません');return;}
+  qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{}};
+  if(!session)toggleStudy(); view='card'; render(); }
+const byDue=(a,b)=>(srs[a.id].due||0)-(srs[b.id].due||0);
+function startSession(){ lastStart={type:'due'}; const ids=buildQueue();
+  beginGame(ids.length?ids.map(id=>ITEMS.find(i=>i.id===id)):ITEMS.slice().sort(byDue)); }
+// 論点を選んだ時は、復習時期が早い小論点から出す（続けて遊ぶと残りが順に出る）
+function startKoma(kid){ lastStart={type:'koma',kid}; beginGame(ITEMS.filter(it=>it.komaId===kid).sort(byDue),KOMA_DATA.find(k=>k.id===kid).name); }
+function setGameSize(n){settings.gameSize=n;LS.set('settings',settings);renderHome();}
+
+function renderCard(){
+  if(qIdx>=queue.length){ finishGame(); view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
+  const it=curCard();
+  // 保存済みの判定状態を復元（小論点を移動しても保持）。無ければ初期化。
+  if(cardProgress[it.id]){ curBlankStatus=Object.assign({},cardProgress[it.id]); }
+  else { curBlankStatus={}; it.blanks.forEach(b=>curBlankStatus[b.bid]='hidden'); }
+  // shown(判定待ち)は移動時に未開封へ戻す（中途半端を残さない）
+  Object.keys(curBlankStatus).forEach(k=>{ if(curBlankStatus[k]==='shown')curBlankStatus[k]='hidden'; });
+  sessionLog.komaName=it.koma; sessionLog.groups.add(it.koma);
+  const bodyHtml=it.parts.map(p=>{
+    if(p.t==='text')return escHtml(p.v);
+    const r=effRank(p.bid), st=bs(p.bid);
+    const lvcls={b:'lv-b',a:'lv-a',c:'lv-c'}[r];
+    const judged=curBlankStatus[p.bid]==='correct'||curBlankStatus[p.bid]==='wrong';
+    if(judged){ const ok=curBlankStatus[p.bid]==='correct';
+      return `<span class="blank shown judged" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="reopenJudged('${p.bid}')" style="border-color:${ok?'var(--good)':'var(--bad)'};color:${ok?'var(--good)':'var(--bad)'}">${p.v}${ok?' ○':' ×'}</span>`; }
+    if(r==='c'){ return `<input class="typing" data-bid="${p.bid}" placeholder="?" autocapitalize="off" autocomplete="off"><span class="lvtag ${lvcls}" style="margin-left:2px">打</span>`; }
+    const hint = r==='b'? p.v.charAt(0) : '';
+    return `<span class="blank ${r==='b'?'hint':''}" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="tapBlank(this)">${r==='b'?hint+'…':'■■'}<span class="lv">${RANK_ROMAN[r]}</span></span>`;
+  }).join('');
+  app.innerHTML=`
+    <div class="topbar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div class="cardnav">
+          <button class="navb" ${navTarget(-1)<0?'disabled':''} onclick="cardMove(-1)">‹</button>
+          <span>${qIdx+1}/${queue.length}</span>
+          <button class="navb" ${navTarget(1)<0?'disabled':''} onclick="cardMove(1)">›</button>
+        </div>
+        <button class="exitbtn" onclick="exitToMenu()">✕ 終了してメニューへ</button>
+      </div>
+      <div class="stats">
+      <div class="stat"><div class="v">${it.koma}</div><div class="l">論点</div></div>
+      <div class="stat"><div class="v" style="font-size:13px">${it.group.replace(/^[0-9]+\./,'')}</div><div class="l">小論点</div></div>
+      <div class="stat"><div class="v" style="font-size:13px">${settings.mode==='auto'?'オート':'一律'+RANK_LABEL[settings.manualRank]}</div><div class="l">モード</div></div>
+    </div></div>
+    <div class="group-tag">${it.group}</div>
+    <div class="qcard">
+      <div class="q">◆ ${it.q}</div>
+      <div class="body" id="body">${bodyHtml}</div>
+      <div class="meta"><span>重要度 ${it.importance}</span><span>${it.blanks.length}穴 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div>
+    </div>
+    <div id="judgerow"></div>
+    <div id="controls"></div>`;
+  clockReset(); renderJudgeRow(); updateControls();
+}
+// 小論点を移動（全問回答不要）。判定済みの状態は保持。
+function cardMove(d){
+  const it=curCard();
+  cardProgress[it.id]=Object.assign({},curBlankStatus); // 現状を退避
+  const n=navTarget(d); if(n>=0){ qIdx=n; render(); }
+}
+function navTarget(d){ for(let k=qIdx+d;k>=0&&k<queue.length;k+=d) if(!committedItems[queue[k]]) return k; return -1; }
+// 穴を開く：答えを表示し、その穴専用の ○/× 判定ボタンを直下に出す
+function tapBlank(el){
+  const bid=el.dataset.bid; const ans=decodeURIComponent(el.dataset.ans);
+  if(curBlankStatus[bid]==='correct'||curBlankStatus[bid]==='wrong')return;
+  if(curBlankStatus[bid]==='shown')return; // 既に開いている＝判定待ち本人
+  // 別の穴が判定待ちなら、先にそれを申告させる（開かせない）
+  const it=curCard();
+  const pendingOther=it.blanks.find(b=>curBlankStatus[b.bid]==='shown');
+  if(pendingOther){
+    el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),400);
+    const jr=$('#judgerow'); if(jr){jr.classList.remove('flash'); void jr.offsetWidth; jr.classList.add('flash');}
+    const pel=document.querySelector(`.blank[data-bid="${pendingOther.bid}"]`);
+    if(pel){pel.classList.remove('pingblank');void pel.offsetWidth;pel.classList.add('pingblank');}
+    return;
+  }
+  clockLap([bid]);
+  el.textContent=ans; el.classList.add('shown'); el.classList.remove('hint');
+  const lv=el.querySelector('.lv'); if(lv)el.appendChild(lv);
+  curBlankStatus[bid]='shown';
+  renderJudgeRow(); updateControls(); scrollToBlank(bid);
+}
+// 判定済みの穴をシングルタップ → もう一度○×を選び直す（誤申告の修正）
+function reopenJudged(bid){
+  const it=curCard();
+  const pendingOther=it.blanks.find(b=>curBlankStatus[b.bid]==='shown');
+  if(pendingOther){ // 他が判定待ちなら先にそちらを
+    const el=document.querySelector(`.blank[data-bid="${bid}"]`);
+    if(el){el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}
+    const jr=$('#judgerow'); if(jr){jr.classList.remove('flash');void jr.offsetWidth;jr.classList.add('flash');}
+    return;
+  }
+  curBlankStatus[bid]='shown';
+  const el=document.querySelector(`.blank[data-bid="${bid}"]`);
+  if(el){ el.style.borderColor='';el.style.color=''; const b=it.blanks.find(x=>x.bid===bid);
+    el.textContent=b?b.v:el.textContent; el.classList.add('shown'); }
+  renderJudgeRow(); updateControls(); scrollToBlank(bid);
+}
+// タイピング穴の答え合わせ（自動採点して個別判定を確定）
+function checkTyping(){
+  const it=curCard();
+  clockLap(it.blanks.filter(b=>{ const i=document.querySelector(`input[data-bid="${b.bid}"]`); return i&&i.value.trim()!==''; }).map(b=>b.bid)); clockReset();
+  it.blanks.forEach(b=>{ if(effRank(b.bid)!=='c')return;
+    if(curBlankStatus[b.bid]==='correct'||curBlankStatus[b.bid]==='wrong')return;
+    const inp=document.querySelector(`input[data-bid="${b.bid}"]`); if(!inp||inp.value.trim()==='')return;
+    const ok=inp.value.trim()===b.v.trim();
+    const sp=document.createElement('span'); sp.className='blank shown'; sp.dataset.bid=b.bid;
+    sp.style.borderColor=ok?'var(--good)':'var(--bad)'; sp.style.color=ok?'var(--good)':'var(--bad)';
+    sp.textContent=b.v+(ok?' ✓':' ✗('+inp.value.trim()+')'); inp.replaceWith(sp);
+    curBlankStatus[b.bid]=ok?'correct':'wrong';
+  });
+  renderJudgeRow(); updateControls();
+}
+// 開いたがまだ○×未判定の穴に、判定ボタン行を出す
+function renderJudgeRow(){
+  const it=curCard();
+  const pending=it.blanks.filter(b=>curBlankStatus[b.bid]==='shown');
+  const jr=$('#judgerow');
+  // 判定待ちの穴を本文側でもマーク（他はマーク解除）
+  document.querySelectorAll('.blank').forEach(e=>e.classList.remove('awaiting'));
+  if(pending.length===0){ if(jr){jr.innerHTML='';jr.classList.remove('active');} return; }
+  const b=pending[0];
+  const pel=document.querySelector(`.blank[data-bid="${b.bid}"]`); if(pel)pel.classList.add('awaiting');
+  if(jr){ jr.classList.add('active');
+    jr.innerHTML=`
+    <div class="judge-q">「<b>${b.v}</b>」は覚えていましたか？</div>
+    <div class="grade">
+      <button class="btn bad" onclick="judgeBlank('${b.bid}',false)">× あいまい</button>
+      <button class="btn good" onclick="judgeBlank('${b.bid}',true)">○ 覚えてた</button>
+    </div>`; }
+}
+function judgeBlank(bid,ok){
+  curBlankStatus[bid]=ok?'correct':'wrong'; clockReset();
+  const el=document.querySelector(`.blank[data-bid="${bid}"]`);
+  if(el){ el.style.borderColor=ok?'var(--good)':'var(--bad)'; el.style.color=ok?'var(--good)':'var(--bad)';
+    if(!ok){const m=document.createElement('span');m.textContent=' ×';m.style.fontSize='11px';el.appendChild(m);} }
+  renderJudgeRow(); updateControls();
+}
+function allJudged(){
+  const it=curCard();
+  return it.blanks.every(b=>curBlankStatus[b.bid]==='correct'||curBlankStatus[b.bid]==='wrong');
+}
+function updateControls(){
+  const c=$('#controls'); const it=curCard();
+  if(allJudged()){ c.innerHTML=`<button class="btn" onclick="commitCard()">次へ ›</button>`; return; }
+  const anyPendingJudge=it.blanks.some(b=>curBlankStatus[b.bid]==='shown');
+  if(anyPendingJudge){ c.innerHTML=''; return; } // 判定待ち：判定バーのみ表示
+  // 開いていない穴がある状態
+  const nextTyping=it.blanks.find(b=>effRank(b.bid)==='c'&&curBlankStatus[b.bid]==='hidden');
+  let html=`<div class="allrevealed">空欄をタップ → 答えを見て ○× で判定（1つずつ）</div>`;
+  if(nextTyping){ html+=`<button class="btn" onclick="checkTyping()">入力した答えを採点</button>`; }
+  c.innerHTML=html;
+}
+function revealAll(){
+  const it=curCard();
+  it.blanks.forEach(b=>{ if(curBlankStatus[b.bid]!=='hidden')return;
+    const r=effRank(b.bid);
+    if(r==='c'){ const inp=document.querySelector(`input[data-bid="${b.bid}"]`);
+      if(inp){const sp=document.createElement('span');sp.className='blank shown';sp.dataset.bid=b.bid;sp.textContent=b.v;inp.replaceWith(sp);} }
+    else{ const el=document.querySelector(`.blank[data-bid="${b.bid}"]`); if(el){el.textContent=b.v;el.classList.add('shown');el.classList.remove('hint');} }
+    curBlankStatus[b.bid]='shown';
+  });
+  renderJudgeRow(); updateControls();
+}
+// カードの全穴判定を確定し、ランク更新＆次へ
+function exitToMenu(){
+  // 現在のカードは未確定のまま破棄。学習記録(session)は継続。
+  view='home'; render();
+}
+function commitCard(){
+  const it=curCard();
+  let allOk=true;
+  it.blanks.forEach(b=>{ const ok=curBlankStatus[b.bid]==='correct'; if(!ok)allOk=false;
+    const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style});
+    const kk=sessionLog.koma[it.komaId]||(sessionLog.koma[it.komaId]={name:it.koma,ok:0,total:0}); kk.total++; if(ok)kk.ok++;
+    gradeBlank(b.bid,ok); sessionLog.blanksTotal++; if(ok)sessionLog.blanksOk++; });
+  if(!askSet[it.id]) gradeItem(it.id,allOk); // 途中で区切った小論点は、残りの穴のため復習待ちに残す
+  sessionLog.items++; committedItems[it.id]=true; delete cardProgress[it.id];
+  if(session){session.log.items++; if(!session.log.komaNames.includes(it.koma))session.log.komaNames.push(it.koma); LS.set('session',session);}
+  // 次の未確定の小論点へ。無ければ終了。
+  let next=-1;
+  for(let k=qIdx+1;k<queue.length;k++){ if(!committedItems[queue[k]]){next=k;break;} }
+  if(next===-1) for(let k=0;k<queue.length;k++){ if(!committedItems[queue[k]]){next=k;break;} }
+  if(next===-1){ qIdx=queue.length; } else qIdx=next;
+  render();
+}
+
+// ===== ゲーム要素（ポイント・スロット・ランク・バッジ・ご褒美券） =====
+// ポイントとご褒美券は全科目共通(zhg_)、ランクと回答速度は科目ごと(zhs_)に保存する
+let wallet=Object.assign({points:0,total:0,tickets:[],coupons:[]},GS.get('wallet',{}));
+let badges=GS.get('badges',{});           // {バッジID: 獲得日時}
+let daily=GS.get('daily',{day:'',games:0});
+let goalGames=GS.get('goalGames',1);      // 1日の目標ゲーム数
+let ranks=LS.get('ranks',{});             // 論点ごとの習熟ランク
+let speed=LS.get('speed',{});             // 回答スタイルごとの平均回答時間(ミリ秒)
+let gameLog=LS.get('gameLog',[]);
+let result=null, lastStart={type:'due'}, setOpen=false;
+function saveWallet(){ GS.set('wallet',wallet); }
+function addPoints(n){ wallet.points+=n; wallet.total+=n; saveWallet(); }
+function dayKey(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function gamesToday(){ return daily.day===dayKey()?daily.games:0; }
+
+// ---- クリア条件（正答率のみ） ----
+function autoClearRate(now=new Date()){
+  const steps=[[new Date(2027,3,1),75],[new Date(2027,5,1),80],[new Date(2027,6,1),85],[new Date(2027,6,16),90]];
+  for(const [until,r] of steps) if(now<until) return r;
+  return 95;
+}
+function clearRate(){ return settings.clearRate||autoClearRate(); }
+function setClearRate(v){ settings.clearRate=v; LS.set('settings',settings); renderHome(); }
+function setGoal(v){ goalGames=v; GS.set('goalGames',v); renderHome(); }
+
+// ---- 回答時間：カードを開いた時／直前の判定から、答えを開くまで ----
+let clockAt=0;
+function clockReset(){ clockAt=Date.now(); }
+function clockLap(bids){ // 1穴60秒で打ち切り（中断した時間を混ぜないため）
+  if(!sessionLog||!sessionLog.times) return;
+  const t=Math.min(60000,(Date.now()-clockAt)/Math.max(1,bids.length));
+  bids.forEach(b=>{ if(!sessionLog.times[b]) sessionLog.times[b]={t,style:effRank(b)}; });
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) clockReset(); });
+const SPEED_MIN=20; // 平均とみなすのに必要な正解数
+function timeBonus(done){ // done:[{ok,t,style}] 正解だけを、同じスタイルの過去平均と比べる
+  let act=0,exp=0;
+  done.forEach(d=>{ const s=speed[d.style]; if(d.ok&&d.t&&s&&s.n>=SPEED_MIN){ act+=d.t; exp+=s.avg; } });
+  if(!exp) return {rate:0,ratio:null};
+  const r=act/exp;
+  let b=0; if(r<1) b=0.1*Math.min(1,(1-r)/0.3); else if(r>2) b=-0.1*Math.min(1,r-2);
+  return {rate:Math.round(b*100)/100,ratio:r};
+}
+function learnSpeed(done){
+  done.forEach(d=>{ if(!d.ok||!d.t)return; const s=speed[d.style]||(speed[d.style]={n:0,avg:0});
+    s.n++; s.avg+=(d.t-s.avg)/Math.min(s.n,100); });
+  LS.set('speed',speed);
+}
+
+// ---- 習熟ランク ----
+const TIERS=[{n:'ノービス',r:0,c:'#8a93a6'},{n:'ブロンズ',r:75,c:'#d08a4e'},{n:'シルバー',r:80,c:'#c3cede'},{n:'ゴールド',r:85,c:'#ffcf5c'},
+  {n:'プラチナ',r:90,c:'#7fe3d4'},{n:'ダイヤ',r:95,c:'#7cc4ff'},{n:'マスター',r:100,c:'#ff8fd0'}];
+const SUB=['','Ⅰ','Ⅱ','Ⅲ'];
+function rankName(r){ return TIERS[r.t].n+(r.t?SUB[r.s]:''); }
+function rankVal(r){ return r.t?(r.t-1)*3+r.s:0; }
+function komaRank(kid){ return ranks[kid]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0}; }
+function rankChip(r){ return `<span class="rankchip" style="color:${TIERS[r.t].c};border-color:${TIERS[r.t].c}">${rankName(r)}</span>`; }
+function nextRank(cur,ok,total){
+  const hit=t=>ok*100>=TIERS[t].r*total;
+  const r={t:cur.t,s:cur.s,played:cur.played+1,run:cur.run.map((n,t)=>t&&hit(t)?n+1:0)};
+  if(r.t&&!hit(r.t)){ // 未達：1段だけ下げる
+    if(r.s>1) r.s--; else { r.t--; r.s=r.t?3:0; }
+  } else if(r.t&&r.s<3){ r.s++; }
+  else if(r.t<6&&hit(r.t+1)){ // 大ランク昇格：連続達成の数だけ小ランクを飛び級
+    r.t++; r.s=Math.min(3,r.run[r.t]); }
+  return r;
+}
+
+// ---- バッジ ----
+const BADGES=[
+  ...[1000,5000,10000,30000,100000].map(v=>({id:'p'+v,g:'累積ポイント',n:v.toLocaleString()+'pt',ok:()=>wallet.total>=v})),
+  ...[3,7,14,30,60,100].map(v=>({id:'d'+v,g:'連続日数',n:v+'日連続',ok:()=>stats.streak>=v})),
+  ...[1,2,3,4,5,6].map(t=>({id:'r'+t,g:'論点の習熟',n:TIERS[t].n+'の論点',ok:()=>Object.values(ranks).some(r=>r.t>=t)})),
+  ...[1,10,50].map(v=>({id:'s'+v,g:'スピード',n:'タイムボーナス'+v+'回',ok:()=>(wallet.fast||0)>=v})),
+];
+function checkBadges(){ const got=BADGES.filter(b=>!badges[b.id]&&b.ok()); got.forEach(b=>badges[b.id]=Date.now());
+  if(got.length)GS.set('badges',badges); return got; }
+
+// ---- 声掛け（実際の行動だけを根拠にする）と格言 ----
+function voice(clear,firstToday){
+  const g=gamesToday(), d=stats.streak, pick=a=>a[Math.floor(Math.random()*a.length)];
+  const a=[];
+  if(d>=2) a.push(`${d}日続けて机に向かいました。あなたは学習を続ける人です。`);
+  if(g>=2) a.push(`今日${g}ゲーム目です。自分から戻ってきて、合格に向けて研鑽する人です。`);
+  if(clear) a.push('最後まで解き切り、基準を越えました。合格に向けて力を積み上げる人の1ゲームです。');
+  else a.push('基準には届きませんでしたが、最後まで解き切りました。弱点を見つけて直す人の1ゲームです。');
+  if(firstToday) a.push('今日も始めることができました。いちばん難しい一歩を踏み出せる人です。');
+  return pick(a);
+}
+const QUOTES=[
+  ['千里の行も、足下より始まる。','老子『老子』第六十四章','遠い道のりも、足元の一歩から始まります。'],
+  ['蹞歩を積まざれば、以て千里に至ること無し。','荀子『荀子』勧学篇','半歩ずつでも積まなければ、遠くへは行けません。'],
+  ['学びて時にこれを習う、また説ばしからずや。','孔子『論語』学而篇','学んだことをくり返し身につけるのは、うれしいことです。'],
+  ['学びて思わざれば則ち罔し。思いて学ばざれば則ち殆し。','孔子『論語』為政篇','覚えるだけでも、考えるだけでも足りません。'],
+  ['これを知る者は、これを好む者に如かず。これを好む者は、これを楽しむ者に如かず。','孔子『論語』雍也篇','楽しんで学ぶ人が、いちばん強いという教えです。'],
+  ['青は、これを藍より取りて、藍より青し。','荀子『荀子』勧学篇','学び続ければ、元の自分を超えていけます。'],
+  ['千日の稽古を鍛とし、万日の稽古を錬とす。','宮本武蔵『五輪書』水之巻','日々のくり返しが「鍛錬」になります。'],
+  ['なせば成る なさねば成らぬ 何事も 成らぬは人の なさぬなりけり','上杉鷹山','やれば成る。成らないのは、やらないからだという歌です。'],
+  ['学問は、ただ年月長く倦まずおこたらずして、はげみつとむるぞ肝要','本居宣長『うひ山ぶみ』','学び方よりも、飽きずに長く続けることが大切です。'],
+  ['少にして学べば、則ち壮にして為すことあり。壮にして学べば、則ち老いて衰えず。','佐藤一斎『言志晩録』','働き盛りの学びは、先の人生を支えます。'],
+  ['学問の要は活用にあるのみ。活用なき学問は無学に等し。','福沢諭吉『学問のすすめ』十二編','覚えたことは、使えて初めて力になります。'],
+  ['積小為大','二宮尊徳（『二宮翁夜話』の教え）','小さな積み重ねが、大きな成果になります。'],
+];
+
+// ---- 1ゲームの精算 ----
+const PT=10, OVER_PT=30;
+function drawMult(){ const x=Math.random()*100; return x<50?1:x<80?2:x<95?3:5; }
+function settlePending(silent){ // 回さずに離れたスロットは、抽選結果どおりに自動で精算する
+  const p=GS.get('pendingSlot',null); if(!p)return;
+  GS.set('pendingSlot',null); if(p.mult>1) addPoints(p.base*(p.mult-1));
+  if(!silent&&p.mult>1) toast(`スロット自動精算 ×${p.mult}`);
+}
+function finishGame(){
+  settlePending(true);
+  const firstToday=gamesToday()===0;
+  markStudiedToday(); stats.totalSessions++; const ps=predictedScore(); stats.scoreHist.push(ps); LS.set('stats',stats);
+  daily={day:dayKey(),games:gamesToday()+1}; GS.set('daily',daily);
+  const L=sessionLog, ok=L.blanksOk, total=L.blanksTotal, need=clearRate();
+  const clear=ok*100>=need*total;
+  const tb=timeBonus(L.done); learnSpeed(L.done);
+  const timed=L.done.filter(d=>d.t), avg=timed.length?timed.reduce((n,d)=>n+d.t,0)/timed.length/1000:null;
+  const base=clear?Math.round(ok*PT*(1+tb.rate)):Math.min(OVER_PT,total*3);
+  addPoints(base);
+  if(clear){ GS.set('pendingSlot',{base,mult:drawMult()}); if(tb.rate>0){ wallet.fast=(wallet.fast||0)+1; saveWallet(); } }
+  const moves=[];
+  Object.entries(L.koma).forEach(([kid,k])=>{ const before=komaRank(kid);
+    if(k.total>=20){ const after=nextRank(before,k.ok,k.total); ranks[kid]=after; moves.push({name:k.name,before,after}); }
+    else moves.push({name:k.name,before,after:before,small:true}); });
+  LS.set('ranks',ranks);
+  gameLog.push({at:Date.now(),ok,total,need,clear,avg,koma:L.koma}); gameLog=gameLog.slice(-500); LS.set('gameLog',gameLog);
+  result={clear,ok,total,need,tb,avg,base,gain:base,mult:null,moves,ps,goalNow:gamesToday()===goalGames,
+    prev:stats.scoreHist.length>1?stats.scoreHist[stats.scoreHist.length-2]:null,
+    voice:voice(clear,firstToday), quote:QUOTES[Math.floor(Math.random()*QUOTES.length)], badges:checkBadges()};
+}
+function playAgain(){ settlePending(); if(lastStart.type==='koma') startKoma(lastStart.kid); else startSession(); }
+function goHome(){ settlePending(); view='home'; render(); }
+function badgeLine(list){ return list.map(b=>`<div class="newbadge">🏅 バッジ獲得：${b.n}</div>`).join(''); }
+function renderSessionEnd(){
+  const r=result, rate=Math.floor(r.ok/r.total*100);
+  const need=Math.ceil(r.total*r.need/100);
+  const tb=r.tb.ratio===null?'平均を計測中':(r.tb.rate>0?'+':'')+Math.round(r.tb.rate*100)+'%';
+  const rows=r.moves.map(m=>{ const d=rankVal(m.after)-rankVal(m.before);
+    return `<div class="rankmove"><span>${escHtml(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?' <b class="up">昇格</b>':d<0?' <b class="down">1段降格</b>':''}</span></div>
+      ${m.small?'<p class="hint" style="margin:0 0 8px">この論点が20穴に満たないため、ランクは変わりません。</p>':''}`; }).join('');
+  app.innerHTML=`
+    <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEAR':'GAME OVER'}</div>
+      <div class="vr">${rate}<span>%</span></div>
+      <div class="vs">${r.total}穴中 ${r.ok}正解（クリアは${need}正解から）</div></div>
+    ${r.clear?slotHtml():`<div class="sumbox quote"><div class="qt">${r.quote[0]}</div><div class="qs">${r.quote[1]}</div><div class="qm">${r.quote[2]}</div></div>`}
+    <p class="voice">${r.voice}</p>
+    ${r.goalNow?'<div class="newbadge">🎯 今日の目標を達成しました</div>':''}
+    <div id="nb">${badgeLine(r.badges)}</div>
+    <div class="sumbox">
+      <div class="sumrow"><span class="k">獲得ポイント</span><span class="v" id="gain">${r.gain}pt</span></div>
+      ${r.clear?`<div class="sumrow"><span class="k">タイムボーナス</span><span class="v">${tb}</span></div>`:''}
+      ${r.avg!==null?`<div class="sumrow"><span class="k">1穴の平均時間</span><span class="v">${r.avg.toFixed(1)}秒</span></div>`:''}
+      <div class="sumrow"><span class="k">予想点</span><span class="v">${r.ps}/50${r.prev!==null&&r.ps!==r.prev?` <span class="${r.ps>r.prev?'up':'down'}">${r.ps>r.prev?'+':''}${r.ps-r.prev}</span>`:''}</span></div>
+      <div class="sumrow"><span class="k">復習待ち</span><span class="v">${dueCount()}問</span></div>
+    </div>
+    <div class="seg-lbl">習熟ランク</div><div class="sumbox" style="margin-top:6px">${rows}</div>
+    <button class="btn" onclick="playAgain()">${r.clear?'もう1ゲーム':'もう一度挑戦する'}</button>
+    <button class="btn sub" onclick="goHome()">ホームに戻る</button>
+    ${session?`<button class="btn sub" onclick="settlePending();view='summary';render()">学習を終了して記録を見る</button>`:''}`;
+  if(r.clear) slotInit();
+}
+
+// ---- スロット：目押しで狙えるのは📗(2倍)。⭐(3倍)と👑(5倍)は抽選だけで揃う ----
+const STRIP=['📗','✏️','⭐','☕','📗','🔖','👑','💡'], SYM={2:'📗',3:'⭐',5:'👑'}, CELL=56, STEP=130;
+let slot=null;
+function slotHtml(){ return `<div class="slotbox"><div class="reels">${[0,1,2].map(()=>`<div class="reel"><div class="strip">${[...STRIP,...STRIP,...STRIP].map(s=>`<div>${s}</div>`).join('')}</div></div>`).join('')}<div class="payline"></div></div>
+  <div class="slotmsg" id="slotmsg">📗 2倍　⭐ 3倍　👑 5倍</div>
+  <button class="btn" id="slotbtn" onclick="slotPress()">スロットを回す</button></div>`; }
+function slotInit(){ const p=GS.get('pendingSlot',null);
+  if(!p){ if(result.mult!==null) slotDone(true); return; }
+  slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null]}; slotDraw(); }
+function slotDraw(){ document.querySelectorAll('.reel .strip').forEach((e,i)=>{ e.style.transform=`translateY(${-((slot.pos[i]%8)+8-1)*CELL}px)`; }); }
+function slotLoop(t){
+  if(!slot||view!=='sessionend'||!$('#slotbtn')) return;
+  const dt=Math.min(50,t-(slot.last||t)); slot.last=t; let moving=false;
+  for(let i=0;i<3;i++){ const tg=slot.target[i];
+    if(tg===null){ slot.pos[i]+=dt/STEP; moving=true; }
+    else if(slot.pos[i]<tg){ slot.pos[i]=Math.min(tg,slot.pos[i]+dt/60); moving=true; } }
+  slotDraw();
+  if(moving) requestAnimationFrame(slotLoop); else slotDone();
+}
+function slotStopAt(i){ // 押した瞬間の絵柄。抽選が当たりなら、当たりの絵柄まで滑らせて補正する
+  let n=Math.round(slot.pos[i]); if(n<slot.pos[i]-0.3) n++;
+  const at=k=>STRIP[k%8], m=slot.p.mult;
+  if(m>1){ while(at(n)!==SYM[m]) n++; }
+  else if(i===2){ const a=at(slot.target[0]), b=at(slot.target[1]); while(a===b&&a!=='📗'&&at(n)===a) n++; }
+  return n;
+}
+function slotPress(){
+  if(!slot)return; const btn=$('#slotbtn');
+  if(slot.state==='idle'){ slot.state='spin'; btn.textContent='左を止める'; $('#slotmsg').textContent='📗を狙って止めてください'; requestAnimationFrame(slotLoop); return; }
+  if(slot.stopped>2)return;
+  slot.target[slot.stopped]=slotStopAt(slot.stopped); slot.stopped++;
+  if(slot.stopped<3) btn.textContent=['','中を止める','右を止める'][slot.stopped]; else btn.disabled=true;
+}
+function slotDone(again){
+  if(!again){ if(!GS.get('pendingSlot',null))return;
+    const s=slot.target.map(n=>STRIP[n%8]); let m=slot.p.mult; if(m===1&&s.every(x=>x==='📗')) m=2; // 目押し成功
+    GS.set('pendingSlot',null); if(m>1) addPoints(slot.p.base*(m-1));
+    result.mult=m; result.gain=slot.p.base*m;
+    const nb=checkBadges(); if(nb.length){ result.badges=result.badges.concat(nb); $('#nb').innerHTML=badgeLine(result.badges); } }
+  $('#slotbtn').style.display='none'; $('#gain').textContent=result.gain+'pt';
+  const e=$('#slotmsg'); e.className='slotmsg '+(result.mult>1?'win':''); e.textContent=result.mult>1?`${result.mult}倍！ ${result.gain}pt獲得`:`1倍 ${result.gain}pt獲得`;
+}
+
+// ---- ご褒美券・バッジ画面 ----
+function subHead(t){ return `<div class="topbar"><div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:4px 0">${t}</h1><button class="exitbtn" onclick="view='home';render()">ホームへ</button></div></div>`; }
+function renderRewards(){
+  app.innerHTML=`${subHead('ご褒美券')}
+    <div class="big-score"><div class="n">${wallet.points.toLocaleString()}<span style="font-size:20px">pt</span></div><div class="u">いま使えるポイント</div></div>
+    ${wallet.coupons.length?`<div class="seg-lbl">持っている券</div>${wallet.coupons.map((c,i)=>`<div class="rw"><span>🎟 ${escHtml(c.name)}</span><button class="btn good sm" onclick="useCoupon(${i},this)">使う</button></div>`).join('')}`:''}
+    <div class="seg-lbl">交換できる券</div>
+    ${wallet.tickets.length?wallet.tickets.map((t,i)=>{ const lack=t.cost-wallet.points; return `<div class="rw"><span>${escHtml(t.name)}<br><small>${t.cost.toLocaleString()}pt${lack>0?`（あと${lack.toLocaleString()}pt）`:''}</small></span><span style="white-space:nowrap"><button class="btn sm" ${lack>0?'disabled':''} onclick="buyTicket(${i})">交換</button> <button class="exitbtn" onclick="delTicket(${i},this)">削除</button></span></div>`; }).join(''):'<p class="hint">まだ券がありません。下から作れます。</p>'}
+    <div class="sumbox"><b>券を作る</b>
+      <input class="subjinput" id="rwname" maxlength="30" placeholder="例：ビール1缶、映画1本">
+      <input class="subjinput" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="必要ポイント（例：1500）">
+      <p class="hint">20穴のゲームを1回クリアすると、平均で300ptほどです。1500ptなら約5ゲーム分です。</p>
+      <button class="btn" onclick="addTicket()" style="margin-bottom:0">この券を追加</button></div>`;
+}
+function addTicket(){ const name=$('#rwname').value.trim(), cost=Math.floor(Number($('#rwcost').value));
+  if(!name){toast('券の名前を入れてください');return;} if(!(cost>0)){toast('必要ポイントを数字で入れてください');return;}
+  wallet.tickets.push({name,cost}); saveWallet(); renderRewards(); }
+function twoStep(el,msg){ if(el.dataset.sure)return true; el.dataset.sure=1; el.textContent=msg||'もう一度押す'; return false; }
+function delTicket(i,el){ if(!twoStep(el))return; wallet.tickets.splice(i,1); saveWallet(); renderRewards(); }
+function buyTicket(i){ const t=wallet.tickets[i]; if(!t||wallet.points<t.cost)return;
+  wallet.points-=t.cost; wallet.coupons.push({name:t.name,at:Date.now()}); saveWallet(); renderRewards(); toast('券に交換しました'); }
+function useCoupon(i,el){ if(!twoStep(el))return; const c=wallet.coupons.splice(i,1)[0]; saveWallet(); renderRewards(); toast(`${c.name}を使いました`); }
+function renderBadges(){
+  const gs=[...new Set(BADGES.map(b=>b.g))];
+  app.innerHTML=`${subHead(`バッジ ${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}`)}
+    ${gs.map(g=>`<div class="seg-lbl">${g}</div><div class="bgrid">${BADGES.filter(b=>b.g===g).map(b=>`<div class="bd ${badges[b.id]?'on':''}"><i>${badges[b.id]?'🏅':'🔒'}</i>${b.n}</div>`).join('')}</div>`).join('')}
+    <p class="note">累積ポイントは、券に交換しても減りません。</p>`;
+}
+
+// ===== 教材ファイルの読み込みと、記録のバックアップ =====
+// 教材はこのページには含めない。読み込んだ内容は、この端末の中だけに保存する
+let restoreData=null, ioMsg='';
+const isKey=k=>/^zh[gs]_/.test(k);
+function ioHtml(){ return `<div class="sumbox"><b>教材とバックアップ</b>
+    <p class="hint">教材も記録も、この端末の中だけに保存されます。</p>
+    ${ioMsg?`<div class="newbadge" id="iomsg">${escHtml(ioMsg)}</div>`:''}
+    ${restoreData?`<button class="btn bad" onclick="doRestore()">今の記録を消して、バックアップに戻す</button><button class="btn sub" onclick="restoreData=null;ioMsg='';render()">やめる</button>`
+    :`<label class="btn sub" style="text-align:center">ファイルを読み込む<input type="file" id="iofile" accept=".json,application/json" onchange="readFile(this)" style="display:none"></label>
+    <button class="btn sub" style="margin-bottom:0" onclick="saveBackup()">バックアップを保存する</button>`}</div>`; }
+function checkMaterial(d){ const id=/^[\w-]+$/, s=v=>typeof v==='string'&&v.length>0;
+  return d.subject&&id.test(d.subject.id)&&s(d.subject.title)&&/^#[0-9a-f]{6}$/i.test(d.subject.headColor||'#4f9dff')&&Array.isArray(d.komas)&&d.komas.length>0
+    &&d.komas.every(k=>id.test(k.id)&&s(k.name)&&/^[ABC]$/.test(k.importance)&&Array.isArray(k.items)&&k.items.length>0
+      &&k.items.every(i=>id.test(i.id)&&s(i.group)&&s(i.q)&&s(i.text)&&![k.name,i.group,i.q,i.text].some(t=>/[<>&]/.test(t)))); }
+async function readFile(inp){ const f=inp.files[0]; if(!f)return;
+  try{ const d=JSON.parse(await f.text());
+    if(d.type==='tango-material'){ if(!checkMaterial(d)) throw 0; addMaterial(d); }
+    else if(d.type==='tango-backup'&&d.data&&d.data.zhg_subjects&&Object.keys(d.data).every(isKey)){ restoreData=d.data; ioMsg=`${new Date(d.at).toLocaleString('ja-JP')}のバックアップです。`; }
+    else throw 0;
+  }catch(e){ ioMsg='このファイルは読み込めませんでした。'; }
+  render(); }
+function addMaterial(d){ // 同じ論点は差し替え、新しい論点は追加。学習記録は残す
+  const sid=d.subject.id; const fresh=!subjects.find(s=>s.id===sid);
+  if(fresh) subjects.push({id:sid,title:d.subject.title,headColor:d.subject.headColor||'#4f9dff',createdAt:Date.now()});
+  const key='zhs_'+sid+'_komaData'; let cur=[]; try{cur=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
+  d.komas.forEach(k=>{ const i=cur.findIndex(c=>c.id===k.id); if(i>=0)cur[i]=k; else cur.push(k); });
+  try{ localStorage.setItem(key,JSON.stringify(cur)); }catch(e){ if(fresh)subjects.pop(); ioMsg='保存できませんでした。端末の空き容量を確認してください。'; return; }
+  GS.set('subjects',subjects); switchSubject(sid);
+  ioMsg=`「${d.subject.title}」に${d.komas.length}論点を読み込みました。`; }
+function saveBackup(){ const data={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(isKey(k))data[k]=localStorage.getItem(k); }
+  const name=`tango-backup-${dayKey()}.json`, f=new File([JSON.stringify({type:'tango-backup',version:1,at:Date.now(),data})],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(e=>{ if(e.name!=='AbortError')dl(f); }); else dl(f); }
+function dl(f){ const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); }
+function doRestore(){ const old=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(isKey(k))old.push([k,localStorage.getItem(k)]); }
+  try{ old.forEach(([k])=>localStorage.removeItem(k)); Object.entries(restoreData).forEach(([k,v])=>localStorage.setItem(k,v)); }
+  catch(e){ Object.keys(restoreData).forEach(k=>localStorage.removeItem(k)); old.forEach(([k,v])=>localStorage.setItem(k,v)); restoreData=null; ioMsg='戻せませんでした。今の記録はそのままです。'; render(); return; }
+  location.reload(); }
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+function renderSummary(){
+  const sec=studiedSeconds(),startC=fmtClock(session.start),endC=fmtClock(Date.now());
+  const komas=session.log.komaNames.join('、')||'(なし)';
+  const copyText=komas;
+  app.innerHTML=`
+    <div class="topbar"><h1 style="margin:4px 0">学習記録サマリー</h1></div>
+    <div class="sumbox">
+      <div class="sumrow"><span class="k">開始時刻</span><span class="v">${startC}</span></div>
+      <div class="sumrow"><span class="k">終了時刻</span><span class="v">${endC}</span></div>
+      <div class="sumrow"><span class="k">学習時間</span><span class="v">${fmtDur(sec)}</span></div>
+      <div class="sumrow"><span class="k">実施論点</span><span class="v">${komas}</span></div>
+      <div class="sumrow"><span class="k">解いた問題</span><span class="v">${session.log.items}問</span></div>
+    </div>
+    <p class="hint">Studyplus貼り付け用（論点名のみ）</p>
+    <div class="copybox" id="cp">${copyText}</div>
+    <button class="btn" onclick='doCopy(${JSON.stringify(copyText)})'>📋 論点名をコピー</button>
+    <button class="btn sub" onclick="endStudy()">記録を終了してホームへ</button>`;
+  clearInterval(window._tick);
+}
+function doCopy(t){
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('コピーしました'));
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('コピーしました');}
+}
+function endStudy(){session=null;LS.set('session',null);view='home';render();}
+settlePending(); view='subjects'; render();
+</script>
+</body>
+</html>
