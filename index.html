@@ -149,7 +149,7 @@
   .rw small{color:var(--sub);font-weight:400;}.btn:disabled{opacity:.35;}
   .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px;}
   .bd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--sub);}
-  .bd i{display:block;font-style:normal;font-size:22px;}.bd.on{color:var(--ink);border-color:var(--warn);}
+  .bd svg{display:block;margin:0 auto 6px;}.newbadge.mdl{display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.4;}.newbadge small{font-size:12px;font-weight:400;}.newbadge svg{flex:none;}.rankchip svg{vertical-align:-4px;margin-right:3px;}.bd.on{color:var(--ink);border-color:var(--warn);}
   .gamebar{display:flex;gap:8px;margin:10px 0;}.gamebar button,.gamebar div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;font-size:11px;color:var(--sub);font-family:inherit;}
   .gamebar b{display:block;font-size:16px;color:var(--ink);line-height:1.4;}
   details.setbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;}
@@ -649,7 +649,7 @@ function renderHome(){
     <div class="gamebar">
       <div>今日の目標<b>${gamesToday()>=goalGames?'達成 🎯':gamesToday()+'/'+goalGames+' ゲーム'}</b></div>
       <button onclick="view='rewards';render()">ご褒美券 ›<b>${wallet.points.toLocaleString()}pt</b></button>
-      <button onclick="view='badges';render()">バッジ ›<b>${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}</b></button>
+      <button onclick="view='badges';render()">勲章 ›<b>${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}</b></button>
     </div>
     ${ITEMS.length===0?`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「科目を変える」の画面から、教材ファイルを読み込んでください。</p></div>`:`<button class="btn" onclick="startSession()" style="margin-top:14px">
       ${dueCount()?`学習スタート（${nextGameBlanks()}穴）`:'今日の復習は完了！（先取りする）'}
@@ -688,7 +688,7 @@ function renderHome(){
     <div class="seg">${[1,2,3].map(v=>`<button class="${goalGames===v?'on':''}" onclick="setGoal(${v})">${v}ゲーム</button>`).join('')}</div>
     </details>
     ${ITEMS.length?`<button class="btn sub" onclick="openEditPicker()">⚙ 穴埋め箇所を編集</button>`:''}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 1.1</p>`;
   if(studying){clearInterval(window._tick);window._tick=setInterval(()=>{const b=$('#recban span');if(b&&session)b.innerHTML='<span class="dot"></span>学習記録中 '+fmtDur(studiedSeconds());},1000);}
 }
 function setMode(m){settings.mode=m;LS.set('settings',settings);renderHome();}
@@ -945,7 +945,7 @@ const SUB=['','Ⅰ','Ⅱ','Ⅲ'];
 function rankName(r){ return TIERS[r.t].n+(r.t?SUB[r.s]:''); }
 function rankVal(r){ return r.t?(r.t-1)*3+r.s:0; }
 function komaRank(kid){ return ranks[kid]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0}; }
-function rankChip(r){ return `<span class="rankchip" style="color:${TIERS[r.t].c};border-color:${TIERS[r.t].c}">${rankName(r)}</span>`; }
+function rankChip(r){ return `<span class="rankchip" style="color:${TIERS[r.t].c};border-color:${TIERS[r.t].c}">${r.t?medal('r',r.t-1,'★',true,14):''}${rankName(r)}</span>`; }
 function nextRank(cur,ok,total){
   const hit=t=>ok*100>=TIERS[t].r*total;
   const r={t:cur.t,s:cur.s,played:cur.played+1,run:cur.run.map((n,t)=>t&&hit(t)?n+1:0)};
@@ -957,12 +957,27 @@ function nextRank(cur,ok,total){
   return r;
 }
 
+// ---- 勲章：リボン＋丸いメダル。リボンの色は種類、メダルの色は段階を表す ----
+const METAL=[['#e0a070','#a8643a','#6e3c1e'],['#eef2f8','#aab6c6','#66727f'],['#ffe28a','#eab02e','#94660c'],['#b8f4ea','#4fc0ae','#1f6f64'],['#c4e4ff','#5aa9ef','#1f5f9e'],['#ffc4e6','#ef6cb8','#98306e']];
+const RIBBON={p:['#c8324a','#f6d77a'],d:['#2f6fd0','#ffffff'],r:['#6a3fb5','#f6d77a'],s:['#1f8a5b','#ffffff'],x:['#3a4252','#4a5366']};
+let medalN=0;
+function medal(kind,level,label,on=true,size=64){
+  const [hi,mid,lo]=on?METAL[level]:['#4a5366','#3a4252','#2b3240'], [c1,c2]=RIBBON[on?kind:'x'], g='md'+(++medalN), ink=on?lo:'#6b7688';
+  return `<svg class="medal" width="${size}" height="${Math.round(size*78/64)}" viewBox="0 0 64 78" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs>
+    <path d="M16 2h32v18L32 31 16 20z" fill="${c1}"/><path d="M22 2h5v25.6l-5-3.5zM37 2h5v22.100l-5 3.500z" fill="${c2}"/><rect x="13" y="1" width="38" height="5" rx="2" fill="url(#${g})"/>
+    <circle cx="32" cy="32" r="4" fill="none" stroke="${mid}" stroke-width="2.500"/><circle cx="32" cy="54" r="21.500" fill="url(#${g})" stroke="${lo}" stroke-width="1"/><circle cx="32" cy="54" r="16.500" fill="${mid}" stroke="${hi}" stroke-width="1.500"/>
+    ${label==='★'?`<path d="M32 44.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z" fill="${ink}"/>`
+    :label==='⚡'?`<path d="M34.500 43l-9 12.500h6l-2 9.500 9-12.500h-6z" fill="${ink}"/>`
+    :`<text x="32" y="58.600" text-anchor="middle" font-size="${label.length>3?9.5:label.length>2?11:13}" font-weight="800" font-family="-apple-system,sans-serif" fill="${ink}">${label}</text>`}</svg>`;
+}
+function badgeMedal(b,on,size){ return medal(b.id[0],b.lv,b.lb,on,size); }
+
 // ---- バッジ ----
 const BADGES=[
-  ...[1000,5000,10000,30000,100000].map(v=>({id:'p'+v,g:'累積ポイント',n:v.toLocaleString()+'pt',ok:()=>wallet.total>=v})),
-  ...[3,7,14,30,60,100].map(v=>({id:'d'+v,g:'連続日数',n:v+'日連続',ok:()=>stats.streak>=v})),
-  ...[1,2,3,4,5,6].map(t=>({id:'r'+t,g:'論点の習熟',n:TIERS[t].n+'の論点',ok:()=>Object.values(ranks).some(r=>r.t>=t)})),
-  ...[1,10,50].map(v=>({id:'s'+v,g:'スピード',n:'タイムボーナス'+v+'回',ok:()=>(wallet.fast||0)>=v})),
+  ...[1000,5000,10000,30000,100000].map((v,i)=>({id:'p'+v,lv:i,lb:v/1000+'K',g:'累積ポイント',n:v.toLocaleString()+'pt',ok:()=>wallet.total>=v})),
+  ...[3,7,14,30,60,100].map((v,i)=>({id:'d'+v,lv:i,lb:''+v,g:'連続日数',n:v+'日連続',ok:()=>stats.streak>=v})),
+  ...[1,2,3,4,5,6].map(t=>({id:'r'+t,lv:t-1,lb:'★',g:'論点の習熟',n:TIERS[t].n+'の論点',ok:()=>Object.values(ranks).some(r=>r.t>=t)})),
+  ...[1,10,50].map((v,i)=>({id:'s'+v,lv:i,lb:'⚡',g:'スピード',n:'タイム加点'+v+'回',ok:()=>(wallet.fast||0)>=v})),
 ];
 function checkBadges(){ const got=BADGES.filter(b=>!badges[b.id]&&b.ok()); got.forEach(b=>badges[b.id]=Date.now());
   if(got.length)GS.set('badges',badges); return got; }
@@ -1025,7 +1040,7 @@ function finishGame(){
 }
 function playAgain(){ settlePending(); if(lastStart.type==='koma') startKoma(lastStart.kid); else startSession(); }
 function goHome(){ settlePending(); view='home'; render(); }
-function badgeLine(list){ return list.map(b=>`<div class="newbadge">🏅 バッジ獲得：${b.n}</div>`).join(''); }
+function badgeLine(list){ return list.map(b=>`<div class="newbadge mdl">${badgeMedal(b,true,52)}<span><small>勲章を獲得しました</small><br>${b.n}</span></div>`).join(''); }
 function renderSessionEnd(){
   const r=result, rate=Math.floor(r.ok/r.total*100);
   const need=Math.ceil(r.total*r.need/100);
@@ -1062,7 +1077,7 @@ function slotHtml(){ return `<div class="slotbox"><div class="reels">${[0,1,2].m
   <div class="slotmsg" id="slotmsg">📗 2倍　⭐ 3倍　👑 5倍</div>
   <button class="btn" id="slotbtn" onclick="slotPress()">スロットを回す</button></div>`; }
 function slotInit(){ const p=GS.get('pendingSlot',null);
-  if(!p){ if(result.mult!==null) slotDone(true); return; }
+  if(!p){ if(result.mult!==null){ if(slot)slotDraw(); slotDone(true); } return; }
   slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null]}; slotDraw(); }
 function slotDraw(){ document.querySelectorAll('.reel .strip').forEach((e,i)=>{ e.style.transform=`translateY(${-((slot.pos[i]%8)+8-1)*CELL}px)`; }); }
 function slotLoop(t){
@@ -1070,7 +1085,7 @@ function slotLoop(t){
   const dt=Math.min(50,t-(slot.last||t)); slot.last=t; let moving=false;
   for(let i=0;i<3;i++){ const tg=slot.target[i];
     if(tg===null){ slot.pos[i]+=dt/STEP; moving=true; }
-    else if(slot.pos[i]<tg){ slot.pos[i]=Math.min(tg,slot.pos[i]+dt/60); moving=true; } }
+    else if(slot.pos[i]!==tg){ const d=tg-slot.pos[i]; slot.pos[i]=d>0?Math.min(tg,slot.pos[i]+dt/60):Math.max(tg,slot.pos[i]-dt/300); moving=true; } }
   slotDraw();
   if(moving) requestAnimationFrame(slotLoop); else slotDone();
 }
@@ -1122,8 +1137,8 @@ function buyTicket(i){ const t=wallet.tickets[i]; if(!t||wallet.points<t.cost)re
 function useCoupon(i,el){ if(!twoStep(el))return; const c=wallet.coupons.splice(i,1)[0]; saveWallet(); renderRewards(); toast(`${c.name}を使いました`); }
 function renderBadges(){
   const gs=[...new Set(BADGES.map(b=>b.g))];
-  app.innerHTML=`${subHead(`バッジ ${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}`)}
-    ${gs.map(g=>`<div class="seg-lbl">${g}</div><div class="bgrid">${BADGES.filter(b=>b.g===g).map(b=>`<div class="bd ${badges[b.id]?'on':''}"><i>${badges[b.id]?'🏅':'🔒'}</i>${b.n}</div>`).join('')}</div>`).join('')}
+  app.innerHTML=`${subHead(`勲章 ${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}`)}
+    ${gs.map(g=>`<div class="seg-lbl">${g}</div><div class="bgrid">${BADGES.filter(b=>b.g===g).map(b=>`<div class="bd ${badges[b.id]?'on':''}">${badgeMedal(b,!!badges[b.id],58)}<span>${b.n}</span></div>`).join('')}</div>`).join('')}
     <p class="note">累積ポイントは、券に交換しても減りません。</p>`;
 }
 
