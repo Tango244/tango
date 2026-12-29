@@ -154,6 +154,16 @@
   .gamebar b{display:block;font-size:16px;color:var(--ink);line-height:1.4;}
   details.setbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;}
   details.setbox summary{font-weight:700;font-size:14px;cursor:pointer;}
+  .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 4px;padding:0 16px;scrollbar-width:none;}.tabs::-webkit-scrollbar{display:none;}
+  .tabs button{flex:none;background:var(--card2);border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:10px 16px;font-size:14px;font-weight:700;font-family:inherit;}.tabs .on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .myrank{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:13px;color:var(--sub);}.myrank .rankchip{font-size:19px;padding:6px 12px;border-radius:12px;}.myrank .rankchip svg{width:22px;height:27px;vertical-align:-6px;margin-right:6px;}
+  .rv{padding:4px 0 10px 12px;border-left:3px solid var(--accent);margin-bottom:12px;}.rv:last-child{margin-bottom:0;padding-bottom:4px;}.rv b{font-size:13px;color:var(--accent);}.rv p{margin:4px 0 0;font-size:15px;line-height:1.6;}
+  .rv.g{border-color:var(--good);}.rv.g b{color:var(--good);}.rv.w{border-color:var(--warn);}.rv.w b{color:var(--warn);}
+  .late{color:var(--warn);font-weight:700;}.item.my{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;display:flex;align-items:center;gap:12px;}.cbar{width:8px;height:36px;border-radius:4px;flex:none;}
+  .sumrow{gap:12px;}.sumrow .v{text-align:right;white-space:nowrap;}.sumrow small{font-size:12px;}
+  .timebar{width:100%;font-family:inherit;text-align:left;}.timebar b{color:var(--ink);font-size:16px;margin-left:6px;}
+  .day{padding:14px 16px;}.dayh,.dayr{display:flex;justify-content:space-between;}.dayr{font-size:14px;padding:4px 0;color:var(--sub);}.dayr span:last-child{color:var(--ink);font-weight:700;}.dayr i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;}
+  .tbar{display:flex;gap:2px;height:8px;margin:10px 0 6px;}.tbar i{border-radius:3px;min-width:3px;}.day summary{font-size:13px;color:var(--sub);margin-top:6px;cursor:pointer;padding:4px 0;}
 </style>
 </head>
 <body>
@@ -212,13 +222,13 @@ function plainAndRanges(text){
 }
 // user override ranges stored per item id
 let userRanges=LS.get('userRanges',{}); // {itemId:[[s,e],...]}
-function rangesFor(it){
-  if(userRanges[it.id]) return userRanges[it.id].slice();
+function rangesFor(it,ur=userRanges){
+  if(ur[it.id]) return ur[it.id].slice();
   return it._defRanges.slice();
 }
 // build parts from plain + ranges; stable bid by range index after sorting
-function buildParts(it){
-  const plain=it._plain; let ranges=rangesFor(it).slice().sort((a,b)=>a[0]-b[0]);
+function buildParts(it,ur=userRanges){
+  const plain=it._plain; let ranges=rangesFor(it,ur).slice().sort((a,b)=>a[0]-b[0]);
   // clamp & dedup/merge overlaps
   ranges=ranges.filter(r=>r[0]>=0&&r[1]<=plain.length&&r[1]>r[0]);
   const merged=[]; ranges.forEach(r=>{ const last=merged[merged.length-1];
@@ -267,7 +277,6 @@ function initSrs(id){ if(!srs[id]) srs[id]={interval:0,due:0,reps:0,ease:2.3}; r
 ITEMS.forEach(it=>initSrs(it.id));
 
 let stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
-let session=LS.get('session',null);
 let settings=LS.get('settings',{mode:'auto',manualRank:'b',manualReveal:'a',autoScroll:true});
 if(settings.autoScroll===undefined)settings.autoScroll=true;
 rebuildAllItems(); // 全状態の宣言後に項目を構築
@@ -290,7 +299,7 @@ function scrollToBlank(bid){
 
 const RANK_ORDER=['b','a','c'];
 const RANK_LABEL={b:'頭文字ヒント',a:'めくる',c:'タイピング'};
-const RANK_ROMAN={b:'Ⅰ',a:'Ⅱ',c:'Ⅲ'};
+const RANK_LV={b:'Lv.1',a:'Lv.2',c:'Lv.3'};
 function rankUp(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.min(i+1,2)]; }
 function rankDown(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.max(i-1,0)]; }
 
@@ -361,16 +370,6 @@ function markStudiedToday(){const t=todayStr(); if(stats.lastDay===t)return;
 function daysToExam(){return Math.max(0,Math.ceil((EXAM-Date.now())/DAY));}
 function toast(m){toastEl.textContent=m;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),1500);}
 
-// ---- study-time session ----
-let idleTimer=null;
-function studiedSeconds(){ if(!session)return 0; return session.accumSec+(session.running?Math.floor((Date.now()-session.runStart)/1000):0); }
-['click','touchstart','scroll'].forEach(e=>document.addEventListener(e,()=>{
-  if(session){ if(!session.running){session.running=true;session.runStart=Date.now();}
-    clearTimeout(idleTimer);
-    idleTimer=setTimeout(()=>{ if(session&&session.running){session.accumSec+=Math.floor((Date.now()-session.runStart)/1000);session.running=false;LS.set('session',session);} },90000);
-    LS.set('session',session);
-  }},{passive:true}));
-function fmtDur(sec){const m=Math.floor(sec/60),s=sec%60;return m+'分'+(s<10?'0':'')+s+'秒';}
 function fmtClock(ts){const d=new Date(ts);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}
 
 // ================= VIEWS =================
@@ -379,17 +378,17 @@ let curBlankStatus={}; // bid -> 'hidden'|'shown'|'correct'|'wrong' for current 
 let cardProgress={}; // itemId -> saved curBlankStatus（小論点移動で保持）
 let committedItems={}; // itemId -> true（この回で確定済み）
 
-function render(){ clearInterval(window._tick); window.scrollTo(0,0);
+function render(){ timeTick(); window.scrollTo(0,0);
   if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
   else if(view==='home')renderHome(); else if(view==='card')renderCard();
-  else if(view==='sessionend')renderSessionEnd(); else if(view==='summary')renderSummary();
+  else if(view==='sessionend')renderSessionEnd(); else if(view==='mypage')renderMy(); else if(view==='log')renderLog();
   else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
   else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
 
 // ===== 科目選択画面 =====
 function renderSubjects(){
   app.innerHTML=`
-    <div class="topbar"><h1 style="margin:4px 0">科目を選ぶ</h1></div>
+    <div class="topbar"><div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:4px 0">科目を選ぶ</h1><button class="exitbtn" onclick="openMy()">マイページ</button></div></div>
     <p class="hint">学習する科目を選んでください。</p>
     <div class="koma-list">
       ${subjects.map(s=>{
@@ -463,7 +462,6 @@ function reloadSubjectState(){
   srs=LS.get('srs',{});
   stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
   userRanges=LS.get('userRanges',{});
-  session=LS.get('session',null);
   settings=LS.get('settings',{mode:'auto',manualRank:'b',manualReveal:'a',autoScroll:true});
   if(settings.autoScroll===undefined)settings.autoScroll=true;
   ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]);
@@ -625,7 +623,7 @@ function editMove(d){ if(editingRange)editingRange=null; editIdx+=d; render(); }
 function finishEdit(){ editingRange=null; view='home'; render(); }
 
 function renderHome(){
-  const ps=predictedScore(), studying=!!session;
+  const ps=predictedScore();
   const subj=curSubject();
   app.innerHTML=`
     <div class="topbar">
@@ -634,22 +632,19 @@ function renderHome(){
           <span style="width:8px;height:20px;border-radius:4px;background:${subj&&subj.headColor?subj.headColor:'#4f9dff'};display:inline-block"></span>
           ${subj?escHtml(subj.title):''}
         </div>
-        <button class="exitbtn" onclick="view='subjects';render()">科目を変える</button>
+        <span style="white-space:nowrap"><button class="exitbtn" onclick="openMy()">マイページ</button> <button class="exitbtn" onclick="view='subjects';render()">科目を変える</button></span>
       </div>
       <div class="stats">
       <div class="stat"><div class="v score">${ps}</div><div class="l">予想点(50)</div></div>
-      <div class="stat"><div class="v streak">${stats.streak}</div><div class="l">連続日数</div></div>
+      <div class="stat"><div class="v streak">${curStreak(stats)}</div><div class="l">連続日数</div></div>
       <div class="stat"><div class="v">${dueCount()}</div><div class="l">復習待ち</div></div>
       <div class="stat"><div class="v">${daysToExam()}</div><div class="l">本番まで</div></div>
     </div></div>
-    <div class="rec-banner ${studying?'on':''}" id="recban">
-      <span>${studying?'<span class="dot"></span>学習記録中 '+fmtDur(studiedSeconds()):'学習記録：停止中'}</span>
-      <button class="btn ${studying?'stop':'rec'} sm" onclick="toggleStudy()">${studying?'学習終了':'学習開始'}</button>
-    </div>
+    <button class="rec-banner timebar" onclick="openLog()"><span>今日の学習<b>${todayText()}</b></span><span>学習ログ ›</span></button>
     <div class="gamebar">
       <div>今日の目標<b>${gamesToday()>=goalGames?'達成 🎯':gamesToday()+'/'+goalGames+' ゲーム'}</b></div>
       <button onclick="view='rewards';render()">ご褒美券 ›<b>${wallet.points.toLocaleString()}pt</b></button>
-      <button onclick="view='badges';render()">勲章 ›<b>${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}</b></button>
+      <button onclick="view='badges';render()">メダル ›<b>${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}</b></button>
     </div>
     ${ITEMS.length===0?`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「科目を変える」の画面から、教材ファイルを読み込んでください。</p></div>`:`<button class="btn" onclick="startSession()" style="margin-top:14px">
       ${dueCount()?`学習スタート（${nextGameBlanks()}穴）`:'今日の復習は完了！（先取りする）'}
@@ -672,9 +667,9 @@ function renderHome(){
     </div>
     ${settings.mode==='manual'?`
       <div class="seg-lbl">回答方法（全論点に一律適用）</div>
-      <div class="seg">${[['b','頭文字ヒント'],['a','めくる'],['c','タイピング']].map(([v,l])=>`<button class="${settings.manualRank===v?'on':''}" onclick="setManual('${v}')">${l}</button>`).join('')}</div>
+      <div class="seg">${[['b','Lv.1 頭文字'],['a','Lv.2 めくる'],['c','Lv.3 入力']].map(([v,l])=>`<button class="${settings.manualRank===v?'on':''}" onclick="setManual('${v}')">${l}</button>`).join('')}</div>
       <p class="hint" style="margin-top:8px">※マニュアルの結果もAIオートの単語ランクに反映されます。</p>
-    `:`<p class="hint" style="margin-top:10px">各単語を、過去の正答率で自動レベル調整。初回=頭文字ヒント→正答でめくる→タイピングへ昇格、誤答で降格。弱い単語だけ手厚くなります。</p>`}
+    `:`<p class="hint" style="margin-top:10px">各単語を、過去の正答率で自動レベル調整。初回はLv.1（頭文字ヒント）。正答でLv.2（めくる）、Lv.3（タイピング）へ上がり、誤答で1つ下がります。弱い単語だけ手厚くなります。</p>`}
     <div class="seg-lbl">1ゲームの穴の数</div>
     <div class="seg">${[[10,'10 サクッと'],[20,'20 標準'],[30,'30 じっくり']].map(([n,l])=>`<button class="${gameSize()===n?'on':''}" onclick="setGameSize(${n})">${l}</button>`).join('')}</div>
     <div class="seg-lbl">自動スクロール（選択した穴を見やすい位置へ）</div>
@@ -688,22 +683,15 @@ function renderHome(){
     <div class="seg">${[1,2,3].map(v=>`<button class="${goalGames===v?'on':''}" onclick="setGoal(${v})">${v}ゲーム</button>`).join('')}</div>
     </details>
     ${ITEMS.length?`<button class="btn sub" onclick="openEditPicker()">⚙ 穴埋め箇所を編集</button>`:''}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 1.1</p>`;
-  if(studying){clearInterval(window._tick);window._tick=setInterval(()=>{const b=$('#recban span');if(b&&session)b.innerHTML='<span class="dot"></span>学習記録中 '+fmtDur(studiedSeconds());},1000);}
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 1.2</p>`;
 }
 function setMode(m){settings.mode=m;LS.set('settings',settings);renderHome();}
 function setManual(r){settings.manualRank=r;LS.set('settings',settings);renderHome();}
 function setScroll(v){settings.autoScroll=v;LS.set('settings',settings);renderHome();}
 
-function toggleStudy(){
-  if(session){ if(session.running)session.accumSec+=Math.floor((Date.now()-session.runStart)/1000);
-    view='summary';render(); }
-  else{ session={start:Date.now(),accumSec:0,running:true,runStart:Date.now(),log:{items:0,groups:[],komaNames:[]}};
-    LS.set('session',session);renderHome(); }
-}
 function beginGame(items,name){ queue=packGame(items); if(!queue.length){toast('出題できる穴がありません');return;}
   qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{}};
-  if(!session)toggleStudy(); view='card'; render(); }
+  touchedAt=Date.now(); view='card'; render(); }
 const byDue=(a,b)=>(srs[a.id].due||0)-(srs[b.id].due||0);
 function startSession(){ lastStart={type:'due'}; const ids=buildQueue();
   beginGame(ids.length?ids.map(id=>ITEMS.find(i=>i.id===id)):ITEMS.slice().sort(byDue)); }
@@ -727,9 +715,9 @@ function renderCard(){
     const judged=curBlankStatus[p.bid]==='correct'||curBlankStatus[p.bid]==='wrong';
     if(judged){ const ok=curBlankStatus[p.bid]==='correct';
       return `<span class="blank shown judged" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="reopenJudged('${p.bid}')" style="border-color:${ok?'var(--good)':'var(--bad)'};color:${ok?'var(--good)':'var(--bad)'}">${p.v}${ok?' ○':' ×'}</span>`; }
-    if(r==='c'){ return `<input class="typing" data-bid="${p.bid}" placeholder="?" autocapitalize="off" autocomplete="off"><span class="lvtag ${lvcls}" style="margin-left:2px">打</span>`; }
+    if(r==='c'){ return `<input class="typing" data-bid="${p.bid}" placeholder="?" autocapitalize="off" autocomplete="off"><span class="lvtag ${lvcls}" style="margin-left:2px">Lv.3</span>`; }
     const hint = r==='b'? p.v.charAt(0) : '';
-    return `<span class="blank ${r==='b'?'hint':''}" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="tapBlank(this)">${r==='b'?hint+'…':'■■'}<span class="lv">${RANK_ROMAN[r]}</span></span>`;
+    return `<span class="blank ${r==='b'?'hint':''}" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="tapBlank(this)">${r==='b'?hint+'…':'■■'}<span class="lv">${RANK_LV[r]}</span></span>`;
   }).join('');
   app.innerHTML=`
     <div class="topbar">
@@ -744,7 +732,7 @@ function renderCard(){
       <div class="stats">
       <div class="stat"><div class="v">${it.koma}</div><div class="l">論点</div></div>
       <div class="stat"><div class="v" style="font-size:13px">${it.group.replace(/^[0-9]+\./,'')}</div><div class="l">小論点</div></div>
-      <div class="stat"><div class="v" style="font-size:13px">${settings.mode==='auto'?'オート':'一律'+RANK_LABEL[settings.manualRank]}</div><div class="l">モード</div></div>
+      <div class="stat"><div class="v" style="font-size:13px">${settings.mode==='auto'?'オート':RANK_LV[settings.manualRank]+' 一律'}</div><div class="l">モード</div></div>
     </div></div>
     <div class="group-tag">${it.group}</div>
     <div class="qcard">
@@ -868,7 +856,7 @@ function revealAll(){
 }
 // カードの全穴判定を確定し、ランク更新＆次へ
 function exitToMenu(){
-  // 現在のカードは未確定のまま破棄。学習記録(session)は継続。
+  // 現在のカードは未確定のまま破棄する。
   view='home'; render();
 }
 function commitCard(){
@@ -880,7 +868,7 @@ function commitCard(){
     gradeBlank(b.bid,ok); sessionLog.blanksTotal++; if(ok)sessionLog.blanksOk++; });
   if(!askSet[it.id]) gradeItem(it.id,allOk); // 途中で区切った小論点は、残りの穴のため復習待ちに残す
   sessionLog.items++; committedItems[it.id]=true; delete cardProgress[it.id];
-  if(session){session.log.items++; if(!session.log.komaNames.includes(it.koma))session.log.komaNames.push(it.koma); LS.set('session',session);}
+  noteKoma(it.koma);
   // 次の未確定の小論点へ。無ければ終了。
   let next=-1;
   for(let k=qIdx+1;k<queue.length;k++){ if(!committedItems[queue[k]]){next=k;break;} }
@@ -957,7 +945,7 @@ function nextRank(cur,ok,total){
   return r;
 }
 
-// ---- 勲章：リボン＋丸いメダル。リボンの色は種類、メダルの色は段階を表す ----
+// ---- メダル：リボン＋丸い本体。リボンの色は種類、メダルの色は段階を表す ----
 const METAL=[['#e0a070','#a8643a','#6e3c1e'],['#eef2f8','#aab6c6','#66727f'],['#ffe28a','#eab02e','#94660c'],['#b8f4ea','#4fc0ae','#1f6f64'],['#c4e4ff','#5aa9ef','#1f5f9e'],['#ffc4e6','#ef6cb8','#98306e']];
 const RIBBON={p:['#c8324a','#f6d77a'],d:['#2f6fd0','#ffffff'],r:['#6a3fb5','#f6d77a'],s:['#1f8a5b','#ffffff'],x:['#3a4252','#4a5366']};
 let medalN=0;
@@ -1040,7 +1028,7 @@ function finishGame(){
 }
 function playAgain(){ settlePending(); if(lastStart.type==='koma') startKoma(lastStart.kid); else startSession(); }
 function goHome(){ settlePending(); view='home'; render(); }
-function badgeLine(list){ return list.map(b=>`<div class="newbadge mdl">${badgeMedal(b,true,52)}<span><small>勲章を獲得しました</small><br>${b.n}</span></div>`).join(''); }
+function badgeLine(list){ return list.map(b=>`<div class="newbadge mdl">${badgeMedal(b,true,52)}<span><small>メダルを獲得しました</small><br>${b.n}</span></div>`).join(''); }
 function renderSessionEnd(){
   const r=result, rate=Math.floor(r.ok/r.total*100);
   const need=Math.ceil(r.total*r.need/100);
@@ -1066,7 +1054,7 @@ function renderSessionEnd(){
     <div class="seg-lbl">習熟ランク</div><div class="sumbox" style="margin-top:6px">${rows}</div>
     <button class="btn" onclick="playAgain()">${r.clear?'もう1ゲーム':'もう一度挑戦する'}</button>
     <button class="btn sub" onclick="goHome()">ホームに戻る</button>
-    ${session?`<button class="btn sub" onclick="settlePending();view='summary';render()">学習を終了して記録を見る</button>`:''}`;
+    <button class="btn sub" onclick="settlePending();openMy(currentSubjectId)">マイページで講評を見る</button>`;
   if(r.clear) slotInit();
 }
 
@@ -1137,9 +1125,145 @@ function buyTicket(i){ const t=wallet.tickets[i]; if(!t||wallet.points<t.cost)re
 function useCoupon(i,el){ if(!twoStep(el))return; const c=wallet.coupons.splice(i,1)[0]; saveWallet(); renderRewards(); toast(`${c.name}を使いました`); }
 function renderBadges(){
   const gs=[...new Set(BADGES.map(b=>b.g))];
-  app.innerHTML=`${subHead(`勲章 ${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}`)}
+  app.innerHTML=`${subHead(`メダル ${BADGES.filter(b=>badges[b.id]).length}/${BADGES.length}`)}
     ${gs.map(g=>`<div class="seg-lbl">${g}</div><div class="bgrid">${BADGES.filter(b=>b.g===g).map(b=>`<div class="bd ${badges[b.id]?'on':''}">${badgeMedal(b,!!badges[b.id],58)}<span>${b.n}</span></div>`).join('')}</div>`).join('')}
     <p class="note">累積ポイントは、券に交換しても減りません。</p>`;
+}
+
+// ===== 学習時間の自動計測：問題の画面を開き、操作している間だけ数える =====
+// studyLog = {日付:{科目ID:{s:秒,a:開始時刻,z:終了時刻,k:[論点名]}}}（全科目共通で保存）
+const IDLE=60000; // この時間(ミリ秒)操作がなければ止める
+let studyLog=GS.get('studyLog',{}), studyNames=GS.get('studyNames',{});
+let touchedAt=0, tickAt=0, timeDirty=false;
+function logEntry(){ const day=studyLog[dayKey()]||(studyLog[dayKey()]={}), sj=curSubject();
+  studyNames[currentSubjectId]={t:sj.title,c:sj.headColor||'#4f9dff'}; // 科目を消してもログの名前は残す
+  return day[currentSubjectId]||(day[currentSubjectId]={s:0,a:Date.now(),z:Date.now(),k:[]}); }
+function timeTick(){ const now=Date.now(), from=tickAt; tickAt=0;
+  if(view!=='card'||document.hidden) return timeSave();
+  tickAt=now; if(!from||now-touchedAt>IDLE) return timeSave();
+  const e=logEntry(); e.s+=Math.min(5000,now-from)/1000; e.z=now; timeDirty=true; // 中断中の空白は最大5秒で打ち切る
+  if(e.s%5<1) timeSave(); }
+function timeSave(){ if(!timeDirty)return; timeDirty=false; GS.set('studyLog',studyLog); GS.set('studyNames',studyNames); }
+function noteKoma(name){ const e=logEntry(); if(!e.k.includes(name))e.k.push(name); timeDirty=true; timeSave(); }
+setInterval(timeTick,1000);
+['pointerdown','touchstart','keydown','input','scroll'].forEach(ev=>document.addEventListener(ev,()=>{touchedAt=Date.now();},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{ if(document.hidden)timeTick(); else { tickAt=0; touchedAt=Date.now(); } });
+window.addEventListener('pagehide',timeTick);
+const toMin=s=>Math.round(s/60);
+function minText(m,s){ return m?(m>=60?`${Math.floor(m/60)}時間${m%60?m%60+'分':''}`:m+'分'):s>0?'1分未満':'0分'; }
+function dayTime(key){ const r=Object.entries(studyLog[key]||{}).filter(([,e])=>e.s>0).map(([id,e])=>{ const sj=subjects.find(x=>x.id===id);
+    return {id,...e,m:toMin(e.s),t:sj?sj.title:(studyNames[id]||{t:'削除した科目'}).t,c:sj?sj.headColor:(studyNames[id]||{c:'#8a93a6'}).c}; }).sort((a,b)=>b.s-a.s);
+  return {key,rows:r,m:r.reduce((n,e)=>n+e.m,0),s:r.reduce((n,e)=>n+e.s,0)}; } // 合計は、表示する分の合計と必ず一致させる
+const keyDate=k=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); };
+const keyOf=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function daysAgo(k){ return Math.round((keyDate(dayKey())-keyDate(k))/DAY); }
+function lastDays(n){ const t=keyDate(dayKey()); return [...Array(n)].map((_,i)=>keyOf(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i))); }
+function todayText(){ const d=dayTime(dayKey()); return minText(d.m,d.s); }
+let logShow=14;
+function openLog(){ logShow=14; view='log'; render(); }
+function renderLog(){
+  timeSave(); const all=Object.keys(studyLog).map(dayTime).filter(d=>d.rows.length).sort((a,b)=>keyDate(b.key)-keyDate(a.key));
+  const wk=lastDays(7).map(dayTime), sum=a=>[a.reduce((n,d)=>n+d.m,0),a.reduce((n,d)=>n+d.s,0)], max=Math.max(1,...all.slice(0,logShow).map(d=>d.s));
+  app.innerHTML=`${subHead('学習ログ')}
+    <div class="stats" style="margin:14px 0"><div class="stat"><div class="v">${todayText()}</div><div class="l">今日</div></div>
+      <div class="stat"><div class="v">${minText(...sum(wk))}</div><div class="l">直近7日</div></div><div class="stat"><div class="v">${minText(...sum(all))}</div><div class="l">累計</div></div></div>
+    ${all.length?all.slice(0,logShow).map(d=>{ const dt=keyDate(d.key), ks=[...new Set(d.rows.flatMap(r=>r.k))];
+      return `<div class="sumbox day"><div class="dayh"><b>${dt.getMonth()+1}/${dt.getDate()}（${'日月火水木金土'[dt.getDay()]}）</b><b>合計 ${minText(d.m,d.s)}</b></div>
+        <div class="tbar">${d.rows.map(r=>`<i style="width:${r.s/max*100}%;background:${r.c}"></i>`).join('')}</div>
+        ${d.rows.map(r=>`<div class="dayr"><span><i style="background:${r.c}"></i>${escHtml(r.t)}</span><span>${minText(r.m,r.s)}</span></div>`).join('')}
+        <details><summary>時刻と論点</summary>${d.rows.map(r=>`<p class="hint" style="margin:6px 0 0">${escHtml(r.t)}：${fmtClock(r.a)}〜${fmtClock(r.z)}${r.k.length?'<br>'+escHtml(r.k.join('、')):''}</p>`).join('')}
+        ${ks.length?`<button class="btn sub" style="margin-bottom:0" onclick="doCopy(logKomas('${d.key}'))">論点名をコピー（Studyplus用）</button>`:''}</details></div>`; }).join('')
+      :'<p class="hint">まだ記録がありません。問題を解くと、時間が自動で記録されます。</p>'}
+    ${all.length>logShow?'<button class="btn sub" onclick="logShow+=30;renderLog()">もっと見る</button>':''}
+    <p class="note">問題の画面を開いている時間だけを数えます。60秒操作がない時や、ほかのアプリに移った時は止まります。</p>`;
+}
+function logKomas(k){ return [...new Set(dayTime(k).rows.flatMap(r=>r.k))].join('、'); }
+
+// ===== マイページ：全科目平均と、科目ごとの成績 =====
+let myTab='all';
+function sget(sid,k,d){ try{ return JSON.parse(localStorage.getItem('zhs_'+sid+'_'+k))??d; }catch(e){ return d; } }
+function curStreak(st){ const k=st&&st.lastDay; return k&&daysAgo(k)<=1?st.streak:0; }
+const rateOf=g=>{ const t=g.reduce((n,x)=>n+x.total,0); return t?g.reduce((n,x)=>n+x.ok,0)/t*100:null; };
+const secOf=g=>{ const a=g.filter(x=>x.avg!==null&&x.avg!==undefined), t=a.reduce((n,x)=>n+x.total,0); return t?a.reduce((n,x)=>n+x.avg*x.total,0)/t:null; };
+const mean=a=>{ const v=a.filter(x=>x!==null); return v.length?v.reduce((n,x)=>n+x,0)/v.length:null; };
+function valRank(v){ v=Math.floor(v+1e-9); return v<=0?{t:0,s:0}:{t:Math.ceil(v/3),s:(v-1)%3+1}; } // 平均は切り捨て
+function subjData(s){
+  const komas=sget(s.id,'komaData',null)||(s.id==='sample'?window.SAMPLE:[]), log=sget(s.id,'gameLog',[]), rk=sget(s.id,'ranks',{}), sr=sget(s.id,'srs',{}), bl=sget(s.id,'blanks',{}), ur=sget(s.id,'userRanges',{}), st=sget(s.id,'stats',{}), set=sget(s.id,'settings',{});
+  const now=Date.now(), last=log.length?log[log.length-1].at:null, r10=log.slice(-10), p10=log.slice(-20,-10); let due=0,fresh=0,weak=[];
+  const topics=komas.map(k=>{ const g=log.filter(x=>x.koma&&x.koma[k.id]), r=rk[k.id]||{t:0,s:0};
+    k.items.forEach(it=>{ const q=sr[it.id]; if(!q||(q.due||0)<=now)due++; if(!q||!q.reps)fresh++;
+      const pr=plainAndRanges(it.text); buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur).forEach(p=>{ const b=p.bid&&bl[p.bid]; if(b&&b.reps>=2&&b.ok/b.reps<=.6) weak.push({w:p.v,q:it.q,ok:b.ok,n:b.reps}); }); });
+    return {name:k.name,r,val:rankVal(r),n:g.length,holes:g.slice(-10).reduce((n,x)=>n+x.koma[k.id].total,0),rate:rateOf(g.slice(-10).map(x=>x.koma[k.id])),last:g.length?g[g.length-1].at:null}; });
+  weak.sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n);
+  return {s,topics,log,n:log.length,last,gap:last?daysAgo(keyOf(new Date(last))):null,streak:curStreak(st),val:topics.length?topics.reduce((n,t)=>n+t.val,0)/topics.length:0,
+    rate:rateOf(r10),all:rateOf(log),prev:p10.length>=3?rateOf(p10):null,sec:secOf(r10),psec:p10.length>=3?secOf(p10):null,need:set.clearRate||autoClearRate(),due,fresh,weak,speed:sget(s.id,'speed',{}),
+    time:Object.values(studyLog).reduce((n,d)=>n+(d[s.id]?toMin(d[s.id].s):0),0)};
+}
+function mySubjects(){ const l=subjects.map(subjData).filter(d=>d.topics.length), real=l.filter(d=>d.s.id!=='sample'); return real.length?real:l; } // お試しは平均に含めない
+function allStreak(ds){ const days=new Set(ds.flatMap(d=>d.log.map(g=>keyOf(new Date(g.at))))), l=lastDays(400); let i=days.has(l[0])?0:1, n=0; while(i<l.length&&days.has(l[i])){n++;i++;} return n; }
+const P=x=>Math.round(x), F1=x=>x.toFixed(1);
+// 講評：記録の数字だけを根拠に、良い点・伸びしろ・次の一手を選ぶ
+function reviewSubject(d){
+  const good=[],grow=[]; let next; if(!d.n) return {good:[],grow:[],next:`まだ記録がありません。まず1ゲーム遊ぶと、良い点と伸びしろが出ます。`};
+  const up=d.prev!==null?d.rate-d.prev:0, fast=d.psec&&d.sec?1-d.sec/d.psec:0, tt=d.topics.filter(t=>t.holes>=10&&t.rate!==null).sort((a,b)=>b.rate-a.rate), base=`直近${Math.min(10,d.n)}ゲーム`;
+  if(up>=3) good.push(`正答率が、その前の10ゲームより${P(up)}ポイント上がりました。`);
+  if(d.rate>=d.need) good.push(`${base}の正答率は${P(d.rate)}%で、クリアの目安${d.need}%に届いています。`);
+  if(fast>=.1) good.push(`1穴あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に縮まりました。`);
+  if(d.streak>=2) good.push(`${d.streak}日続けて取り組んでいます。学習を続ける人の記録です。`);
+  if(tt.length>1) good.push(`「${tt[0].name}」は正答率${P(tt[0].rate)}%で、いちばん安定しています。`);
+  if(!good.length) good.push(`${d.n}ゲームを最後まで解き切りました。弱点を見つける土台ができています。`);
+  if(d.weak.length) grow.push(`「${d.weak[0].w}」（${d.weak[0].q}）は${d.weak[0].n}回中${d.weak[0].ok}回の正解です。ここが固まると点につながります。`);
+  if(d.rate<d.need) grow.push(`${base}の正答率は${P(d.rate)}%です。クリアの目安${d.need}%まで、あと${Math.max(1,d.need-P(d.rate))}ポイントです。`);
+  if(tt.length>1&&tt[tt.length-1].rate<tt[0].rate-5) grow.push(`「${tt[tt.length-1].name}」は正答率${P(tt[tt.length-1].rate)}%で、伸びる余地がいちばん大きい論点です。`);
+  if(up<=-3) grow.push(`正答率が、その前の10ゲームより${P(-up)}ポイント下がっています。`);
+  if(fast<=-.15) grow.push(`1穴あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に延びています。`);
+  if(d.fresh) grow.push(`まだ解いていない小論点が${d.fresh}問あります。`);
+  if(!grow.length) grow.push('今の記録では、目立つ弱点はありません。難しい出題レベルでの速さが次の伸びしろです。');
+  if(d.gap>=3) next=`${d.gap}日空いています。今日は1ゲームだけ再開しましょう。`;
+  else if(d.due) next=`復習待ちが${d.due}問あります。「学習スタート」から片付けましょう。`;
+  else next='今日の復習は終わっています。余力があれば、弱い論点を選んで1ゲーム遊びましょう。';
+  if(d.n<3) next+=`（まだ${d.n}ゲームなので、傾向は参考程度です）`;
+  return {good:good.slice(0,2),grow:grow.slice(0,2),next};
+}
+function reviewAll(ds){
+  const pl=ds.filter(d=>d.n); if(!pl.length) return {good:[],grow:[],next:'まだ記録がありません。まず1ゲーム遊びましょう。'}; if(ds.length===1) return reviewSubject(ds[0]);
+  const good=[],grow=[], by=pl.slice().sort((a,b)=>b.rate-a.rate), hi=by[0], lo=by[by.length-1], up=pl.filter(d=>d.prev!==null&&d.rate-d.prev>=3).sort((a,b)=>(b.rate-b.prev)-(a.rate-a.prev))[0], gap=pl.slice().sort((a,b)=>b.gap-a.gap)[0], none=ds.filter(d=>!d.n), n=allStreak(ds);
+  if(up) good.push(`「${up.s.title}」の正答率が${P(up.rate-up.prev)}ポイント上がりました。`);
+  if(n>=2) good.push(`全体で${n}日続けて取り組んでいます。学習を続ける人の記録です。`);
+  good.push(`「${hi.s.title}」は正答率${P(hi.rate)}%で、いちばん安定しています。`);
+  if(gap.gap>=3) grow.push(`「${gap.s.title}」は${gap.gap}日空いています。忘れる前に戻ると、少ない時間で済みます。`);
+  if(lo!==hi) grow.push(`「${lo.s.title}」は正答率${P(lo.rate)}%で、伸びる余地がいちばん大きい科目です。`);
+  if(none.length) grow.push(`「${none[0].s.title}」は、まだ始めていません。`);
+  if(!grow.length) grow.push('科目の間に大きな偏りはありません。各科目のページで、弱い単語を確かめましょう。');
+  const t=gap.gap>=3?gap:pl.slice().sort((a,b)=>b.due-a.due)[0];
+  return {good:good.slice(0,2),grow:grow.slice(0,2),next:t.due?`今日は「${t.s.title}」を1ゲーム遊びましょう。復習待ちが${t.due}問あります。`:'復習待ちはありません。伸びしろの大きい科目を1ゲーム遊びましょう。'};
+}
+function reviewHtml(r){ const row=(c,l,a)=>a.length?`<div class="rv ${c}"><b>${l}</b>${a.map(x=>`<p>${escHtml(x)}</p>`).join('')}</div>`:''; return `<div class="seg-lbl">講評</div><div class="sumbox" style="margin-top:6px">${row('g','良い点',r.good)}${row('w','伸びしろ',r.grow)}${row('n','次の一手',[r.next])}</div>`; }
+function lastText(d){ if(!d.last)return 'まだ'; const t=new Date(d.last); return `<span class="${d.gap>=3?'late':''}">${t.getMonth()+1}/${t.getDate()}（${d.gap?d.gap+'日前':'今日'}）</span>`; }
+const pct=x=>x===null?'—':P(x)+'%', secT=x=>x===null?'—':F1(x)+'秒';
+function row(k,v){ return `<div class="sumrow"><span class="k">${k}</span><span class="v">${v}</span></div>`; }
+function openMy(tab){ myTab=tab||'all'; view='mypage'; render(); }
+function renderMy(){
+  timeSave(); const ds=mySubjects(), list=subjects.map(subjData).filter(d=>d.topics.length); if(myTab!=='all'&&!list.find(d=>d.s.id===myTab)) myTab='all';
+  const tabs=`<div class="tabs">${[['all','全科目平均'],...list.map(d=>[d.s.id,d.s.title])].map(([id,t])=>`<button class="${myTab===id?'on':''}" onclick="openMy('${id}')">${escHtml(t)}</button>`).join('')}</div>`; let h;
+  if(myTab==='all'){ const pl=ds.filter(d=>d.n), last=pl.slice().sort((a,b)=>b.last-a.last)[0], tm=ds.reduce((n,d)=>n+d.time,0);
+    h=`<div class="myrank">${rankChip(valRank(mean(ds.map(d=>d.val))||0))}<span>${ds.length}科目の平均ランク</span></div>
+      <div class="stats"><div class="stat"><div class="v streak">${allStreak(ds)}日</div><div class="l">連続日数</div></div><div class="stat"><div class="v score">${pct(mean(ds.map(d=>d.rate)))}</div><div class="l">平均正答率</div></div><div class="stat"><div class="v">${secT(mean(ds.map(d=>d.sec)))}</div><div class="l">1穴の平均時間</div></div></div>
+      ${reviewHtml(reviewAll(ds))}
+      <div class="sumbox">${row('最後にプレイした日',last?lastText(last):'まだ')}${row('今日のゲーム',gamesToday()+'ゲーム')}${row('学習時間の累計',minText(tm))}${row('ポイント',wallet.points.toLocaleString()+'pt')}${row('メダル',BADGES.filter(b=>badges[b.id]).length+'/'+BADGES.length)}</div>
+      <div class="seg-lbl">科目ごとの成績</div>${ds.map(d=>`<div class="item my" onclick="openMy('${d.s.id}')"><i class="cbar" style="background:${d.s.headColor}"></i><div class="mid"><div class="nm">${escHtml(d.s.title)} ${rankChip(valRank(d.val))}</div><div class="pg">最後 ${lastText(d)} ・ 正答率 ${pct(d.rate)} ・ ${secT(d.sec)}</div></div><span style="color:var(--sub)">›</span></div>`).join('')}
+      <p class="note">各科目の数字を同じ重みで平均しています。${subjects.some(s=>s.id==='sample')&&!ds.find(d=>d.s.id==='sample')?'「お試し」は含みません。':''}</p>`;
+  } else { const d=list.find(x=>x.s.id===myTab), lv=['b','a','c'].map(k=>`<div class="stat"><div class="v">${d.speed[k]?F1(d.speed[k].avg/1000)+'秒':'—'}</div><div class="l">${RANK_LV[k]} ${RANK_LABEL[k]}</div></div>`).join('');
+    h=`<div class="myrank">${rankChip(valRank(d.val))}<span>${d.topics.length}論点の平均ランク</span></div>
+      <div class="stats"><div class="stat"><div class="v streak">${d.streak}日</div><div class="l">連続日数</div></div><div class="stat"><div class="v score">${pct(d.rate)}</div><div class="l">平均正答率</div></div><div class="stat"><div class="v">${secT(d.sec)}</div><div class="l">1穴の平均時間</div></div></div>
+      ${reviewHtml(reviewSubject(d))}
+      <div class="sumbox">${row('最後にプレイした日',lastText(d))}${row('遊んだゲーム',d.n+'ゲーム')}${row('全期間の正答率',pct(d.all))}${row('学習時間の累計',minText(d.time))}${row('復習待ち',d.due+'問')}</div>
+      <div class="seg-lbl">出題レベル別の時間（正解した穴の平均）</div><div class="stats" style="margin:6px 0 14px">${lv}</div>
+      ${d.weak.length?`<div class="seg-lbl">まちがいが多い単語</div><div class="sumbox" style="margin-top:6px">${d.weak.slice(0,5).map(w=>row(`${escHtml(w.w)}<br><small>${escHtml(w.q)}</small>`,`${w.ok}/${w.n}正解`)).join('')}</div>`:''}
+      <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}</span><span>${rankChip(t.r)} ${pct(t.rate)}</span></div>`).join('')}</div>
+      <p class="note">平均正答率と平均時間は、直近10ゲームの数字です。</p>`; }
+  app.innerHTML=`${subHead('マイページ')}${tabs}${list.length?h:'<p class="hint">教材を読み込むと、成績が出ます。</p>'}<button class="btn sub" onclick="openLog()">学習ログを見る</button>`;
+  const on=document.querySelector('.tabs .on'); if(on) on.parentElement.scrollLeft=on.offsetLeft-60;
 }
 
 // ===== 教材ファイルの読み込みと、記録のバックアップ =====
@@ -1180,30 +1304,10 @@ function doRestore(){ const old=[]; for(let i=0;i<localStorage.length;i++){ cons
   catch(e){ Object.keys(restoreData).forEach(k=>localStorage.removeItem(k)); old.forEach(([k,v])=>localStorage.setItem(k,v)); restoreData=null; ioMsg='戻せませんでした。今の記録はそのままです。'; render(); return; }
   location.reload(); }
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-function renderSummary(){
-  const sec=studiedSeconds(),startC=fmtClock(session.start),endC=fmtClock(Date.now());
-  const komas=session.log.komaNames.join('、')||'(なし)';
-  const copyText=komas;
-  app.innerHTML=`
-    <div class="topbar"><h1 style="margin:4px 0">学習記録サマリー</h1></div>
-    <div class="sumbox">
-      <div class="sumrow"><span class="k">開始時刻</span><span class="v">${startC}</span></div>
-      <div class="sumrow"><span class="k">終了時刻</span><span class="v">${endC}</span></div>
-      <div class="sumrow"><span class="k">学習時間</span><span class="v">${fmtDur(sec)}</span></div>
-      <div class="sumrow"><span class="k">実施論点</span><span class="v">${komas}</span></div>
-      <div class="sumrow"><span class="k">解いた問題</span><span class="v">${session.log.items}問</span></div>
-    </div>
-    <p class="hint">Studyplus貼り付け用（論点名のみ）</p>
-    <div class="copybox" id="cp">${copyText}</div>
-    <button class="btn" onclick='doCopy(${JSON.stringify(copyText)})'>📋 論点名をコピー</button>
-    <button class="btn sub" onclick="endStudy()">記録を終了してホームへ</button>`;
-  clearInterval(window._tick);
-}
 function doCopy(t){
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('コピーしました'));
   else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('コピーしました');}
 }
-function endStudy(){session=null;LS.set('session',null);view='home';render();}
 settlePending(); view='subjects'; render();
 </script>
 </body>
