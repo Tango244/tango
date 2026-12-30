@@ -761,7 +761,7 @@ function renderHome(){
     ${ITEMS.length?`${filterBar()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=sts.filter(x=>x==='due').length, done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
       return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ 重要度${impOf(k)} ・ ${nb}穴</div><div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}問</b> ・ `:''}${kr.n?`正答率 ${Math.round(kr.rate*100)}%`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">教材ファイルを読み込むと、ここに論点が並びます。</p><button class="btn" onclick="openSet('data')">教材・データを開く</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 2.7</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 2.8</p>`;
   setDock(`${ITEMS.length?sizeSeg():''}<div class="drow"><button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${!ITEMS.length||due||hasNew?'学習スタート':'先取りする'}<br><small>${ITEMS.length?nextGameBlanks()+'穴 ・ '+selText():'問題がありません'}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st])=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1334,7 +1334,7 @@ function renderSessionEnd(){
     return `<div class="rankmove"><span>${escHtml(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?' <b class="up">昇格</b>':d<0?' <b class="down">1段降格</b>':''}</span></div>
       <p class="hint" style="margin:0 0 8px">${m.wait?`あと${m.wait}穴で判定します。`:`たまった${m.acc.total}穴のうち${m.acc.ok}正解（${Math.floor(m.acc.ok/m.acc.total*100)}%）で判定しました。`}</p>`; }).join('');
   app.innerHTML=`
-    <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEAR':'GAME OVER'}</div>
+    <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEARED':'NOT CLEARED'}</div>
       <div class="vr">${rate}<span>%</span></div>
       <div class="vs">${r.total}穴中 ${r.ok}正解（クリアは${need}正解から）</div></div>
     ${r.clear?slotHtml():`<div class="sumbox quote"><div class="qt">${r.quote[0]}</div><div class="qs">${r.quote[1]}</div><div class="qm">${r.quote[2]}</div></div>`}
