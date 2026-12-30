@@ -138,6 +138,9 @@
   .verdict{text-align:center;padding:26px 0 6px;}.verdict .vt{font-size:26px;font-weight:800;letter-spacing:.08em;}
   .verdict.ok .vt,.verdict.ok .vr{color:var(--good);}.verdict.ng .vt,.verdict.ng .vr{color:var(--warn);}
   .verdict .vr{font-size:60px;font-weight:800;line-height:1.1;}.verdict .vr span{font-size:24px;}.verdict .vs{font-size:13px;color:var(--sub);}
+  .recw{overflow-x:auto;margin:14px -16px 0;padding-bottom:4px;-webkit-overflow-scrolling:touch;}.rec{border-collapse:separate;border-spacing:0;font-size:14px;}.rec th{color:var(--sub);font-size:13px;font-weight:700;padding:8px 6px;white-space:nowrap;}.rec td{border-top:1px solid var(--line);padding:10px 6px;text-align:center;vertical-align:middle;white-space:nowrap;line-height:1.5;}.rec tr{cursor:pointer;}
+  .rec .n{position:sticky;left:0;z-index:2;background:var(--bg);width:116px;min-width:116px;padding-left:16px;text-align:left;white-space:normal;border-right:1px solid var(--line);}.rec .n button{all:unset;cursor:pointer;font-weight:700;line-height:1.4;font-size:14px;}.rec .n button:focus-visible{outline:2px solid var(--accent);}.rec small,.hrw small,.rankmove small{display:block;color:var(--sub);font-size:12px;font-weight:400;line-height:1.45;margin-top:3px;}.rec img{display:block;margin:2px auto;}.rec .pc{font-size:18px;}.rec .mu,.mu{color:var(--sub);}.rec .now{color:#8fc3ff;}
+  .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .slotbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;text-align:center;}
   .slotbox .btn{margin-bottom:0;touch-action:manipulation;}
   .reels{position:relative;display:flex;gap:8px;justify-content:center;}
@@ -543,7 +546,7 @@ function saveSubject(){
 function deleteSubject(){
   if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
   const id=subjEdit.id;
-  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
   subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
   if(currentSubjectId===id) switchSubject(subjects[0].id);
   view='subjects'; render();
@@ -555,7 +558,7 @@ function reloadSubjectState(){
   stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
   userRanges=LS.get('userRanges',{});
   settings=effSet(LS.get('settings',{}));
-  ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]);
+  ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]); hist=loadHist();
   rebuildAllItems();
 }
 
@@ -725,7 +728,7 @@ function setNav(){ const show=!['card','sessionend','edit','editpick','subjedit'
   $('#nav').innerHTML=show?`<div class="nrow"><div class="nl">科目<br>選択</div>${com||inSet?`<div class="ncom">${com?'全科目共通のページです':'対象は設定画面の中で選びます'}</div>`:`${[['all','全科目']].map(tab).join('')}<div class="subs">${subjects.map(x=>[x.id,x.title]).map(tab).join('')}<button class="add" aria-label="科目を追加" onclick="createSubject()">${icon('plus')}</button></div>`}</div>
     <div class="nrow"><div class="nl">ページ<br>選択</div><div class="pages">${NAV.map(([v,i,l])=>`<button class="${pg===v?'on':''}" ${pg===v?'aria-current="page"':''} onclick="go('${v}')">${icon(i)}${l}</button>`).join('')}</div></div>`:'';
   const on=document.querySelector('.subs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-p.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
-function go(v){ settlePending(); if(v==='settings') return openSet(); if(pageOf(view)==='settings') leaveSet(); if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='learn'?(scope==='all'?'subjects':'home'):v; render(); showEvents(); }
+function go(v){ settlePending(); myK=null; if(v==='settings') return openSet(); if(pageOf(view)==='settings') leaveSet(); if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='learn'?(scope==='all'?'subjects':'home'):v; render(); showEvents(); }
 function pick(id){ settlePending(); if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; go(pageOf(view)); }
 function fitPad(){ app.style.setProperty('--pad',($('#bottom').offsetHeight+24)+'px'); }
 if(window.ResizeObserver) new ResizeObserver(fitPad).observe($('#bottom'));
@@ -741,9 +744,9 @@ const SORTS=[['rec','おすすめ'],['imp','重要度'],['weak','苦手'],['due'
 function setImpSel(x){ const have=['A','B','C'].filter(v=>KOMA_DATA.some(k=>impOf(k)===v)), on=impSel(), all=on.length===have.length;
   let n=x==='all'?have:all?[x]:on.includes(x)?on.filter(v=>v!==x):[...on,x]; if(!n.length) n=have; settings.impSel=n.length===have.length?['A','B','C']:n; LS.set('settings',settings); refresh(); }
 function setSort(v){ settings.sort=v; LS.set('settings',settings); refresh(); }
-function filterBar(){ const have=['A','B','C'].filter(v=>KOMA_DATA.some(k=>impOf(k)===v)), on=impSel(), all=on.length===have.length, st=settings.sort||'rec', cnt=v=>KOMA_DATA.filter(k=>impOf(k)===v).length;
+function filterBar(noSort){ const have=['A','B','C'].filter(v=>KOMA_DATA.some(k=>impOf(k)===v)), on=impSel(), all=on.length===have.length, st=settings.sort||'rec', cnt=v=>KOMA_DATA.filter(k=>impOf(k)===v).length;
   return `<div class="flt"><div class="seg-lbl">出題する重要度</div><div class="seg">${[['all','すべて',KOMA_DATA.length],...have.map(v=>[v,v,cnt(v)])].map(([v,l,n])=>{ const o=v==='all'?all:!all&&on.includes(v); return `<button class="${o?'on':''}" aria-pressed="${o}" onclick="setImpSel('${v}')">${l}<br><small>${n}論点</small></button>`; }).join('')}</div>
-    <div class="seg-lbl">論点の並び</div><div class="seg">${SORTS.map(([v,l])=>`<button class="${st===v?'on':''}" aria-pressed="${st===v}" onclick="setSort('${v}')">${l}</button>`).join('')}</div></div>`; }
+    ${noSort?'':`<div class="seg-lbl">論点の並び</div><div class="seg">${SORTS.map(([v,l])=>`<button class="${st===v?'on':''}" aria-pressed="${st===v}" onclick="setSort('${v}')">${l}</button>`).join('')}</div>`}</div>`; }
 function selText(){ const on=impSel(), have=['A','B','C'].filter(v=>KOMA_DATA.some(k=>impOf(k)===v)); return on.length===have.length?'すべての重要度':'重要度'+on.join('・'); }
 function sortedKomas(){ const on=impSel(), sc=scorer(), st=settings.sort||'rec';
   const l=KOMA_DATA.filter(k=>on.includes(impOf(k))).map((k,i)=>{ const its=ITEMS.filter(it=>it.komaId===k.id), live=its.filter(it=>itemState(it)!=='ok'), top=live.map(sc).sort((a,b)=>b-a).slice(0,3), kr=komaRate(k.id);
@@ -758,7 +761,7 @@ function renderHome(){
     ${ITEMS.length?`${filterBar()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=sts.filter(x=>x==='due').length, done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
       return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ 重要度${impOf(k)} ・ ${nb}穴</div><div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}問</b> ・ `:''}${kr.n?`正答率 ${Math.round(kr.rate*100)}%`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">教材ファイルを読み込むと、ここに論点が並びます。</p><button class="btn" onclick="openSet('data')">教材・データを開く</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 2.0</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 2.7</p>`;
   setDock(`${ITEMS.length?sizeSeg():''}<div class="drow"><button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${!ITEMS.length||due||hasNew?'学習スタート':'先取りする'}<br><small>${ITEMS.length?nextGameBlanks()+'穴 ・ '+selText():'問題がありません'}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st])=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -968,7 +971,7 @@ function commitCard(){
   const it=curCard();
   let allOk=true;
   it.blanks.forEach(b=>{ const ok=curBlankStatus[b.bid]==='correct'; if(!ok)allOk=false;
-    const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style});
+    const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style,kid:it.komaId});
     const kk=sessionLog.koma[it.komaId]||(sessionLog.koma[it.komaId]={name:it.koma,ok:0,total:0}); kk.total++; if(ok)kk.ok++;
     gradeBlank(b.bid,ok); sessionLog.blanksTotal++; if(ok)sessionLog.blanksOk++; });
   if(ITEMS.find(x=>x.id===it.id).blanks.every(b=>seen(bs(b.bid)))) gradeItem(it.id,allOk); // 全部の穴に一度は答えた問題を、1回分と数える
@@ -1031,8 +1034,8 @@ function learnSpeed(done){
 }
 
 // ---- 習熟ランク ----
-const TIERS=[{n:'ノービス',r:0,c:'#8a93a6'},{n:'ブロンズ',r:75,c:'#d08a4e'},{n:'シルバー',r:80,c:'#c3cede'},{n:'ゴールド',r:85,c:'#ffcf5c'},
-  {n:'プラチナ',r:90,c:'#8fd6f2'},{n:'ダイヤ',r:95,c:'#a9c8ff'},{n:'マスター',r:100,c:'#ff7f73'}];
+const TIERS=[{n:'ノービス',r:0,c:'#8a93a6'},{n:'ブロンズ',r:75,c:'#d08a4e'},{n:'シルバー',r:80,c:'#b4b4b0'},{n:'ゴールド',r:85,c:'#ffcf5c'},
+  {n:'プラチナ',r:90,c:'#eef4fb'},{n:'ダイヤ',r:95,c:'#a9c8ff'},{n:'マスター',r:100,c:'#ff7f73'}];
 const SUB=['','Ⅰ','Ⅱ','Ⅲ'];
 function rankName(r){ return TIERS[r.t].n+(r.t?SUB[r.s]:''); }
 function rankVal(r){ return r.t?(r.t-1)*3+r.s:0; }
@@ -1052,41 +1055,51 @@ function nextRank(cur,ok,total){
 // ===== メダル・勲章・バッジの描画（すべてこのアプリ用に描いたもの） =====
 const INSIG=(()=>{
 // [反射の白, 明, 中, 暗, 影]
-const MT={bronze:['#ffe9d6','#eba878','#b86f3f','#743a1a','#43200d'],silver:['#ffffff','#dfe6ee','#9ba7b5','#596572','#333c46'],gold:['#fffbe0','#ffdf70','#dfa11f','#8d5a06','#523200'],plat:['#f6fdff','#c3e9f7','#74b7d6','#2d6787','#123449'],dia:['#eef4ff','#8fbcff','#2f6fe0','#143a92','#081c52'],mst:['#fff0fa','#ffadde','#d64f9e','#7c1f56','#480d30'],off:['#58637a','#4a5366','#394152','#2a3140','#1c212c']};
+const MT={bronze:['#ffe9d6','#eba878','#b86f3f','#743a1a','#43200d'],silver:['#ebe9e0','#bfbeb8','#828286','#4a4b50','#1d1e21'],sv:['#ffffff','#dfe6ee','#9ba7b5','#596572','#333c46'],gold:['#fffbe0','#ffdf70','#dfa11f','#8d5a06','#523200'],plat:['#ffffff','#f4f8fc','#c6d0dc','#7c8997','#3a4550'],dia:['#eef4ff','#8fbcff','#2f6fe0','#143a92','#081c52'],mst:['#fff0fa','#ffadde','#d64f9e','#7c1f56','#480d30'],off:['#58637a','#4a5366','#394152','#2a3140','#1c212c']};
+// 光沢の強さ：銅→いぶし銀→金→白銀の順に強くする
+const GLOSS=[.12,.2,.34,.72,1];
 const LV=['bronze','silver','gold','plat','dia','mst'];
 const RIB={p:['#c8324a','#f6d77a'],d:['#2f6fd0','#ffffff'],r:['#6a3fb5','#f6d77a'],s:['#1f8a5b','#ffffff'],x:['#3a4252','#4a5366']};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 let N=0; const f1=x=>(+x).toFixed(2);
-function defs(id,p,on){ const [w,hi,mid,lo,dk]=p, L=(k,st,q)=>`<linearGradient id="${k}${id}" ${q}>${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a===undefined?'':` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
+function defs(id,p,on,gl=1){ const [w0,hi,mid,lo0,dk]=p, w=mix(hi,w0,gl), lo=mix(mid,lo0,.45+.55*gl), L=(k,st,q)=>`<linearGradient id="${k}${id}" ${q}>${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a===undefined?'':` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
   return L('r',[[0,w],[.16,hi],[.34,lo],[.5,hi],[.6,w],[.74,mid],[1,dk]],'x1="0" y1="0" x2="1" y2="1"')+L('f',[[0,lo],[.28,mid],[.46,hi],[.54,w],[.62,hi],[.8,mid],[1,lo]],'x1="0" y1="1" x2="1" y2="0"')+L('b',[[0,w],[.35,hi],[.55,mid],[1,lo]],'x1="0" y1="0" x2="0" y2="1"')
-   +L('s',[[0,'#000',.34],[.2,'#fff',.2],[.45,'#fff',0],[.8,'#000',.1],[1,'#000',.4]],'x1="0" y1="0" x2="1" y2="0"')+`<radialGradient id="d${id}" cx=".5" cy=".4" r=".65"><stop offset="0" stop-color="${mid}"/><stop offset="1" stop-color="${dk}"/></radialGradient><radialGradient id="g${id}" cx=".32" cy=".18" r=".6"><stop offset="0" stop-color="#fff" stop-opacity="${on?.75:.12}"/><stop offset=".45" stop-color="#fff" stop-opacity="${on?.13:.03}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`; }
+   +L('s',[[0,'#000',.34],[.2,'#fff',.2],[.45,'#fff',0],[.8,'#000',.1],[1,'#000',.4]],'x1="0" y1="0" x2="1" y2="0"')+`<radialGradient id="d${id}" cx=".5" cy=".4" r=".65"><stop offset="0" stop-color="${gl===1?mix(mid,hi,.55):mid}"/><stop offset="1" stop-color="${gl===1?mix(dk,mid,.35):dk}"/></radialGradient><radialGradient id="g${id}" cx=".32" cy=".18" r=".6"><stop offset="0" stop-color="#fff" stop-opacity="${on?f1(.8*gl):.12}"/><stop offset=".45" stop-color="#fff" stop-opacity="${on?f1(.16*gl):.03}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`; }
 // 桜星：先の割れた5枚の花びらを、左右で明暗を分けて立体的に見せる
 function sakura(x,y,r,p,fine=true){ const [w,hi,mid,lo,dk]=p, k=r/15, A=mix(hi,w,.45), B=mix(hi,mid,.22); let s='';
   for(let i=0;i<5;i++) s+=`<path transform="rotate(${36+i*72})" d="M0-3L-2-8 0-11 2-8z" fill="${lo}" stroke="${dk}" stroke-width=".5"/>`;
   for(let i=0;i<5;i++) s+=`<g transform="rotate(${i*72})"><path d="M0 0C-2-2-6.200-5.600-6.300-9.600-6.300-12.600-4.200-14.600-2.500-15.600L0-12.600 2.500-15.600C4.200-14.600 6.300-12.600 6.300-9.600 6.200-5.600 2-2 0 0z" fill="${hi}" stroke="${dk}" stroke-width="1.100" stroke-linejoin="round"/><path d="M0-.8C-1.900-2.500-5.600-5.900-5.700-9.600-5.700-12-4-13.800-2.600-14.700L0-11.700z" fill="${A}"/><path d="M0-.5L0-11.700 2.600-14.700C4-13.800 5.700-12 5.700-9.600 5.600-5.900 1.900-2.500 0-.8z" fill="${B}"/>${fine?`<path d="M0-2V-7.400M-1.200-2.200L-2.700-6.200M1.200-2.200L2.700-6.200" stroke="${dk}" stroke-width=".65"/><g fill="${w}" stroke="${dk}" stroke-width=".45"><circle cy="-7.800" r=".95"/><circle cx="-2.900" cy="-6.700" r=".8"/><circle cx="2.900" cy="-6.700" r=".8"/></g>`:''}</g>`;
   return `<g transform="translate(${x} ${y}) scale(${f1(k)})">${s}<circle r="2.300" fill="${hi}" stroke="${dk}" stroke-width=".8"/><circle cx="-.6" cy="-.7" r=".8" fill="${w}"/></g>`; }
 // 月桂樹：下の結び目から左右に伸びる枝。a0=下からの開始角、a1=終わりの角
-function laurel(cx,cy,R,p,{n=8,a1=138,len=6.2,wd=2.5,berry=true}={}){ const [w,hi,mid,lo,dk]=p; let s='';
+function laurel(cx,cy,R,p,{n=8,a1=138,len=6.2,wd=2.5,berry=true,tp=.22,sw=.55}={}){ const [w,hi,mid,lo,dk]=p; let s='';
   for(const m of [-1,1]){ const P=a=>{ const t=a*Math.PI/180; return [cx+m*R*Math.sin(t),cy+R*Math.cos(t)]; };
     const A=P(6),B=P(a1-4); s+=`<path d="M${f1(A[0])} ${f1(A[1])}A${R} ${R} 0 0 ${m>0?0:1} ${f1(B[0])} ${f1(B[1])}" fill="none" stroke="${lo}" stroke-width="1"/>`;
-    for(let i=0;i<n;i++){ const a=14+(a1-14)*i/(n-1), [x,y]=P(a), dir=m>0?90-a:-(90-a), sc=1-.22*i/(n-1);
-      const leaf=(rot,c1,c2)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${f1(sc)})"><path d="M0 0C${-wd}-${len*.3} ${-wd*.9}-${len*.72} 0-${len}C${wd*.9}-${len*.72} ${wd}-${len*.3} 0 0z" fill="${c2}" stroke="${dk}" stroke-width=".55"/><path d="M0 0C${-wd}-${len*.3} ${-wd*.9}-${len*.72} 0-${len}z" fill="${c1}"/></g>`;
+    for(let i=0;i<n;i++){ const a=14+(a1-14)*i/(n-1), [x,y]=P(a), dir=m>0?90-a:-(90-a), sc=1-tp*i/(n-1);
+      const leaf=(rot,c1,c2)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${f1(sc)})"><path d="M0 0C${-wd}-${len*.3} ${-wd*.9}-${len*.72} 0-${len}C${wd*.9}-${len*.72} ${wd}-${len*.3} 0 0z" fill="${c2}" stroke="${dk}" stroke-width="${sw}"/><path d="M0 0C${-wd}-${len*.3} ${-wd*.9}-${len*.72} 0-${len}z" fill="${c1}"/></g>`;
       const tan=m*(90-a); // 枝の進む向き
       if(i<n-1){ s+=leaf(tan+34*1,w,hi)+leaf(tan-34,hi,mid); if(berry&&i%2) s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r=".9" fill="${w}" stroke="${dk}" stroke-width=".4"/>`; } else s+=leaf(tan,w,hi); } }
   return s; }
 const knot=(x,y,p,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0L-5 4.500-2.600 4.800-2 7 1 1zM0 0L5 4.500 2.600 4.800 2 7-1 1z" fill="${p[2]}" stroke="${p[4]}" stroke-width=".6"/><ellipse rx="2.600" ry="2" fill="${p[0]}" stroke="${p[4]}" stroke-width=".7"/></g>`;
 const wrap=(vw,vh,size,body)=>`<svg width="${size}" height="${Math.round(size*vh/vw)}" viewBox="0 0 ${vw} ${vh}">${body}</svg>`;
 const stars=(sub,p)=>[...Array(sub)].map((_,i)=>sakura(72,9+i*12.500,5.600,p,false)).join('');
-function disc(kind,p,id,on,center){ const [w,hi,mid,lo,dk]=p,[c1,c2]=RIB[on?kind:'x'],u=k=>`url(#${k}${id})`;
-  return `<path d="M17 3h30v16L32 29 17 19z" fill="${c1}"/><path d="M22.500 3h4.500v22.600l-4.500-3zM37 3h4.500v19.600l-4.500 3z" fill="${c2}"/><path d="M17 3h30v16L32 29 17 19z" fill="${u('s')}"/><rect x="13.500" y=".8" width="37" height="5.200" rx="2.200" fill="${u('b')}" stroke="${dk}" stroke-width=".6"/>
+// 綬（リボン）：全メダル共通の形。bands=[左端からの位置,幅,色]を左右対称に並べる
+function ribbon(id,base,bands,p,back=true){ const u=k=>`url(#${k}${id})`, O='M17 3h30v16L32 29 17 19z';
+  return `${back?`<ellipse cx="32" cy="27.300" rx="5.600" ry="3.600" fill="none" stroke="${p[4]}" stroke-width="1.700"/><ellipse cx="32" cy="27.300" rx="5.600" ry="3.600" fill="none" stroke="${p[2]}" stroke-width=".9"/>`:''}<clipPath id="c${id}"><path d="${O}"/></clipPath><g clip-path="url(#c${id})"><path d="${O}" fill="${base}"/>${bands.map(([x,w,c])=>`<rect x="${17+x}" y="3" width="${w}" height="27" fill="${c}"/><rect x="${f1(47-x-w)}" y="3" width="${w}" height="27" fill="${c}"/>`).join('')}<path d="${[...Array(12)].map((_,i)=>`M17 ${4.500+i*2}h30`).join('')}" stroke="#000" stroke-width=".45" opacity=".1"/><path d="${O}" fill="${u('s')}"/></g><rect x="13.500" y=".8" width="37" height="5.200" rx="2.200" fill="${u('b')}" stroke="${p[4]}" stroke-width=".6"/>`; }
+// 縁取り：花びらの先と谷の延長の10か所に、小ランクの数だけ極小の桜星を並べる。間隔は1周を(小ランク+1)×10等分した幅で、どの小ランクでも組と組の間がちょうど星1つ分あく
+function rim(id,p,sub){ if(!sub) return ''; const f=[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72})" d="M0 .2C-.6-.3-.95-1-.85-1.500-.75-1.850-.5-2.050-.35-2.100L0-1.700 .35-2.100C.5-2.050 .75-1.850 .85-1.500 .95-1 .6-.3 0 .2z"/>`).join(''); let o=`<defs><g id="q${id}"><g stroke="${p[4]}" stroke-width=".85" stroke-linejoin="round">${f}</g>${f}<circle r=".42" fill="${p[3]}"/></g></defs><g fill="${mix(p[1],p[0],.85)}">`;
+  for(let i=0;i<10;i++) for(let k=0;k<sub;k++) o+=`<use href="#q${id}" transform="translate(32 57) rotate(${f1(i*36+(k-(sub-1)/2)*36/(sub+1))}) translate(0 -23.050) scale(.47)"/>`; return o+'</g>'; }
+// メダルの綬：防衛記念章の第13号・第9号・第5号・第39号の配色
+const DRIB={bronze:['#f4a51f',[[0,5.400,'#a6cb2b'],[5.400,1.400,'#d9c069'],[6.800,.8,'#d5341a']]],silver:['#c6c9cf',[[0,5,'#f0681a'],[5,.6,'#2a1a10'],[5.600,1.300,'#dfab4c'],[6.900,.6,'#2a1a10'],[7.500,.9,'#f0681a']]],gold:['#f8cb35',[[0,2.200,'#df3317'],[6.100,.35,'#3a2410'],[6.450,1.300,'#d6ad68'],[7.750,.35,'#3a2410'],[8.500,.35,'#3a2410']]],plat:['#80150d',[[2.500,1,'#dcab2c'],[3.500,2.200,'#a38b7b'],[5.700,1.600,'#efece5'],[7.300,2.300,'#a38b7b'],[9.600,1.200,'#dcab2c']]]};
+function disc(kind,p,id,on,center,sub=0,gl=1,rb=null){ const [w,hi,mid,lo,dk]=p,[c1,c2]=RIB[on?kind:'x'],u=k=>`url(#${k}${id})`;
+  return `${rb?ribbon(id,rb[0],rb[1],p,false):`<path d="M17 3h30v16L32 29 17 19z" fill="${c1}"/><path d="M22.500 3h4.500v22.600l-4.500-3zM37 3h4.500v19.600l-4.500 3z" fill="${c2}"/><path d="M17 3h30v16L32 29 17 19z" fill="${u('s')}"/><rect x="13.500" y=".8" width="37" height="5.200" rx="2.200" fill="${u('b')}" stroke="${dk}" stroke-width=".6"/>`}
    <circle cx="32" cy="29.500" r="3.600" fill="none" stroke="${dk}" stroke-width="3.200"/><circle cx="32" cy="29.500" r="3.600" fill="none" stroke="${u('b')}" stroke-width="2"/>
-   <ellipse cx="32" cy="58.600" rx="25.600" ry="25.300" fill="#000" opacity=".35"/><circle cx="32" cy="57" r="25.500" fill="${u('r')}" stroke="${dk}" stroke-width=".9"/><circle cx="32" cy="57" r="22.800" fill="${u('d')}" stroke="${dk}" stroke-width=".8"/>
-   <circle cx="32" cy="57" r="14.200" fill="${kind==='r'?u('d'):u('f')}" stroke="${kind==='r'?hi:dk}" stroke-width=".8"/>${laurel(32,57,18,p,{n:8,a1:146,len:6.600,wd:2.500})}${knot(32,75.300,p,.72)}${center}
-   <circle cx="32" cy="57" r="25" fill="${u('g')}"/><path d="M11.300 49A22.800 22.800 0 0 1 25.500 35" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity="${on?.9:.12}"/>`; }
+   <ellipse cx="32" cy="58.600" rx="25.600" ry="25.300" fill="#000" opacity=".35"/><circle cx="32" cy="57" r="25.600" fill="${u('b')}" stroke="${dk}" stroke-width=".6"/><circle cx="32" cy="57" r="24.850" fill="${u('r')}" stroke="${dk}" stroke-width=".4"/><circle cx="32" cy="57" r="21.300" fill="${u('d')}" stroke="${dk}" stroke-width=".6"/>${on&&gl>.5?`<clipPath id="z${id}"><circle cx="32" cy="57" r="21"/></clipPath><g clip-path="url(#z${id})" fill="#fff" opacity="${f1((gl-.45)*.55)}"><path d="M6 66L38 30h9L6 80z"/><path d="M22 82L58 42v4L27 82z"/></g>`:''}
+   ${laurel(32,57,17.600,p,{n:12,a1:158,len:4.900,wd:1.650,berry:false,tp:.66,sw:.4})}${knot(32,74.700,p,.5)}${center}
+   <circle cx="32" cy="57" r="25" fill="${u('g')}"/><path d="M12.800 50.500A20.300 20.300 0 0 1 24 38.300" fill="none" stroke="#fff" stroke-width="${f1(.6+.6*gl)}" stroke-linecap="round" opacity="${on?f1(.15+.75*gl):.1}"/>${rim(id,p,sub)}${on&&gl===1?spark(19,46.500,3.200)+spark(50.600,70.500,2):''}`; }
 // 論点ランク：0ノービス 1〜4 金属メダル 5ダイヤ 6マスター
 function rankMedal(t,sub=0,size=112){ const id='k'+(++N);
   if(t===5) return merit(sub,size); if(t===6) return risingSun(sub,size);
-  const on=t>0, p=on?MT[LV[t-1]]:MT.off; return wrap(82,86,size,`<defs>${defs(id,p,on)}</defs>${disc('r',p,id,on,sakura(32,57.600,13.200,p))}${stars(sub,p)}`); }
+  const on=t>0, p=on?MT[LV[t-1]]:MT.off; return wrap(82,86,size,`<defs>${defs(id,p,on,GLOSS[t])}</defs>${disc('r',p,id,on,sakura(32,57.300,13,p),sub,GLOSS[t],on?DRIB[LV[t-1]]:null)}${stars(sub,p)}`); }
 const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="#fff"/>`;
 
 // 光条：末広がりの細い台形。pat=1束ぶんの長さの並び、sty(i)=色（'e'は白七宝）
@@ -1094,29 +1107,34 @@ function fan(n,rx,ry,pat,sty,gap=.74,r0=.2){ let s=''; const h=Math.PI/n*gap, m=
   for(const pass of [0,1]) for(let i=0;i<n;i++){ const st=sty(i); if((st.e?1:0)!==pass) continue; const t=(i-mid0)*2*Math.PI/n, R=(rx*ry/Math.hypot(ry*Math.sin(t),rx*Math.cos(t)))*pat[i%m], w1=R*Math.tan(h), a=R*r0, w0=a*Math.tan(h), p=st.p, d=t*180/Math.PI;
     s+=`<g transform="rotate(${f1(d)})"><path d="M${f1(-w0)}-${f1(a)}L${f1(-w1)}-${f1(R)}H0V-${f1(a)}z" fill="${st.e?'#ffffff':p[0]}"/><path d="M${f1(w0)}-${f1(a)}L${f1(w1)}-${f1(R)}H0V-${f1(a)}z" fill="${st.e?'#e8ecf2':mix(p[1],p[2],.55)}"/><path d="M${f1(-w0)}-${f1(a)}L${f1(-w1)}-${f1(R)}H${f1(w1)}L${f1(w0)}-${f1(a)}" fill="none" stroke="${st.e?p[2]:p[3]}" stroke-width="${st.e?.75:.5}" stroke-linejoin="round"/></g>`; }
   return s; }
-// ダイヤ：防衛功労章がモチーフ（縦長の銀の旭光・楕円の珠玉・四方の桜花・白い雲形）
-const JEWEL={1:['#8fd0ff','#1f6fb5','#08305c'],2:['#fff3a0','#f0b818','#8a5a00'],3:['#a99bff','#3b2a9c','#140b48']}; // 5級=藍 4級=黄 3級=紺
-function merit(sub,size){ const p=MT.silver,g=MT.gold,id='v'+(++N),J=JEWEL[sub||1],k=[0,.86,.93,1][sub||1],E=['#ffffff','#fff3f6','#ffd9e3','#eda9bd','#8a5a14'];
-  const cloud=[...Array(12)].map((_,i)=>{const t=i*Math.PI/6;return `<circle cx="${f1(12.500*Math.sin(t))}" cy="${f1(-15.500*Math.cos(t))}" r="4.300"/>`}).join('');
-  return wrap(82,86,size,`<defs>${defs(id,p,true)}<radialGradient id="j${id}" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="${J[0]}"/><stop offset=".42" stop-color="${J[1]}"/><stop offset="1" stop-color="${J[2]}"/></radialGradient></defs>
-   <g transform="translate(32 43) scale(${k})">${fan(48,29.500,42.500,[.86,.93,1,1,.93,.86],()=>({p}),.8)}
-   <g fill="${g[2]}" stroke="${g[3]}" stroke-width=".7">${cloud}</g><g fill="#fffdf8">${cloud.replace(/r="4.300"/g,'r="3.500"')}</g><ellipse rx="12.800" ry="15.800" fill="#fffdf8"/>
-   ${[[0,-17.500],[0,17.500],[-14,0],[14,0]].map(([x,y])=>sakura(x,y,6.600,E)).join('')}
-   <ellipse rx="9.200" ry="11.700" fill="url(#r${id})" stroke="${p[4]}" stroke-width=".6"/><ellipse rx="9.200" ry="11.700" fill="${g[2]}" stroke="${g[4]}" stroke-width=".7"/><ellipse rx="8.900" ry="11.400" fill="none" stroke="${g[0]}" stroke-width=".7"/><ellipse rx="7.300" ry="9.700" fill="url(#j${id})" stroke="${g[4]}" stroke-width=".7"/><ellipse cx="-2.400" cy="-4.800" rx="2.300" ry="2.900" fill="#fff" opacity=".75" transform="rotate(20 -2.400 -4.800)"/></g>${stars(sub,p)}`); }
-// マスター：旭日章がモチーフ（赤い日章・白七宝の光線・桐の鈕・白地に紅の双線の綬）
-function kiri(x,y,k){ const g=MT.gold, leaf=(rt,sx)=>`<path transform="rotate(${rt}) scale(${sx})" d="M0 1C-2.500 2.500-6 3-5.600 6-7.200 7.400-6 9.600-4 9.800-3.600 12-1.400 12.400 0 14.400 1.400 12.400 3.600 12 4 9.800 6 9.600 7.200 7.400 5.600 6 6 3 2.500 2.500 0 1z" fill="#1f9a58" stroke="${g[2]}" stroke-width="1"/><path transform="rotate(${rt}) scale(${sx})" d="M0 2V12M0 6L-3.600 8M0 6L3.600 8" stroke="${g[1]}" stroke-width=".6" fill="none"/>`;
-  const fl=(x0,rt,n)=>`<g transform="translate(${x0} 1) rotate(${rt})"><path d="M0 1V-${f1((n+1)/2*2.300+.6)}" stroke="${g[2]}" stroke-width=".8"/>${[...Array(n)].map((_,i)=>{const top=i===n-1, yy=-(1.300+Math.floor(i/2)*2.300+(top?.5:0)), xx=top?0:(i%2?1.450:-1.450);return `<path transform="translate(${xx} ${f1(yy)}) rotate(${top?0:xx*22})" d="M-1.200.8C-1.200-.8-.7-1.600 0-1.600 .7-1.600 1.200-.8 1.200.8 .5 1.200-.5 1.200-1.200.8z" fill="#8f52d6" stroke="${g[1]}" stroke-width=".45"/>`}).join('')}</g>`;
-  return `<g transform="translate(${x} ${y}) scale(${k})">${leaf(66,.92)}${leaf(-66,.92)}${leaf(0,1)}${fl(-4.600,-26,5)}${fl(4.600,26,5)}${fl(0,0,7)}</g>`; }
-function risingSun(sub,size){ const t=sub||1,g=MT.gold,s=MT.silver,id='w'+(++N),M=t===1?s:g;
-  const R=fan(40,28.500,28.500,[.8,.92,1,.92,.8],i=>{ const c=Math.floor(i/5), k=i%5, m2=t===2?(c%2?s:g):M; return {p:m2,e:k===1||k===3}; },.84);
-  const sun=[...Array(20)].map((_,i)=>`<path transform="rotate(${i*18})" d="M-1.700-6.500L0-11.600 1.700-6.500z" fill="#d8202f" stroke="${M[1]}" stroke-width=".5"/>`).join('');
-  const rb=t===3?`<path d="M4 0h13L35 14v5h-6z" fill="#fff"/><path d="M60 0H47L29 14v5h6z" fill="#f1f1f1"/><path d="M7 0h2.200L31 17.500h-2.200zM12.500 0h2.200L33 14.700l-1.300.9z" fill="#c9202f"/><path d="M57 0h-2.200L33 17.500h2.200zM51.500 0h-2.200L31 14.700l1.300.9z" fill="#c9202f"/>`
-     :`<path d="M15 0h34v5L36 17h-8L15 5z" fill="#fff"/><path d="M18.500 0h3.200v11.200l-3.200-3zM42.300 0h3.200v8.200l-3.200 3z" fill="#c9202f"/><path d="M15 0h34v5L36 17h-8L15 5z" fill="url(#s${id})"/>`;
-  return wrap(82,86,size,`<defs>${defs(id,M,true)}<radialGradient id="e${id}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ff9a8a"/><stop offset=".35" stop-color="#dc1f2c"/><stop offset="1" stop-color="#6d0612"/></radialGradient></defs>
-   ${rb}<g transform="translate(32 57)">${R}<circle r="11.900" fill="${M[2]}" stroke="${M[4]}" stroke-width=".6"/><circle r="11" fill="#fff"/>${sun}<circle r="7.600" fill="url(#r${id})" stroke="${M[4]}" stroke-width=".5"/><circle r="6.300" fill="url(#e${id})" stroke="${M[3]}" stroke-width=".5"/><ellipse cx="-2" cy="-2.500" rx="2" ry="1.400" fill="#fff" opacity=".7" transform="rotate(-30)"/></g>
-   <circle cx="32" cy="18" r="2" fill="none" stroke="${g[2]}" stroke-width="1.200"/>${kiri(32,24.500,.88)}${stars(sub,g)}`); }
+// ダイヤ：防衛功労章がモチーフ（先が燕尾に割れた8本の銀の光条・楕円の珠玉・四方の白い桜花・級ごとの綬）
+const JEWEL={1:['#9be4ff','#2ba3d4','#0c5a80'],2:['#fff9b0','#f7dc10','#a88400'],3:['#5a6be0','#141f8f','#060a45']}; // Ⅰ=5級の水色 Ⅱ=4級の黄 Ⅲ=3級の紺
+const MRIB={1:['#e8961e',[[0,5.600,'#5b2fa0'],[5.600,.9,'#d9b765'],[6.500,1,'#cf2430']]],2:['#9fd0e2',[[0,5.200,'#f2a9bd'],[5.200,1,'#22309a'],[6.200,1,'#cfae6a'],[7.200,1,'#22309a'],[8.200,.9,'#f2a9bd']]],3:['#ffe600',[[0,.9,'#ffe600'],[.9,4.700,'#1c2a86'],[5.600,1.400,'#c08a3e']]]};
+function hana(x,y,r){ const g=MT.gold; return `<g transform="translate(${x} ${y}) scale(${f1(r/10)})">${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72})" d="M0 0C-1.500-2-4.800-4.600-4.700-7.400-4.500-9.600-2.700-10.800-1.700-11.400L0-9.300 1.700-11.400C2.700-10.800 4.500-9.600 4.700-7.400 4.800-4.600 1.500-2 0 0z" fill="#fffdf9" stroke="${g[3]}" stroke-width="1.100" stroke-linejoin="round"/>`).join('')}${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72})" d="M0 0V-4.600" stroke="#d8303c" stroke-width=".9" stroke-linecap="round"/>`).join('')}<circle r="1.700" fill="#d8303c"/></g>`; }
+function merit(sub,size){ const n=sub||1,p=MT.sv,PL=['#ffffff','#e6ebf1','#b4bfcb','#8c98a6'],g=MT.gold,id='v'+(++N),J=JEWEL[n],[rb,bs]=MRIB[n];
+  // 光条：根元が細く先が広い。先端はV字に割れる
+  const arm=(deg,R,w)=>`<g transform="rotate(${deg})"><path d="M-1.100-4L${-w}-${f1(R)} 0-${f1(R-w*.75)}V-4z" fill="#ffffff"/><path d="M1.100-4L${w}-${f1(R)} 0-${f1(R-w*.75)}V-4z" fill="${mix(p[1],p[2],.45)}"/><path d="M-1.100-4L${-w}-${f1(R)} 0-${f1(R-w*.75)} ${w}-${f1(R)} 1.100-4" fill="none" stroke="${p[3]}" stroke-width=".55" stroke-linejoin="round"/></g>`;
+  const cloud=[45,135,225,315].map(d=>`<g transform="rotate(${d})"><path d="M-4.300-6.500C-5.400-9.600-3-11.800-1-10.600 .2-12.400 3.400-11.700 3.400-9.400 5.200-8.800 5-6.800 4.300-6z" fill="#fffdf9" stroke="${g[3]}" stroke-width=".6" stroke-linejoin="round"/><path d="M-2.300-6.800Q-2.600-8.900-.8-9.300M1-6.800Q.8-8.600 2.200-9" fill="none" stroke="${g[2]}" stroke-width=".5"/></g>`).join('');
+  return wrap(82,86,size,`<defs>${defs(id,p,true)}<radialGradient id="j${id}" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="${J[0]}"/><stop offset=".42" stop-color="${J[1]}"/><stop offset="1" stop-color="${J[2]}"/></radialGradient></defs>${ribbon(id,rb,bs,p)}
+   <g transform="translate(32 54.500)">${fan(80,22.800,23.800,[.8,.85,.9,.95,1,1,.95,.9,.85,.8],()=>({p:PL}),1)}
+   ${[45,135,225,315].map(d=>arm(d,26,3.100)).join('')}${arm(90,26.500,3.100)}${arm(270,26.500,3.100)}${arm(0,27,3.300)}${arm(180,30,3.400)}
+   <ellipse rx="9.800" ry="10.800" fill="${g[2]}" stroke="${g[4]}" stroke-width=".6"/><g transform="scale(.93)">${cloud}</g>
+   ${[[0,-10.800],[0,10.800],[-9.500,0],[9.500,0]].map(([x,y])=>hana(x,y,5)).join('')}
+   <ellipse rx="6.300" ry="7.900" fill="${g[2]}" stroke="${g[4]}" stroke-width=".6"/><ellipse rx="6.100" ry="7.700" fill="none" stroke="${g[0]}" stroke-width=".8" stroke-dasharray="1 .9"/><ellipse rx="4.900" ry="6.500" fill="url(#j${id})" stroke="${g[4]}" stroke-width=".6"/><ellipse cx="-1.600" cy="-3" rx="1.300" ry="1.800" fill="#fff" opacity=".75" transform="rotate(20 -1.600 -3)"/></g>${stars(sub,p)}`); }
+// マスター：旭日章がモチーフ（先が燕尾に割れた32本の光条・白七宝・紅の珠玉・白地に両端が紅の綬）
+// 1本の光条。d=向き、R=長さ、r0=根元、M=縁の金属、fill=内側の色
+function ray(d,R,r0,M,fill,h=5.300){ const P=(a,q)=>{ const t=(d+a)*Math.PI/180; return f1(q*Math.sin(t))+' '+f1(-q*Math.cos(t)); }, k=h-1.150, n=R*.065;
+  return `<path d="M${P(-h,r0)}L${P(-h,R)} ${P(0,R-n)} ${P(h,R)} ${P(h,r0)}z" fill="${M[1]}" stroke="${M[4]}" stroke-width=".32" stroke-linejoin="round"/><path d="M${P(0,R-n)}L${P(h,R)} ${P(h,r0)} ${P(k,r0)} ${P(k,R-n*1.500)} ${P(0,R-n*2.500)}z" fill="${M[2]}"/><path d="M${P(-h,r0+.4)}L${P(-h,R)}" stroke="${M[0]}" stroke-width=".35"/><path d="M${P(-k,r0+1)}L${P(-k,R-n*1.500)} ${P(0,R-n*2.500)} ${P(k,R-n*1.500)} ${P(k,r0+1)}z" fill="${fill}" stroke="${M[3]}" stroke-width=".22"/>`; }
+function risingSun(sub,size){ const t=sub||1,g=MT.gold,s=MT.sv,id='w'+(++N),M=t===1?s:g, W='#fbfbf8', T=[1,.84,.76,.84], q=[...Array(32).keys()]; let R='', rj;
+  const len=i=>27.500*T[i%4]*(i===16?1.060:1), order=f=>q.slice().sort((x,y)=>f(x)-f(y));
+  if(t<3){ rj=9.300; R=order(len).map(i=>{ const c=i%8, sil=t===1||(c>=3&&c<=5); return ray(i*11.250,len(i),rj,sil?s:g,W); }).join(''); }
+  else { rj=6.700; const big=i=>[27.500,22.600,0,22.600][i%4]*(i===16?1.050:1), gd=i=>[14.600,16,18.700,16][i%4];
+    R=order(big).filter(i=>i%4!==2).map(i=>ray(i*11.250,big(i),rj,s,'#eef1f4')).join('')+order(gd).map(i=>ray(i*11.250,gd(i),rj,g,W)).join(''); }
+  return wrap(82,86,size,`<defs>${defs(id,M,true)}<radialGradient id="e${id}" cx=".38" cy=".3" r=".85">${(t<3?["#e8505a","#a80f20","#5f0612","#240106"]:["#ff6a62","#cf1526","#970a1a","#4a030c"]).map((c,i)=>`<stop offset="${[0,.3,.7,1][i]}" stop-color="${c}"/>`).join("")}</radialGradient></defs>
+   ${ribbon(id,'#fbfaf5',[[.6,6.400,'#d0121f']],M)}<g transform="translate(32 55)">${R}<circle r="${f1(rj+.7)}" fill="${M[2]}" stroke="${M[4]}" stroke-width=".45"/><circle r="${f1(rj+.1)}" fill="none" stroke="${M[0]}" stroke-width=".8" stroke-dasharray="1.200 .5"/><circle r="${f1(rj-.6)}" fill="url(#e${id})" stroke="${M[4]}" stroke-width=".5"/>
+   <path d="M${f1(-rj*.62)}-${f1(rj*.28)}A${f1(rj*.7)} ${f1(rj*.7)} 0 0 1 ${f1(rj*.2)}-${f1(rj*.66)}L${f1(rj*.05)}-${f1(rj*.3)}z" fill="#fff" opacity=".38"/></g>${stars(sub,g)}`); }
 // 平均ランク用：メダルの後ろに後光
-function auraMedal(t,sub,size){ const c=['#7d8aa3','#ff9d5c','#cfe0f5','#ffd23f','#7fd8ff','#a9c8ff','#ffcf4a'][t], id='u'+(++N), c2=t===6?'#ff5a4a':'#ffffff', inner=rankMedal(t,sub,92).replace('<svg width="92" height="96"','<svg x="29" y="22" width="92" height="96"');
+function auraMedal(t,sub,size){ const c=['#7d8aa3','#ff9d5c','#b9b9b4','#ffd23f','#f4f8ff','#a9c8ff','#ffcf4a'][t], id='u'+(++N), c2=t===6?'#ff5a4a':'#ffffff', inner=rankMedal(t,sub,92).replace('<svg width="92" height="96"','<svg x="29" y="22" width="92" height="96"');
   const ray=(n,a,o)=>{ const q=k=>f1(78*Math.sin(k))+' '+f1(-78*Math.cos(k)); let d=''; for(let i=0;i<n;i++){ const t0=i*2*Math.PI/n; d+=`M0 0L${q(t0-a)}L${q(t0+a)}z`; } return `<path transform="translate(65 73)" d="${d}" fill="url(#y${id})" opacity="${o}"/>`; };
   return wrap(150,146,size,`<defs><radialGradient id="h${id}"><stop offset="0" stop-color="${c2}" stop-opacity=".9"/><stop offset=".35" stop-color="${c}" stop-opacity=".6"/><stop offset=".68" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><radialGradient id="y${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="64"><stop offset=".25" stop-color="${c}" stop-opacity=".9"/><stop offset=".5" stop-color="${c}" stop-opacity=".6"/><stop offset=".75" stop-color="${c}" stop-opacity=".2"/><stop offset=".9" stop-color="${c}" stop-opacity=".05"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${t?`<circle cx="65" cy="73" r="62" fill="url(#h${id})"/>${ray(16,.095,.75)}${ray(32,.035,.45)}`:''}${inner}`); }
 
@@ -1171,7 +1189,7 @@ function badge(kind,lv,sub,text,on=true,size=150){ const p=on?MT[LV[lv]]:MT.off,
   const chain=[-1,1].map(m=>oring(m*cx,38.600,1.900,3.500)).join(''); // 輪1つでつなぐ
   return wrap(126,59.500,size,`<defs>${defs(id,p,on)}</defs><g transform="translate(63 0)">${chain}<g transform="translate(0 ${kind==='s'?22:kind==='d'?20.500:21})">${art}${on&&lv===4?spark(kind==='p'?-6:kind==='s'?-16:7,kind==='p'?-9:-11,3.300):''}</g>
    <g transform="translate(0 49.500)"><rect x="${f1(-W/2)}" y="-8" width="${f1(W)}" height="16" rx="3" fill="url(#r${id})" stroke="${dk}" stroke-width=".8"/><rect x="${f1(-W/2+1.800)}" y="-6.200" width="${f1(W-3.600)}" height="12.400" rx="1.800" fill="url(#d${id})" stroke="${mid}" stroke-width=".5"/><circle cx="${f1(-W/2+4.200)}" r=".9" fill="${hi}"/><circle cx="${f1(W/2-4.200)}" r=".9" fill="${hi}"/><text y="3.500" text-anchor="middle" font-size="9.500" font-weight="800" font-family="-apple-system,'Hiragino Sans',Inter,'Noto Sans CJK JP',sans-serif" fill="${on?w:'#8a96ab'}">${text}</text></g></g>${on?[...Array(sub)].map((_,i)=>sakura(119.500,9+i*12.500,5.600,p,false)).join(''):''}`); }
-const icon=(t,size=16,ach=false)=>wrap(16,16,size,sakura(8,8.300,7.400,t>4&&!ach?(t===6?MT.gold:MT.silver):MT[LV[t-1]],false));
+const icon=(t,size=16,ach=false)=>wrap(16,16,size,sakura(8,8.300,7.400,t>4&&!ach?(t===6?MT.gold:MT.sv):MT[LV[t-1]],false));
 
 return {rankMedal,auraMedal,badge,icon}; })();
 // ---- 実績バッジ：5段階×小ランク3。大ランクの間に小ランクを置く ----
@@ -1228,6 +1246,48 @@ const QUOTES=[
   ['積小為大','二宮尊徳（『二宮翁夜話』の教え）','小さな積み重ねが、大きな成果になります。'],
 ];
 
+// ===== 履修の記録（科目ごと）：hist={論点id:[1日分, …]}。1日分={d:日付,ok,n,g:[[時刻,正解,穴数]],r:[大ランク,小ランク],f:速く解けた回数} =====
+// 論点ごとのバッジ。p=正解した穴の累計が論点の何周分か d=復習した日数（初日を除く） s=普段より速く解けた回数
+const KACH={p:{n:'積み上げ',u:'周',at:[.5,.8,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12]},d:{n:'復習した日数',u:'日',at:[1,2,3,4,5,6,7,8,9,10,11,12,14,16,18]},s:{n:'速く解けた回数',u:'回',at:[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20]}};
+let hist={};
+function histAdd(kid,k,at,r,fast,h=hist){ const a=h[kid]||(h[kid]=[]), d=keyOf(new Date(at)); let x=a[a.length-1]; if(!x||x.d!==d){ x={d,ok:0,n:0,g:[],r:[0,0],f:0}; a.push(x); }
+  x.ok+=k.ok; x.n+=k.total; x.g.push([at,k.ok,k.total]); x.r=[r.t,r.s]; if(fast)x.f++; }
+function loadHist(){ const h=LS.get('hist',null); if(h) return h; // 2.6までの記録は、ゲームの記録から作る。ランクは同じ決まりで計算し直し、最後の日だけ今のランクに合わせる
+  const o={}, st={}; gameLog.forEach(g=>Object.entries(g.koma||{}).forEach(([kid,k])=>{ let c=st[kid]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0,acc:{ok:0,total:0}}; const a={ok:c.acc.ok+k.ok,total:c.acc.total+k.total};
+    c=a.total>=20?{...nextRank(c,a.ok,a.total),acc:{ok:0,total:0}}:{...c,acc:a}; st[kid]=c; histAdd(kid,k,g.at,c,false,o); }));
+  Object.keys(o).forEach(kid=>{ const r=komaRank(kid); o[kid][o[kid].length-1].r=[r.t,r.s]; }); return o; }
+function fastKomas(L){ const o={}; Object.keys(L.koma).forEach(kid=>{ const d=L.done.filter(x=>x.kid===kid); o[kid]=d.filter(x=>x.ok&&x.t).length>=3&&timeBonus(d).rate>0; }); return o; }
+function kVals(kid){ const a=hist[kid]||[], holes=ITEMS.reduce((n,it)=>n+(it.komaId===kid?it.blanks.length:0),0); return {p:holes?a.reduce((n,x)=>n+x.ok,0)/holes:0,d:Math.max(0,a.length-1),s:a.reduce((n,x)=>n+(x.f||0),0)}; }
+function kLevels(kid){ const v=kVals(kid), o={}; Object.keys(KACH).forEach(k=>o[k]=KACH[k].at.filter(x=>v[k]>=x-1e-9).length); return o; }
+const kText=(k,i)=>KACH[k].at[i]+KACH[k].u;
+function kBadgeUps(before){ const out=[]; Object.keys(before).forEach(kid=>{ const a=before[kid], b=kLevels(kid), name=(KOMA_DATA.find(x=>x.id===kid)||{name:''}).name; Object.keys(KACH).forEach(k=>{ if(b[k]<=a[k]) return; out.push({name,k,lv:b[k]}); const f=achRank(a[k]), t=achRank(b[k]);
+    if(t.t>f.t&&t.t>=2) evQ.push({cat:name+' ・ '+KACH[k].n,wide:true,from:f,to:t,old:kBadge(k,a[k],120),neu:kBadge(k,b[k],210),msg:`${kText(k,b[k]-1)}に届きました。`}); }); }); return out; } // 論点が多く画面が続きすぎるので、昇格の画面はシルバー以上の大ランクだけ
+// 同じ絵を何十個も並べるので、絵柄ごとに1回だけ描いて画像として使い回す
+const PICS={}; function pic(key,make,w,h,alt){ const u=PICS[key]||(PICS[key]=URL.createObjectURL(new Blob([make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}))); return `<img src="${u}" width="${w}" height="${h}" alt="${alt}">`; }
+const medalPic=(r,size)=>pic('m'+r.t+r.s,()=>INSIG.rankMedal(r.t,r.s,164),size,Math.round(size*86/82),rankName(r));
+function kBadge(k,l,size){ const r=achRank(l); return pic('b'+k+l,()=>INSIG.badge(k,l?r.t-1:0,r.s,kText(k,Math.max(0,l-1)),l>0,252),size,Math.round(size*59.5/126),`${KACH[k].n} ${l?rankName(r):'未獲得'}`); }
+const rateCol=(ok,n)=>{ const f=x=>ok*100>=x*n; return f(95)?'#ffffff':f(85)?'#6fb1ff':f(75)?'#4fd08a':'#ff7b7b'; }; // エクセルと同じ4段階
+const mdOf=d=>{ const x=keyDate(d); return (x.getMonth()+1)+'/'+x.getDate(); }, dayNo=(a,x)=>{ const n=Math.round((keyDate(x.d)-keyDate(a[0].d))/DAY); return n?n+'日目':'初日'; };
+let myTab='review', myK=null, recPos=[0,0];
+function setMyTab(v){ myTab=v; myK=null; render(); }
+function openK(id){ recPos=[window.scrollY,($('.recw')||{}).scrollLeft||0]; myK=id; render(); }
+function closeK(){ myK=null; render(); window.scrollTo(0,recPos[0]); const w=$('.recw'); if(w) w.scrollLeft=recPos[1]; }
+function kNext(its){ const now=Date.now(), l=its.filter(it=>it.blanks.length&&itemState(it)!=='new').map(it=>Math.min(...it.blanks.map(b=>bs(b.bid).due||0))); if(!l.length) return null;
+  const due=l.filter(x=>x<=now).length, m=Math.min(...l), d=keyOf(new Date(m)); return due?{due}:{d,n:l.filter(x=>keyOf(new Date(x))===d).length}; }
+function kProg(its){ let n=0,done=0; its.forEach(it=>it.blanks.forEach(b=>{ n++; if(seen(bs(b.bid)))done++; })); return {n,done}; }
+function recCell(a,x){ if(!x) return '<td class="mu">—</td>'; return `<td><b class="pc" style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b>${medalPic({t:x.r[0],s:x.r[1]},54)}<small>${a.indexOf(x)+1}回目 ${mdOf(x.d)}<br>${dayNo(a,x)}</small></td>`; }
+function recTable(){ const on=impSel(), l=KOMA_DATA.map((k,i)=>({k,i})).filter(x=>on.includes(impOf(x.k))).sort((a,b)=>W[impOf(b.k)]-W[impOf(a.k)]||(hist[b.k.id]?1:0)-(hist[a.k.id]?1:0)||a.i-b.i); // 重要度→学習済み→教材の順
+  return `${filterBar(true)}<div class="recw" tabindex="0" role="region" aria-label="記録表。横に動かせます"><table class="rec"><tr><th class="n">論点</th><th>前々回</th><th>前回</th><th>最新</th><th>次の復習</th><th>バッジ</th></tr>${l.map(({k})=>{ const a=hist[k.id]||[], its=ITEMS.filter(it=>it.komaId===k.id), p=kProg(its), nx=kNext(its), lv=a.length?kLevels(k.id):null;
+    return `<tr onclick="openK('${k.id}')"><td class="n"><button>${escHtml(k.name)}</button><small>${impOf(k)} ・ ${p.done}/${p.n}穴${a.length?`<br>これまで${a.length}回`:''}</small></td>${a.length?[3,2,1].map(i=>recCell(a,a[a.length-i])).join(''):'<td class="mu" colspan="3">未学習</td>'}<td>${nx?nx.due?`<b class="now">復習待ち</b><br>${nx.due}問`:`${mdOf(nx.d)}<br>${nx.n}問`:a.length?'<span class="mu">途中</span>':'<span class="mu">—</span>'}</td><td>${lv?Object.keys(KACH).map(b=>kBadge(b,lv[b],84)).join(''):'<span class="mu">—</span>'}</td></tr>`; }).join('')}</table></div>
+    <p class="note" style="text-align:left">正答率の色：<span style="color:#fff">95%以上</span> ／ <span style="color:#6fb1ff">85%以上</span> ／ <span style="color:#4fd08a">75%以上</span> ／ <span style="color:#ff7b7b">75%未満</span><br>1回は、その論点を解いた1日分です。メダルは、その日の終わりのランクです。論点を押すと、全部の回が見られます。</p>`; }
+function recDetail(){ const k=KOMA_DATA.find(x=>x.id===myK), a=hist[k.id]||[], its=ITEMS.filter(it=>it.komaId===k.id), p=kProg(its), r=komaRank(k.id), v=kVals(k.id), lv=kLevels(k.id), weak=[];
+  its.forEach(it=>it.blanks.forEach(b=>{ const x=bs(b.bid); if(x.reps>x.ok) weak.push({w:b.v,q:it.q,ok:x.ok,n:x.reps}); })); weak.sort((x,y)=>x.ok/x.n-y.ok/y.n||y.n-x.n);
+  const cur={p:Math.floor(v.p*10)/10,d:v.d,s:v.s};
+  return `<div class="sumbox kd">${rankMedal(r,92)}<div><b class="kn">${escHtml(k.name)}</b><p class="hint" style="margin:6px 0 0"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ 重要度${impOf(k)}<br>${p.n}穴のうち${p.done}穴を学習 ・ これまで${a.length}回</p></div></div>
+    <div class="seg-lbl">これまでの記録</div><div class="sumbox" style="margin-top:6px">${a.length?a.map((x,i)=>`<div class="hrw">${medalPic({t:x.r[0],s:x.r[1]},40)}<div class="mid"><b>${i+1}回目</b> ${mdOf(x.d)}（${dayNo(a,x)}）${x.g.length>1?x.g.map(g=>{ const t=new Date(g[0]); return `<small>${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} ・ ${g[1]}/${g[2]}（${Math.floor(g[1]/g[2]*100)}%）</small>`; }).join(''):''}</div><div class="rt"><b style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b><small>${x.ok}/${x.n}穴</small></div></div>`).reverse().join(''):'<p class="hint" style="margin:0">まだ記録がありません。</p>'}</div>
+    <div class="seg-lbl">この論点のバッジ</div><div class="sumbox" style="margin-top:6px">${Object.keys(KACH).map(b=>`<div class="rankmove"><span>${KACH[b].n}<br><small>今 ${cur[b]}${KACH[b].u}${lv[b]<15?` ・ 次は${rankName(achRank(lv[b]+1))}（${kText(b,lv[b])}）`:' ・ 最高ランク'}</small></span>${kBadge(b,lv[b],112)}</div>`).join('')}</div>
+    ${weak.length?`<div class="seg-lbl">まちがいが多い単語</div><div class="sumbox" style="margin-top:6px">${weak.slice(0,8).map(w=>row(`${escHtml(w.w)}<br><small>${escHtml(w.q)}</small>`,`${w.ok}/${w.n}正解`)).join('')}</div>`:''}`; }
+
 // ---- 1ゲームの精算 ----
 const PT=10, OVER_PT=30;
 function drawMult(){ const x=Math.random()*100; return x<50?1:x<80?2:x<95?3:5; }
@@ -1244,7 +1304,7 @@ function finishGame(){
   daily={day:dayKey(),games:gamesToday()+1}; GS.set('daily',daily);
   const L=sessionLog, ok=L.blanksOk, total=L.blanksTotal, need=clearRate();
   const clear=ok*100>=need*total;
-  const tb=timeBonus(L.done); learnSpeed(L.done);
+  const tb=timeBonus(L.done), fastK=fastKomas(L), lvB={}; Object.keys(L.koma).forEach(kid=>lvB[kid]=kLevels(kid)); learnSpeed(L.done);
   const timed=L.done.filter(d=>d.t), avg=timed.length?timed.reduce((n,d)=>n+d.t,0)/timed.length/1000:null;
   const base=clear?Math.round(ok*PT*(1+tb.rate)):Math.min(OVER_PT,total*3);
   addPoints(base);
@@ -1255,10 +1315,10 @@ function finishGame(){
     const p=before.acc||{ok:0,total:0}, a={ok:p.ok+k.ok,total:p.total+k.total};
     if(a.total>=20){ const after=nextRank(before,a.ok,a.total); ranks[kid]=after; moves.push({name:k.name,before,after,acc:a}); }
     else { const after={...before,acc:a}; ranks[kid]=after; moves.push({name:k.name,before,after,wait:20-a.total}); } });
-  LS.set('ranks',ranks);
+  LS.set('ranks',ranks); Object.entries(L.koma).forEach(([kid,k])=>histAdd(kid,k,Date.now(),ranks[kid],fastK[kid])); LS.set('hist',hist); const kbs=kBadgeUps(lvB);
   const focus=L.auto?focusAfter(L,ok,total,clear,tb.ratio):null;
   gameLog.push({at:Date.now(),ok,total,need,clear,avg,koma:L.koma}); gameLog=gameLog.slice(-500); LS.set('gameLog',gameLog);
-  result={focus,clear,ok,total,need,tb,avg,base,gain:base,mult:null,moves,ps,goalNow:gamesToday()===goalGames,
+  result={kbs,focus,clear,ok,total,need,tb,avg,base,gain:base,mult:null,moves,ps,goalNow:gamesToday()===goalGames,
     prev:stats.scoreHist.length>1?stats.scoreHist[stats.scoreHist.length-2]:null,
     voice:voice(clear,firstToday), quote:QUOTES[Math.floor(Math.random()*QUOTES.length)]};
   pushRankEvents(moves,avgB,avgVals()); checkAch(); if(!clear) setTimeout(showEvents,900);
@@ -1288,7 +1348,8 @@ function renderSessionEnd(){
       <div class="sumrow"><span class="k">予想点</span><span class="v">${r.ps}/50${r.prev!==null&&r.ps!==r.prev?` <span class="${r.ps>r.prev?'up':'down'}">${r.ps>r.prev?'+':''}${r.ps-r.prev}</span>`:''}</span></div>
       <div class="sumrow"><span class="k">復習待ち</span><span class="v">${dueCount()}問</span></div>
     </div>
-    <div class="seg-lbl">習熟ランク</div><div class="sumbox" style="margin-top:6px">${rows}</div>`;
+    <div class="seg-lbl">習熟ランク</div><div class="sumbox" style="margin-top:6px">${rows}</div>
+    ${r.kbs&&r.kbs.length?`<div class="seg-lbl">論点のバッジが上がりました</div><div class="sumbox" style="margin-top:6px">${r.kbs.map(b=>`<div class="rankmove"><span>${escHtml(b.name)}<br><small>${KACH[b.k].n} ${kText(b.k,b.lv-1)}</small></span>${kBadge(b.k,b.lv,84)}</div>`).join('')}</div>`:''}`;
   resultDock();
   if(r.clear) slotInit();
 }
@@ -1395,6 +1456,7 @@ function dayTime(key){ const r=Object.entries(studyLog[key]||{}).filter(([,e])=>
   return {key,rows:r,m:r.reduce((n,e)=>n+e.m,0),s:r.reduce((n,e)=>n+e.s,0)}; } // 合計は、表示する分の合計と必ず一致させる
 const keyDate=k=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); };
 const keyOf=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+hist=loadHist();
 function daysAgo(k){ return Math.round((keyDate(dayKey())-keyDate(k))/DAY); }
 function lastDays(n){ const t=keyDate(dayKey()); return [...Array(n)].map((_,i)=>keyOf(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i))); }
 function todayText(){ const d=dayTime(dayKey()); return minText(d.m,d.s); }
@@ -1487,8 +1549,10 @@ function myHero(r,label,rate,streak,sec,c){ return `<div class="hero" style="${h
     <div class="hrow" style="margin-top:14px">${ring((rate||0)/100,104,c,`<b style="font-size:24px">${pct(rate)}</b><small>正答率</small>`)}<div class="tiles" style="grid-template-columns:1fr">${tile('fire','連続日数',streak+'日','#ffb35c')}${tile('clock','1穴の平均時間',secT(sec),'#d0b3ff')}</div></div></div>`; }
 function gameBars(d){ const g=d.log.slice(-10); if(g.length<2)return ''; // 直近10ゲームの正答率とクリアの目安
   return `<div class="sumbox"><b>直近${g.length}ゲームの正答率</b><span class="hint" style="margin:0;font-size:13px">　点線：クリアの目安${d.need}%</span><div class="bars"><u style="bottom:${d.need}%"></u>${g.map(x=>{ const v=x.ok/x.total*100; return `<div><i style="height:${v}%;background:${v>=d.need?'var(--good)':'#5b7396'}"></i></div>`; }).join('')}</div><div class="bl">${g.map(x=>`<span>${Math.floor(x.ok/x.total*100)}</span>`).join('')}</div></div>`; }
-function openMy(id){ if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; view='mypage'; render(); showEvents(); }
+function openMy(id){ if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; myK=null; myTab='review'; view='mypage'; render(); showEvents(); }
 function renderMy(){
+  if(scope!=='all'&&KOMA_DATA.length&&myTab==='rec'){ if(myK&&!KOMA_DATA.some(k=>k.id===myK)) myK=null;
+    app.innerHTML=myK?recDetail():recTable(); if(myK) return setDock(`<div class="drow">${sq('left','記録表','closeK()')}${big('この論点を解く',`startKoma('${myK}')`,'','play')}</div>`); return setDock(mySeg()); }
   timeSave(); const ds=mySubjects(), list=subjects.map(subjData).filter(d=>d.topics.length), cur=list.find(d=>d.s.id===scope); let h;
   if(scope==='all'){ const pl=ds.filter(d=>d.n), last=pl.slice().sort((a,b)=>b.last-a.last)[0], tm=ds.reduce((n,d)=>n+d.time,0);
     h=`${myHero(valRank(mean(ds.map(d=>d.val))||0),ds.length+'科目の平均ランク',mean(ds.map(d=>d.rate)),allStreak(ds),mean(ds.map(d=>d.sec)),'#4f9dff')}
@@ -1505,7 +1569,9 @@ function renderMy(){
       <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}</span><span>${rankChip(t.r)} ${pct(t.rate)}</span></div>`).join('')}</div>
       <p class="note">平均正答率と平均時間は、直近10ゲームの数字です。</p>`; }
   app.innerHTML=list.length&&h?h:'<p class="hint">教材を読み込んで問題を解くと、ここに成績が出ます。</p>';
+  if(scope!=='all'&&KOMA_DATA.length) setDock(mySeg());
 }
+const mySeg=()=>`<div class="seg" style="margin:0">${[['review','講評'],['rec','記録表']].map(([v,l])=>`<button class="${myTab===v?'on':''}" aria-pressed="${myTab===v}" onclick="setMyTab('${v}')">${l}</button>`).join('')}</div>`;
 
 // ===== 教材ファイルの読み込みと、記録のバックアップ =====
 // 教材はこのページには含めない。読み込んだ内容は、この端末の中だけに保存する
