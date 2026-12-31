@@ -143,6 +143,13 @@
   .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0 4px;font-size:14px;}.tot>b{color:var(--sub);}.tn{display:flex;gap:20px;margin:4px 0 8px;}.tn span{color:var(--sub);}.tn b{font-size:22px;color:var(--ink);margin-right:3px;}.tot small{display:block;margin-top:6px;color:var(--sub);font-size:13px;}.tot .bar{height:6px;}
   .td{padding:16px;}.td .chead{margin-bottom:4px;}.td .chead span{font-size:13px;color:var(--sub);}.tdr{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;margin:8px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);text-align:left;font-family:inherit;}.tdr.now{border-color:var(--accent);}.tdr .mid{flex:1;min-width:0;display:block;}.tdr b{display:block;font-size:15px;line-height:1.4;}.tdr small{display:block;font-size:13px;color:var(--sub);margin:2px 0 6px;}.tdr .bar{display:block;height:6px;}.tdr .ck{flex:none;color:var(--sub);}.tdr.now .ck{color:var(--accent);}.nx{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+  .nrow{padding:5px 6px 5px 8px;}.nrow+.nrow{padding:4px 6px 4px 8px;}.mini{flex:1;min-width:0;display:flex;gap:6px;}.mini button{flex:1;min-width:0;min-height:44px;padding:0 2px;border:0;border-radius:12px;background:var(--card2);color:var(--sub);font-size:14px;font-weight:700;white-space:nowrap;}.mini .on{background:rgba(79,157,255,.22);color:#9cc7ff;}
+  .hs{flex:none;display:flex;}.hs button{width:44px;min-height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;border-radius:12px;}.hs svg{width:20px;height:20px;}.nopen{width:100%;min-height:44px;border:0;background:none;color:var(--sub);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .nw{flex:none;}#crumb span:first-child{flex:0 1 auto;}.rng{width:100%;display:flex;align-items:center;gap:8px;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:0 0 10px;margin:-4px 0 12px;font-size:14px;}.rng span{color:var(--sub);flex:none;}.rng b{flex:1;text-align:right;}.rng svg{width:18px;height:18px;color:var(--sub);}
+  .szb{gap:1px!important;}.szb b{font-size:16px;color:var(--ink);}.szb svg{width:16px!important;height:16px!important;}
+  .srcl{font-size:12px;color:var(--sub);text-align:right;margin-top:12px;}
+  .bk{padding:14px;}.bk.off .bkh .mid,.bk.off .bki{opacity:.55;}.bkh{display:flex;gap:12px;align-items:flex-start;}.bkh .mid{flex:1;min-width:0;}.bkh b{font-size:16px;line-height:1.45;}.bkh small{display:block;color:var(--sub);font-size:13px;line-height:1.5;margin-top:4px;}.bki{flex:none;width:44px;height:54px;border-radius:6px 10px 10px 6px;background:rgba(79,157,255,.18);color:#8fc3ff;display:flex;align-items:center;justify-content:center;}
+  .bko{flex:none;min-width:52px;min-height:52px;border:0;background:none;color:var(--sub);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;}.bko i{width:28px;height:28px;border-radius:8px;border:2px solid var(--sub);display:flex;align-items:center;justify-content:center;}.bko.on{color:var(--ink);}.bko.on i{background:var(--accent);border-color:var(--accent);color:#fff;}.bko svg{width:20px;height:20px;}.bk .drow{margin-top:12px;}.bk label.slim{cursor:pointer;}
   .slotbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;text-align:center;}
   .slotbox .btn{margin-bottom:0;touch-action:manipulation;}
   .reels{position:relative;display:flex;gap:8px;justify-content:center;}
@@ -277,12 +284,16 @@ function subjKey(k){ return 'zhs_'+currentSubjectId+'_'+k; }
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(subjKey(k)))??d}catch(e){return d}},
           set:(k,v)=>{try{localStorage.setItem(subjKey(k),JSON.stringify(v))}catch(e){}}};
 // 科目ごとの問題データ(KOMA_DATA相当)。お試し科目はサンプル(window.SAMPLE)を使う。
-function loadKomaData(){
-  const saved=LS.get('komaData',null);
-  if(saved)return saved;
-  if(currentSubjectId==='sample') return window.SAMPLE; // 初期科目
-  return []; // 空科目
-}
+// 書籍：問題は論点ごとに k.book で本に属する。印のない古い教材は、論点idの先頭（TAC-K5-1 なら TAC）を本とみなす
+// books=[{id,title,short,on,at,own}]。on=falseの本は、出題・合計・一覧から外す（記録は残す）。own=名前を自分で変えた
+const bookOf=k=>k.book||k.id.split('-')[0];
+function rawGet(sid,k,d){ try{ return JSON.parse(localStorage.getItem('zhs_'+sid+'_'+k))??d; }catch(e){ return d; } }
+const rawKomas=sid=>rawGet(sid,'komaData',null)||(sid==='sample'?window.SAMPLE:[]);
+function booksOf(sid){ const meta=rawGet(sid,'books',[]), m=new Map(); rawKomas(sid).forEach(k=>{ const b=bookOf(k); if(!m.has(b)) m.set(b,[]); m.get(b).push(k); });
+  return [...m].map(([id,ks])=>{ const x=meta.find(y=>y.id===id)||{}, t=x.title||(ks.length===1?ks[0].name:id); return {id,title:t,short:x.short||t,on:x.on!==false,at:x.at||null,own:!!x.own,ks}; }); }
+const komasOf=sid=>{ const off=rawGet(sid,'books',[]).filter(b=>b.on===false).map(b=>b.id), l=rawKomas(sid); return off.length?l.filter(k=>!off.includes(bookOf(k))):l; };
+function setBook(sid,id,o){ const l=rawGet(sid,'books',[]), x=l.find(b=>b.id===id); if(x) Object.assign(x,o); else l.push({id,...o}); localStorage.setItem('zhs_'+sid+'_books',JSON.stringify(l)); }
+function loadKomaData(){ return komasOf(currentSubjectId); }
 let KOMA_DATA = loadKomaData();
 function curSubject(){ return subjects.find(s=>s.id===currentSubjectId); }
 
@@ -542,20 +553,13 @@ let committedItems={}; // itemId -> true（この回で確定済み）
 function render(){ timeTick(); window.scrollTo(0,0); setNav(); setDock('');
   if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
   else if(view==='home')renderHome(); else if(view==='card')renderCard();
-  else if(view==='sessionend')renderSessionEnd(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='log')renderLog();
+  else if(view==='sessionend')renderSessionEnd(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
   else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
   else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
 
 // ===== 科目選択画面 =====
 function escHtml(s){ return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
-function subjectItemCount(sid){
-  if(sid===currentSubjectId) return ITEMS.length;
-  try{ const d=JSON.parse(localStorage.getItem('zhs_'+sid+'_komaData'));
-    if(d)return d.reduce((n,k)=>n+(k.items?k.items.length:0),0);
-    if(sid==='sample')return window.SAMPLE.reduce((n,k)=>n+k.items.length,0);
-  }catch(e){}
-  return 0;
-}
+function subjectItemCount(sid){ return sid===currentSubjectId?ITEMS.length:komasOf(sid).reduce((n,k)=>n+(k.items?k.items.length:0),0); }
 function openSubject(sid){
   if(sid!==currentSubjectId){ switchSubject(sid); }
   view='home'; render();
@@ -567,9 +571,9 @@ function switchSubject(sid){
 // 科目の作成・編集（画面内フォーム。ダイアログは使わない）
 const SUBJ_COLORS=['#4f9dff','#39c07a','#ff6b6b','#ffcf5c','#b98cff','#ff9f5c'];
 let subjEdit=null; // {id|null,title,color,confirmDel}
-function createSubject(){ subjEdit={id:null,title:'',color:'#39c07a',confirmDel:false,back:view==='settings'?'settings':'subjects'}; view='subjedit'; render(); }
+function createSubject(){ subjEdit={id:null,title:'',color:'#39c07a',confirmDel:false,back:view}; view='subjedit'; render(); }
 function editSubject(ev,id){ ev.stopPropagation(); const s=subjects.find(x=>x.id===id);
-  subjEdit={id,title:s.title,color:s.headColor||'#4f9dff',confirmDel:false,back:view==='settings'?'settings':'subjects'}; view='subjedit'; render(); }
+  subjEdit={id,title:s.title,color:s.headColor||'#4f9dff',confirmDel:false,back:view}; view='subjedit'; render(); }
 function keepTitle(){ const i=$('#subjtitle'); if(i)subjEdit.title=i.value; }
 function renderSubjEdit(){
   const e=subjEdit;
@@ -584,13 +588,13 @@ function renderSubjEdit(){
 function saveSubject(){
   keepTitle(); const t=subjEdit.title.trim(); if(!t){ toast('科目名を入れてください'); $('#subjtitle').focus(); return; }
   if(subjEdit.id){ const s=subjects.find(x=>x.id===subjEdit.id); s.title=t; s.headColor=subjEdit.color; }
-  else subjects.push({id:'s'+Date.now(),title:t,headColor:subjEdit.color,createdAt:Date.now()});
+  else { const id='s'+Date.now(); subjects.push({id,title:t,headColor:subjEdit.color,createdAt:Date.now()}); switchSubject(id); scope=id; if(subjEdit.back==='subjects') subjEdit.back='home'; }
   GS.set('subjects',subjects); view=subjEdit.back; render();
 }
 function deleteSubject(){
   if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
   const id=subjEdit.id;
-  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
   subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
   if(currentSubjectId===id) switchSubject(subjects[0].id);
   view='subjects'; render();
@@ -743,7 +747,7 @@ function editMove(d){ if(editingRange)editingRange=null; editIdx+=d; render(); }
 function finishEdit(){ editingRange=null; view='settings'; render(); }
 
 // ===== 画面の共通部品（v1.3）：上に情報、下に操作 =====
-const ICON={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chart:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',gift:'<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.800 7 3.500 11 3.500 12 9zM12 9c3 0 5-1.500 5-3.200C17 3.500 13 3.500 12 9z"/>',table:'<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M3.500 10h17M3.500 14.500h17M9.500 5v14"/>',medal:'<path d="M8 2l4 7 4-7M12 9"/><circle cx="12" cy="15.500" r="6"/><path d="M12 13v5"/>',
+const ICON={book:'<path d="M5 4.500A2.500 2.500 0 0 1 7.500 2H20v17H7.500A2.500 2.500 0 0 0 5 21.500zM5 21.500V4.500M20 19v3H7.500A2.500 2.500 0 0 1 5 19.500M9 7h7"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',chart:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',gift:'<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.800 7 3.500 11 3.500 12 9zM12 9c3 0 5-1.500 5-3.200C17 3.500 13 3.500 12 9z"/>',table:'<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M3.500 10h17M3.500 14.500h17M9.500 5v14"/>',medal:'<path d="M8 2l4 7 4-7M12 9"/><circle cx="12" cy="15.500" r="6"/><path d="M12 13v5"/>',
   books:'<path d="M4 4h5v16H4zM9 4h5v16H9zM14.500 5l4.500-1 2.500 15-4.500 1z"/>',gear:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>',play:'<path d="M7 4l13 8-13 8z"/>',fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1.500-2 .5-6 2-9.500z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',again:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M4 6h6l2 2h8v11H4z"/>',save:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',check:'<path d="M5 13l5 5L20 6"/>'};
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -756,24 +760,33 @@ const big=(label,act,cls='',ic='')=>`<button class="big ${cls}" onclick="${act}"
 const sq=(ic,label,act)=>`<button class="sq" onclick="${act}">${icon(ic)}${label}</button>`;
 const slim=(label,act,dis,ic='')=>`<button class="slim" ${dis?'disabled':''} onclick="${act}">${ic?icon(ic):''}${label}</button>`;
 function setDock(html){ $('#dock').innerHTML=html; fitPad(); }
-// 場所は「科目(scope)」×「ページ(view)」の2つで決まる。下の2段のタブと、上の現在地は、どちらもここから作る
-const NAV=[['learn','books','学習'],['rec','table','記録表'],['mypage','chart','成績'],['log','clock','ログ'],['rewards','gift','リワード'],['badges','medal','メダル'],['settings','gear','設定']];
-const COMMON=['rewards','badges'], ALL_VIEWS=['subjects'], SUB_VIEWS={imps:'論点ごとの重要度',data:'教材・データ'};
-let scope=currentSubjectId, setTg='all', setFrom=null; // setTg=設定する対象、setFrom=設定を開く前に使っていた科目
-function openSet(v,tg){ if(pageOf(view)!=='settings') setFrom=currentSubjectId; if(tg) setTg=tg; if(setTg!=='all'&&!subjects.some(x=>x.id===setTg)) setTg='all'; if(setTg!=='all'&&setTg!==currentSubjectId) switchSubject(setTg); ioMsg=''; restoreData=null; view=v||'settings'; render(); showEvents(); }
-function leaveSet(){ if(setFrom&&setFrom!==currentSubjectId&&subjects.some(x=>x.id===setFrom)) switchSubject(setFrom); setFrom=null; }
-function pageOf(v){ return ['rec','mypage','log','settings',...COMMON].includes(v)?v:SUB_VIEWS[v]?'settings':'learn'; }
+// 場所は「科目(scope)」×「ページ(view)」。下から 科目 → 中分類 → 小分類 の3段。並びはどの科目でも同じで、どの科目からでも全部のページに入れる
+const GROUPS=[['learn','books','学習',[['home','今日'],['topics','論点一覧']]],['record','chart','記録',[['rec','記録表'],['mypage','成績'],['log','ログ'],['badges','メダル']]],['shelf','book','教材',[]],['rewards','gift','リワード',[]],['settings','gear','設定',[]]];
+const COMMON=['rewards','badges'], SUB_VIEWS={imps:'論点ごとの重要度',data:'バックアップ'};
+let scope=currentSubjectId, lastLeaf={learn:'home',record:'rec'}, navLv=GS.get('navLv',3); // navLv=下から何段見せるか（3=全部、0=すべて隠す）
+const pageOf=v=>v==='subjects'?'home':SUB_VIEWS[v]?'settings':v;
+const groupOf=v=>{ const p=pageOf(v); return GROUPS.find(g=>g[0]===p||g[3].some(x=>x[0]===p)); };
+function openSet(v,tg){ if(tg) scope=tg; if(scope!=='all'&&scope!==currentSubjectId) switchSubject(scope); ioMsg=''; restoreData=null; view=v||'settings'; render(); showEvents(); }
+function setNavLv(n){ navLv=n; GS.set('navLv',n); setNav(); fitPad(); }
 function setNav(){ const show=!['card','sessionend','edit','editpick','subjedit'].includes(view)&&!(view==='rewards'&&rwForm);
-  if(ALL_VIEWS.includes(view)) scope='all'; else if(pageOf(view)==='learn'||!subjects.some(x=>x.id===scope)&&scope!=='all') scope=currentSubjectId;
-  const pg=pageOf(view), com=COMMON.includes(view), inSet=pg==='settings', nm=com?'全科目共通':scope==='all'?'全科目':curSubject().title, sub=SUB_VIEWS[view];
-  const tab=([id,t])=>`<button class="st ${scope===id?'on':''}" ${scope===id?'aria-current="true"':''} onclick="pick('${id}')">${escHtml(t)}</button>`;
-  const tn=setTg==='all'||view==='data'?'アプリ全体':curSubject().title;
-  $('#crumb').innerHTML=!show?'':inSet?`<span>設定</span>${icon('right')}${sub?`<button onclick="openSet()">${escHtml(tn)}</button>${icon('right')}<b>${sub}</b>`:`<b>${escHtml(tn)}</b>`}`:`<span>${escHtml(nm)}</span>${icon('right')}<b>${NAV.find(x=>x[0]===pg)[2]}</b>`;
-  $('#nav').innerHTML=show?`<div class="nrow" role="group" aria-label="科目選択">${com||inSet?`<div class="ncom">${com?'全科目共通のページです':'対象は設定画面の中で選びます'}</div>`:`${[['all','全科目']].map(tab).join('')}<div class="subs">${subjects.map(x=>[x.id,x.title]).map(tab).join('')}<button class="add" aria-label="科目を追加" onclick="createSubject()">${icon('plus')}</button></div>`}</div>
-    <div class="nrow" role="group" aria-label="ページ選択"><div class="pages">${NAV.map(([v,i,l])=>`<button class="${pg===v?'on':''}" ${pg===v?'aria-current="page"':''} onclick="go('${v}')">${icon(i)}${l}</button>`).join('')}</div></div>`:'';
+  if(view==='subjects') scope='all'; else if(view==='home') scope=currentSubjectId; else if(scope!=='all'&&!subjects.some(x=>x.id===scope)) scope=currentSubjectId;
+  if(!show){ $('#crumb').innerHTML=''; $('#nav').innerHTML=''; return; }
+  const g=groupOf(view), pg=pageOf(view), leaf=g[3].find(x=>x[0]===pg), sub=SUB_VIEWS[view], nm=COMMON.includes(view)?'全科目共通':scope==='all'||view==='data'?'全体':curSubject().title; if(leaf) lastLeaf[g[0]]=pg;
+  const last=sub||(leaf?leaf[1]:g[2]), mid=sub?`<button onclick="openSet()">${g[2]}</button>${icon('right')}`:leaf?`<span class="nw">${g[2]}</span>${icon('right')}`:'';
+  $('#crumb').innerHTML=`<span>${escHtml(nm)}</span>${icon('right')}${mid}<b>${last}</b>`;
+  // 各段の右端：▼その段と上の段を隠す、▲隠した段を戻す
+  const rows=[], top=g[3].length?3:2, lv=Math.min(navLv,top), ctl=n=>`<div class="hs">${n===lv&&lv<top?`<button aria-label="隠したボタンを表示" onclick="setNavLv(3)">${icon('up')}</button>`:''}<button aria-label="${['','すべてのボタンを隠す','この段と上の段を隠す','この段を隠す'][n]}" onclick="setNavLv(${n-1})">${icon('down')}</button></div>`;
+  if(lv>=3) rows.push(`<div class="nrow n3" role="group" aria-label="小分類"><div class="mini">${g[3].map(([v,l])=>`<button class="${pg===v?'on':''}" ${pg===v?'aria-current="page"':''} onclick="go('${v}')">${l}</button>`).join('')}</div>${ctl(3)}</div>`);
+  if(lv>=2) rows.push(`<div class="nrow n2" role="group" aria-label="中分類"><div class="pages">${GROUPS.map(([v,ic,l])=>`<button class="${g[0]===v?'on':''}" ${g[0]===v?'aria-current="true"':''} onclick="go('${v}')">${icon(ic)}${l}</button>`).join('')}</div>${ctl(2)}</div>`);
+  if(lv>=1) rows.push(`<div class="nrow n1" role="group" aria-label="科目"><div class="subs">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="st ${scope===id?'on':''}" ${scope===id?'aria-current="true"':''} onclick="pick('${id}')">${escHtml(t)}</button>`).join('')}<button class="add" aria-label="科目を追加" onclick="createSubject()">${icon('plus')}</button></div>${ctl(1)}</div>`);
+  if(!lv) rows.push(`<button class="nopen" onclick="setNavLv(3)">${icon('up')}ボタンを表示</button>`);
+  $('#nav').innerHTML=rows.join('');
   const on=document.querySelector('.subs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-p.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
-function go(v){ settlePending(); myK=null; if(v==='settings') return openSet(); if(pageOf(view)==='settings') leaveSet(); if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='learn'?(scope==='all'?'subjects':'home'):v; render(); showEvents(); }
-function pick(id){ settlePending(); if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; go(pageOf(view)); }
+function go(v){ settlePending(); myK=null; bkEdit=bkDel=null; szOpen=false; if(lastLeaf[v]) v=lastLeaf[v]; if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='home'&&scope==='all'?'subjects':v; render(); showEvents(); }
+function pick(id){ settlePending(); if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; go(SUB_VIEWS[view]?'settings':pageOf(view)); } // ページはそのままで、見る科目だけを変える
+// 「全体」のままでは見られないページ（論点一覧・記録表）は、その場で科目を選んでもらう
+function chooseSubject(what){ const ds=subjects.map(x=>({x,ks:komasOf(x.id),h:sget(x.id,'hist',{})}));
+  app.innerHTML=`<p class="hint" style="margin-top:0">${what}は科目ごとに見ます。科目を選んでください。</p>${ds.map(({x,ks,h})=>`<button class="menu tap" onclick="pick('${x.id}')">${icon('books')}<span>${escHtml(x.title)}<small>${ks.length?`${ks.length}論点のうち${ks.filter(k=>h[k.id]).length}論点を学習`:'教材は未登録'}</small></span>${icon('right')}</button>`).join('')}`; }
 function fitPad(){ app.style.setProperty('--pad',($('#bottom').offsetHeight+24)+'px'); }
 if(window.ResizeObserver) new ResizeObserver(fitPad).observe($('#bottom'));
 // キーボードが出ている間は、操作部をキーボードのすぐ上へ動かす
@@ -802,19 +815,23 @@ function sortedKomas(){ const on=impSel(), sc=scorer(), st=settings.sort||'rec';
 function todayCard(){ const p=getPlan(), all=komasIn(), over=all.filter(k=>lapOver(k.id)).length, cap=rvCap(), n=rvToday(), pool=rvPool(), left=Math.min(Math.max(0,cap-n),pool.reduce((x,y)=>x+y.a.length,0)), step=nextStep();
   const line=(on,done,t,sub,v,act)=>`<button class="tdr ${on?'now':''}" onclick="${act}"><span class="ck">${icon(done?'check':'play')}</span><span class="mid"><b>${t}</b><small>${sub}</small><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span></span></button>`;
   const re=all.filter(k=>lapOver(k.id)).map(k=>LAP_DAYS-lapAge(k.id)).sort((a,b)=>a-b)[0];
-  return `<div class="sumbox td"><div class="chead"><b>今日の${p.kids.length||2}論点</b><span>${over}/${all.length}論点を1周</span></div>${p.kids.length?p.kids.map(k=>{ const l=lapLeft(k), h=kHoles(k); return line(step.kid===k,!l,escHtml(komaName(k)),`重要度${impOf(KOMA_DATA.find(x=>x.id===k))} ・ ${l?`残り${l}穴／${h}穴`:`${h}穴を解き終えました`}`,(h-l)/h,`startKoma('${k}')`); }).join(''):`<p class="hint">今日進む論点はありません。${re>0?`あと${re}日で、最初の論点の2周目が始まります。`:''}</p>`}
+  const bk=booksOf(currentSubjectId), rng=`<button class="rng" onclick="go('topics')"><span>出題の範囲</span><b>${selText()}${bk.length>1?` ・ 書籍${bk.filter(b=>b.on).length}/${bk.length}冊`:''}</b>${icon('right')}</button>`;
+  return `<div class="sumbox td">${rng}<div class="chead"><b>今日の${p.kids.length||2}論点</b><span>${over}/${all.length}論点を1周</span></div>${p.kids.length?p.kids.map(k=>{ const l=lapLeft(k), h=kHoles(k); return line(step.kid===k,!l,escHtml(komaName(k)),`重要度${impOf(KOMA_DATA.find(x=>x.id===k))} ・ ${l?`残り${l}穴／${h}穴`:`${h}穴を解き終えました`}`,(h-l)/h,`startKoma('${k}')`); }).join(''):`<p class="hint">今日進む論点はありません。${re>0?`あと${re}日で、最初の論点の2周目が始まります。`:''}</p>`}
     <div class="chead" style="margin-top:14px"><b>復習</b><span>忘れていそう・苦手・重要度の順</span></div>${line(step.type==='review',!left,left?`残り${left}穴`:n?'今日の復習は終わりました':'今日の復習はありません',`今日 ${n}穴${cap<9999?`／1日の上限${cap}穴`:''}`,left?n/(n+left):n?1:0,'startReview()')}</div>`; }
+function renderTopics(){ if(scope==='all') return chooseSubject('論点一覧'); if(!ITEMS.length){ app.innerHTML=noBook(); return; } const bs2=booksOf(currentSubjectId).filter(b=>b.on);
+  app.innerHTML=`${filterBar()}${sumLine()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=sts.filter(x=>x==='due').length, done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
+      return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ 重要度${impOf(k)} ・ ${nb}穴</div>${bs2.length>1?`<div class="pg">${escHtml(bs2.find(b=>b.id===bookOf(k)).short)}</div>`:''}<div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}問</b> ・ `:''}${kr.n?`正答率 ${Math.round(kr.rate*100)}%`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`; }
+const noBook=()=>`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、ここに論点が並びます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`;
 function renderHome(){
   const s=curSubject(), c=s.headColor||'#4f9dff', ps=predictedScore(), due=dueCount(), step=ITEMS.length?nextStep():null;
   app.innerHTML=`<div class="hero" style="${heroBg(c)}"><h2>${escHtml(s.title)}</h2>
       <div class="chips"><span>本番まで ${daysToExam()}日</span><span>${wallet.points.toLocaleString()}pt</span><span>${clearRate()}%でクリア</span></div>
       <div class="hrow">${ring(ps/50,124,c,`<small>予想点</small><b>${ps}</b><small>/ 50</small>`)}
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',`${gamesToday()}/${goalGames}${gamesToday()>=goalGames?' 達成':'回'}`,'#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
-    ${ITEMS.length?`${todayCard()}${filterBar()}${sumLine()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=sts.filter(x=>x==='due').length, done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
-      return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ 重要度${impOf(k)} ・ ${nb}穴</div><div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}問</b> ・ `:''}${kr.n?`正答率 ${Math.round(kr.rate*100)}%`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`
-    :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">教材ファイルを読み込むと、ここに論点が並びます。</p><button class="btn" onclick="openSet('data')">教材・データを開く</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 2.11</p>`;
-  setDock(`${ITEMS.length?sizeSeg():''}<div class="drow"><button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'今日の分は終わり。先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'次の2論点か、残りの復習を出します':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
+    ${ITEMS.length?`${todayCard()}`
+    :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 3.0</p>`;
+  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'オート'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st])=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
 const menuC=(ic,t,sub,act)=>`<button class="menu tap" onclick="${act}">${icon(ic)}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${icon('right')}</button>`;
@@ -833,20 +850,20 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <p class="hint" style="margin:8px 0 0">標準では、続けて正解すると 1日→3日→約1週間→約2週間と延び、間違えると半日後に戻ります。本番が近づくと短くなります。</p>
     ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}`; }
 function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S); return [S.sizeSel?S.sizeSel+'穴':'穴数オート',S.mode==='auto'?'レベルはオート':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax??30?`1日${S.rvMax??30}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')],'忘却'+L[p('f')],'苦手'+L[p('w')],'重要度'+L[p('i')]].join(' ・ '); }
-function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs">${[['all','アプリ全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${setTg===id?'on':''}" aria-pressed="${setTg===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
+function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs" role="group" aria-label="設定する対象">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${scope===id?'on':''}" aria-pressed="${scope===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
 function renderSettings(){ drawSettings(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
 function drawSettings(){
-  if(setTg==='all'){
-    app.innerHTML=`${tgBar()}${secC('目標と教材')}${segC('1日の目標（全科目の合計）',[1,2,3].map(v=>[v+'ゲーム',goalGames===v,`setGoal(${v})`]))}
-      <div style="height:10px"></div>${menuC('file','教材・データ','教材の読み込み、記録のバックアップ',"view='data';render()")}
+  if(scope==='all'){
+    app.innerHTML=`${tgBar()}${secC('目標とバックアップ')}${segC('1日の目標（全科目の合計）',[1,2,3].map(v=>[v+'ゲーム',goalGames===v,`setGoal(${v})`]))}
+      <div style="height:10px"></div>${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}
       ${secC('全科目の共通設定','「共通に合わせる」科目すべてに効きます。科目ごとに変えたい時は、上の「設定する対象」で科目を選びます。')}${commonCtl(common)}`;
     return; }
   const x=curSubject(), own=!!settings.own;
-  app.innerHTML=`${tgBar()}${secC(escHtml(x.title)+'の教材')}
+  app.innerHTML=`${tgBar()}${secC(escHtml(x.title)+'の問題')}
     ${ITEMS.length?menuC('target','論点ごとの重要度','A・B・Cを自分で変える',"view='imps';render()")+menuC('pen','穴埋め箇所を編集','穴を増やす・減らす・長さを変える','openEditPicker()'):''}
     ${menuC('books','科目名と見出し色','名前の変更、科目の削除',`editSubject(event,'${x.id}')`)}
     ${secC(escHtml(x.title)+'の学習設定')}${segC('',[['全科目の共通に合わせる',!own,'setOwn(false)'],['この科目だけ変える',own,'setOwn(true)']])}
-    ${own?commonCtl(settings):`<div class="sumbox" style="margin-top:12px"><b>今の設定</b><p class="hint" style="margin:6px 0 0">${sumText(settings)}</p></div>${menuC('gear','共通設定を変える','対象を「アプリ全体」に切り替えます',"openSet('settings','all')")}`}`; }
+    ${own?commonCtl(settings):`<div class="sumbox" style="margin-top:12px"><b>今の設定</b><p class="hint" style="margin:6px 0 0">${sumText(settings)}</p></div>${menuC('gear','共通設定を変える','対象を「全体」に切り替えます',"openSet('settings','all')")}`}`; }
 function setPick(k,v){ const S=forAll()?common:settings; setC('pick',{...(S.pick||{}),[k]:v}); }
 // ----- 論点ごとの重要度 -----
 function setImp(kid,v){ const o={...(settings.impOv||{})}; if(v)o[kid]=v; else delete o[kid]; settings.impOv=o; LS.set('settings',settings); ITEMS.forEach(it=>{ if(it.komaId===kid) it.importance=impOf(KOMA_DATA.find(k=>k.id===kid)); }); renderImps(); }
@@ -855,20 +872,49 @@ function renderImps(){ const ov=settings.impOv||{};
 // ----- 教材・データ -----
 function renderData(){
   app.innerHTML=`${ioMsg?`<div class="newbadge">${escHtml(ioMsg)}</div>`:''}
-    <div class="sumbox"><b>ファイルを読み込む</b><p class="hint" style="margin-bottom:0">教材ファイルを選ぶと論点が増えます。バックアップのファイルを選ぶと、記録を元に戻せます。</p></div>
+    <div class="sumbox"><b>バックアップから戻す</b><p class="hint" style="margin-bottom:0">保存したファイルを選ぶと、教材と記録を元に戻せます。新しい教材は「教材」のページで登録します。</p></div>
     <div class="sumbox"><b>バックアップを保存する</b><p class="hint" style="margin-bottom:0">教材と記録をまとめて1つのファイルに保存します。アプリを入れ替える前に保存しておくと安心です。</p></div>
     <p class="note">教材も記録も、この端末の中だけに保存されます。</p>`;
   setDock(restoreData?`<div class="drow">${big('今の記録を消して、戻す','doRestore()','bad')}</div><div class="drow">${slim('やめる',"restoreData=null;ioMsg='';render()")}</div>`
-    :`<div class="drow"><label class="big">${icon('file')}<span>読み込む</span><input type="file" id="iofile" accept=".json,application/json" onchange="readFile(this)" style="display:none"></label>${big('保存する','saveBackup()','ghost','save')}</div>`);
+    :`<div class="drow"><label class="big">${icon('file')}<span>戻す</span><input type="file" id="iofile" accept=".json,application/json" onchange="readFile(this)" style="display:none"></label>${big('保存する','saveBackup()','ghost','save')}</div>`);
 }
+// ----- 教材（書籍の一覧） -----
+let bkEdit=null, bkDel=null; // {sid,id}
+const isBk=(x,sid,id)=>x&&x.sid===sid&&x.id===id;
+function renderShelf(){ const one=scope!=='all', ids=one?[scope]:subjects.map(x=>x.id);
+  app.innerHTML=`${ioMsg?`<div class="newbadge">${escHtml(ioMsg)}</div>`:''}${ids.map(sid=>{ const sj=subjects.find(x=>x.id===sid), l=booksOf(sid), on=l.filter(b=>b.on), ks=on.flatMap(b=>b.ks);
+    return `${one?'':`<h2 class="sec">${escHtml(sj.title)}</h2>`}${l.length?`<div class="tot"><b>出題する書籍 ${on.length}/${l.length}冊</b><div class="tn" style="margin-bottom:0"><span><b>${ks.length}</b>論点</span><span><b>${ks.reduce((n,k)=>n+k.items.length,0).toLocaleString()}</b>問</span><span><b>${bookHoles(ks).toLocaleString()}</b>穴</span></div></div>${l.map(b=>bookCard(sid,b)).join('')}`:`<div class="sumbox"><b>書籍はまだありません</b><p class="hint" style="margin-bottom:0">教材ファイルを登録すると、ここに本が並びます。</p></div>`}`; }).join('')}
+    <p class="note" style="text-align:left">「出題」を外した書籍は、今日の論点・復習・合計・一覧から外れます。学習記録は残り、戻すと続きから使えます。<br>教材はこの端末の中だけに保存されます。</p>`;
+  setDock(`<div class="drow"><label class="big">${icon('plus')}<span>書籍を登録する</span><input type="file" id="bkfile" accept=".json,application/json" onchange="readFile(this)" style="display:none"></label></div>`); }
+const bookHoles=ks=>ks.reduce((n,k)=>n+k.items.reduce((m,it)=>m+(it.text.match(/\[\[/g)||[]).length,0),0);
+function bookCard(sid,b){ const a=`'${sid}','${b.id}'`, ed=isBk(bkEdit,sid,b.id), del=isBk(bkDel,sid,b.id);
+  return `<div class="sumbox bk ${b.on?'':'off'}"><div class="bkh"><span class="bki">${icon('book')}</span><div class="mid"><b>${escHtml(b.title)}</b><small>${b.ks.length}論点 ・ ${b.ks.reduce((n,k)=>n+k.items.length,0)}問 ・ ${bookHoles(b.ks).toLocaleString()}穴${b.at?`<br>${new Date(b.at).toLocaleDateString('ja-JP')} 更新`:''}</small></div><button class="bko ${b.on?'on':''}" role="checkbox" aria-checked="${b.on}" aria-label="${escHtml(b.title).replace(/"/g,"")}を出題する" onclick="toggleBook(${a})"><i>${b.on?icon('check'):''}</i>出題</button></div>
+    ${ed?`<div class="seg-lbl">書籍の名前</div><input id="bkt" class="subjinput" maxlength="60"><div class="seg-lbl">問題に出す短い名前（出典）</div><input id="bks" class="subjinput" maxlength="24"><div class="drow">${slim('やめる','bkEdit=null;render()')}${slim('保存する',`saveBook(${a})`,false,'check')}</div>`
+    :del?`<p class="hint" style="margin:12px 0 0">「${escHtml(b.title)}」を削除します。どちらにしますか？</p><button class="btn sub" onclick="delBook(${a},false)">問題だけ消す（記録は残す）</button><button class="btn bad" onclick="delBook(${a},true)">学習記録も一緒に消す</button><button class="btn sub" onclick="bkDel=null;keepY()">やめる</button>`
+    :`<div class="drow"><label class="slim">${icon('again')}更新<input type="file" accept=".json,application/json" onchange="readFile(this,{sid:'${sid}',id:'${b.id}'})" style="display:none"></label>${slim('名前',`bkEdit={sid:'${sid}',id:'${b.id}'};bkDel=null;keepY();fillBook(${a})`,false,'pen')}${slim('削除',`bkDel={sid:'${sid}',id:'${b.id}'};bkEdit=null;keepY()`,false,'trash')}</div>`}</div>`; }
+function keepY(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function reloadIf(sid){ if(sid===currentSubjectId) reloadSubjectState(); }
+function toggleBook(sid,id){ const l=booksOf(sid), b=l.find(x=>x.id===id); if(b.on&&l.filter(x=>x.on).length===1){ toast('1冊は選んでおいてください'); return; } const pl=rawGet(sid,'plan',null), m=rawGet(sid,'books',[]).find(x=>x.id===id)||{}; // 外して同じ日に戻したら、その日の論点も元に戻す
+  if(b.on) setBook(sid,id,{on:false,pl:pl&&{day:pl.day,kids:pl.kids}}); else { setBook(sid,id,{on:true,pl:null}); if(m.pl&&m.pl.day===dayKey()) localStorage.setItem('zhs_'+sid+'_plan',JSON.stringify({...(pl||{}),...m.pl})); }
+  reloadIf(sid); ioMsg=''; keepY(); }
+function fillBook(sid,id){ const b=booksOf(sid).find(x=>x.id===id); $('#bkt').value=b.title; $('#bks').value=b.short; }
+function saveBook(sid,id){ const t=$('#bkt').value.trim(), h=$('#bks').value.trim(); if(!t){ toast('書籍の名前を入れてください'); return; } setBook(sid,id,{title:t,short:h||t,own:true}); bkEdit=null; ioMsg=''; keepY(); }
+function delBook(sid,id,all){ // 問題を消す。allなら、その本の論点の記録も消す（ポイント・連続日数・ゲームの成績は残す）
+  const b=booksOf(sid).find(x=>x.id===id), key=k=>'zhs_'+sid+'_'+k, left=rawKomas(sid).filter(k=>bookOf(k)!==id), put=(k,v)=>localStorage.setItem(key(k),JSON.stringify(v));
+  put('komaData',left); if(all){ const kid=new Set(b.ks.map(k=>k.id)), it=new Set(b.ks.flatMap(k=>k.items.map(x=>x.id))), drop=(k,f)=>{ const o=rawGet(sid,k,null); if(o&&!Array.isArray(o)){ Object.keys(o).forEach(x=>{ if(f(x)) delete o[x]; }); put(k,o); } };
+    drop('blanks',x=>it.has(x.split('#')[0])); drop('srs',x=>it.has(x)); drop('userRanges',x=>it.has(x)); ['ranks','hist','laps'].forEach(k=>drop(k,x=>kid.has(x)));
+    put('gameLog',rawGet(sid,'gameLog',[]).map(g=>({...g,koma:Object.fromEntries(Object.entries(g.koma||{}).filter(([x])=>!kid.has(x)))}))); }
+  put('books',rawGet(sid,'books',[]).filter(x=>x.id!==id||!all).map(x=>x.id===id?{...x,on:true}:x)); const l=booksOf(sid); if(l.length&&!l.some(x=>x.on)) setBook(sid,l[0].id,{on:true});
+  bkDel=null; reloadIf(sid); ioMsg=`「${b.title}」を削除しました。${all?'':'同じ書籍を登録し直すと、記録の続きから使えます。'}`; render(); }
 // ----- 学習（全科目の一覧） -----
+function todayText(sid){ const p=sget(sid,'plan',null), L=sget(sid,'laps',{}); if(!p||p.day!==dayKey()||!p.kids.length) return '今日はまだ始めていません'; return `今日の論点 ${p.kids.filter(k=>(L[k]||{}).done).length}/${p.kids.length} ・ 復習 ${p.rv&&p.rv.day===dayKey()?p.rv.n:0}穴`; }
 function renderSubjects(){
   app.innerHTML=`${subjects.map(s=>{ const d=subjData(s), c=s.headColor||'#4f9dff', n=subjectItemCount(s.id);
-    return `<div class="tp tap" style="${heroBg(c)};min-height:96px" onclick="openSubject('${s.id}')">${rankMedal(valRank(d.val),66)}<div class="mid"><div class="nm" style="font-size:20px">${escHtml(s.title)}</div><div class="pg">${n?`${d.last?'最後 '+lastText(d):'未プレイ'}<br>復習待ち ${d.due}問 ・ 未学習 ${d.fresh}問`:'教材は未登録'}</div></div><button class="penb" aria-label="編集" onclick="editSubject(event,'${s.id}')">${icon('pen')}</button></div>`; }).join('')}`;
+    return `<div class="tp tap" style="${heroBg(c)};min-height:96px" onclick="openSubject('${s.id}')">${rankMedal(valRank(d.val),66)}<div class="mid"><div class="nm" style="font-size:20px">${escHtml(s.title)}</div><div class="pg">${n?`${todayText(s.id)}<br>${d.last?'最後 '+lastText(d):'未プレイ'}`:'教材は未登録'}</div></div><button class="penb" aria-label="編集" onclick="editSubject(event,'${s.id}')">${icon('pen')}</button></div>`; }).join('')}`;
   setDock(`<div class="drow">${big('新しい科目','createSubject()','ghost','plus')}</div>`);
 }
 // 共通の項目を変える。全科目の画面、または「共通に合わせる」科目で変えた時は、共通設定を書き換える
-const forAll=()=>pageOf(view)==='settings'&&setTg==='all';
+const forAll=()=>pageOf(view)==='settings'&&scope==='all';
 function setC(k,v){ if(forAll()||!settings.own){ common[k]=v; GS.set('common',common); if(!settings.own) settings[k]=v; } else { settings[k]=v; LS.set('settings',settings); } refresh(); }
 function setOwn(on){ settings.own=on; if(!on) Object.assign(settings,cOf(common)); LS.set('settings',settings); refresh(); }
 
@@ -879,8 +925,9 @@ function startSession(){ const st=nextStep(); lastStart={type:'due'}; if(st.type
 function startNextPair(){ getPlan(true); const kid=plan.kids.find(k=>!lapOver(k)); lastStart={type:'due'}; if(kid) return beginGame(topicPicks(kid),komaName(kid),'topic'); const rv=rvPicks(9999); beginGame(rv.length?rv:pickItems(ITEMS.filter(inSel)),'復習',rv.length?'review':''); } // 進む論点がなければ、上限を超えた復習か先取り
 function startReview(){ const cap=rvCap()-rvToday(), rv=rvPicks(cap>0?cap:9999); if(!rv.length){ toast('期日が来た復習はありません'); return; } lastStart={type:'review'}; beginGame(rv,'復習','review'); }
 function startKoma(kid){ lastStart={type:'koma',kid}; beginGame(lapOver(kid)?pickItems(ITEMS.filter(it=>it.komaId===kid)):topicPicks(kid),komaName(kid),'topic'); }
-function setGameSize(n){ setC('sizeSel',n); }
+let szOpen=false; function setGameSize(n){ szOpen=false; setC('sizeSel',n); }
 
+function srcText(it){ const k=KOMA_DATA.find(x=>x.id===it.komaId), b=booksOf(currentSubjectId).find(x=>x.id===bookOf(k)); return b.short+(it.src?' '+it.src:''); }
 function renderCard(){
   if(qIdx>=queue.length){ finishGame(); view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
   const it=curCard();
@@ -906,7 +953,7 @@ function renderCard(){
     <div class="chead"><b>${escHtml(it.koma)}</b><span>${qIdx+1} / ${queue.length}</span></div>
     <div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${settings.mode==='auto'?'オート':RANK_LV[settings.manualRank]+' 一律'}</span></div>
     <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${bodyHtml}</div>
-      <div class="meta"><span>重要度 ${it.importance}</span><span>${it.blanks.length}穴 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
+      <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta"><span>重要度 ${it.importance}</span><span>${it.blanks.length}穴 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
   setDock(`<div class="act"><div id="judgerow"></div><div id="controls"></div></div>
     <div class="drow cardrow">${slim('終了','exitTap(this)',false,'close')}${slim('前の問','cardMove(-1)',navTarget(-1)<0,'left')}${slim('次の問','cardMove(1)',navTarget(1)<0,'right')}</div>`);
   clockReset(); renderJudgeRow(); updateControls();
@@ -1332,9 +1379,8 @@ function kNext(its){ const now=Date.now(), l=its.filter(it=>it.blanks.length&&it
 function kProg(its){ let n=0,done=0; its.forEach(it=>it.blanks.forEach(b=>{ n++; if(seen(bs(b.bid)))done++; })); return {n,done}; }
 function recCell(a,x){ if(!x) return '<td class="mu">—</td>'; return `<td><b class="pc" style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b>${medalPic({t:x.r[0],s:x.r[1]},54)}<small>${a.indexOf(x)+1}回目 ${mdOf(x.d)}<br>${dayNo(a,x)}</small></td>`; }
 function renderRec(){
-  if(scope==='all'){ const ds=subjects.map(x=>({x,ks:sget(x.id,'komaData',null)||(x.id==='sample'?window.SAMPLE:[]),h:sget(x.id,'hist',{})})).filter(d=>d.ks.length); // 記録表は科目ごとなので、科目を選んでもらう
-    app.innerHTML=`<p class="hint" style="margin-top:0">記録表は科目ごとに見ます。科目を選んでください。</p>${ds.map(({x,ks,h})=>{ const l=ks.filter(k=>h[k.id]); return `<button class="menu tap" onclick="pick('${x.id}')">${icon('table')}<span>${escHtml(x.title)}<small>${ks.length}論点のうち${l.length}論点を学習</small></span>${icon('right')}</button>`; }).join('')}`; return; }
-  if(!KOMA_DATA.length){ app.innerHTML='<p class="hint">教材を読み込んで問題を解くと、ここに記録が並びます。</p>'; return; }
+  if(scope==='all') return chooseSubject('記録表');
+  if(!KOMA_DATA.length){ app.innerHTML=noBook(); return; }
   if(myK&&!KOMA_DATA.some(k=>k.id===myK)) myK=null; app.innerHTML=myK?recDetail():recTable();
   if(myK) setDock(`<div class="drow">${sq('left','記録表','closeK()')}${big('この論点を解く',`startKoma('${myK}')`,'','play')}</div>`); }
 function recTable(){ const on=impSel(), l=KOMA_DATA.map((k,i)=>({k,i})).filter(x=>on.includes(impOf(x.k))).sort((a,b)=>W[impOf(b.k)]-W[impOf(a.k)]||(hist[b.k.id]?1:0)-(hist[a.k.id]?1:0)||a.i-b.i); // 重要度→学習済み→教材の順
@@ -1552,7 +1598,7 @@ const secOf=g=>{ const a=g.filter(x=>x.avg!==null&&x.avg!==undefined), t=a.reduc
 const mean=a=>{ const v=a.filter(x=>x!==null); return v.length?v.reduce((n,x)=>n+x,0)/v.length:null; };
 function valRank(v){ v=Math.floor(v+1e-9); return v<=0?{t:0,s:0}:{t:Math.ceil(v/3),s:(v-1)%3+1}; } // 平均は切り捨て
 function subjData(s){
-  const komas=sget(s.id,'komaData',null)||(s.id==='sample'?window.SAMPLE:[]), log=sget(s.id,'gameLog',[]), rk=sget(s.id,'ranks',{}), bl=sget(s.id,'blanks',{}), ur=sget(s.id,'userRanges',{}), st=sget(s.id,'stats',{}), set=effSet(sget(s.id,'settings',{}));
+  const komas=komasOf(s.id), log=sget(s.id,'gameLog',[]), rk=sget(s.id,'ranks',{}), bl=sget(s.id,'blanks',{}), ur=sget(s.id,'userRanges',{}), st=sget(s.id,'stats',{}), set=effSet(sget(s.id,'settings',{}));
   const now=Date.now(), last=log.length?log[log.length-1].at:null, r10=log.slice(-10), p10=log.slice(-20,-10); let due=0,fresh=0,weak=[];
   const on=impSel(set,komas); const topics=komas.map(k=>{ const g=log.filter(x=>x.koma&&x.koma[k.id]), r=rk[k.id]||{t:0,s:0};
     k.items.forEach(it=>{ const pr=plainAndRanges(it.text), pt=buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur), z=on.includes(impOf(k,set))?itemState({blanks:pt.filter(p=>p.bid)},id=>bl[id],now):''; if(z==='due')due++; if(z==='new')fresh++;
@@ -1636,24 +1682,26 @@ function renderMy(){
 let restoreData=null, ioMsg='';
 const isKey=k=>/^zh[gs]_/.test(k);
 function checkMaterial(d){ const id=/^[\w-]+$/, s=v=>typeof v==='string'&&v.length>0;
-  return d.subject&&id.test(d.subject.id)&&s(d.subject.title)&&/^#[0-9a-f]{6}$/i.test(d.subject.headColor||'#4f9dff')&&Array.isArray(d.komas)&&d.komas.length>0
+  return (!d.book||id.test(d.book.id)&&s(d.book.title)&&d.book.title.length<=80&&(d.book.short===undefined||s(d.book.short)))&&d.subject&&id.test(d.subject.id)&&s(d.subject.title)&&/^#[0-9a-f]{6}$/i.test(d.subject.headColor||'#4f9dff')&&Array.isArray(d.komas)&&d.komas.length>0
     &&d.komas.every(k=>id.test(k.id)&&s(k.name)&&/^[ABC]$/.test(k.importance)&&Array.isArray(k.items)&&k.items.length>0
-      &&k.items.every(i=>id.test(i.id)&&s(i.group)&&s(i.q)&&s(i.text)&&![k.name,i.group,i.q,i.text].some(t=>/[<>&]/.test(t)))); }
-async function readFile(inp){ const f=inp.files[0]; if(!f)return;
+      &&k.items.every(i=>id.test(i.id)&&s(i.group)&&s(i.q)&&s(i.text)&&(i.src===undefined||s(i.src)&&i.src.length<=40)&&![k.name,i.group,i.q,i.text].some(t=>/[<>&]/.test(t)))); }
+async function readFile(inp,target){ const f=inp.files[0]; if(!f)return; let to='shelf';
   try{ const d=JSON.parse(await f.text());
-    if(d.type==='tango-material'){ if(!checkMaterial(d)) throw 0; addMaterial(d); }
-    else if(d.type==='tango-backup'&&d.data&&d.data.zhg_subjects&&Object.keys(d.data).every(isKey)){ restoreData=d.data; ioMsg=`${new Date(d.at).toLocaleString('ja-JP')}のバックアップです。`; }
+    if(d.type==='tango-material'){ if(!checkMaterial(d)) throw 0; addMaterial(d,target); }
+    else if(d.type==='tango-backup'&&d.data&&d.data.zhg_subjects&&Object.keys(d.data).every(isKey)){ restoreData=d.data; scope='all'; to='data'; ioMsg=`${new Date(d.at).toLocaleString('ja-JP')}のバックアップです。`; }
     else throw 0;
-  }catch(e){ ioMsg='このファイルは読み込めませんでした。'; }
-  view='data'; render(); }
-function addMaterial(d){ // 同じ論点は差し替え、新しい論点は追加。学習記録は残す
-  const sid=d.subject.id; const fresh=!subjects.find(s=>s.id===sid);
-  if(fresh) subjects.push({id:sid,title:d.subject.title,headColor:d.subject.headColor||'#4f9dff',createdAt:Date.now()});
-  const key='zhs_'+sid+'_komaData'; let cur=[]; try{cur=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
-  d.komas.forEach(k=>{ const i=cur.findIndex(c=>c.id===k.id); if(i>=0)cur[i]=k; else cur.push(k); });
-  try{ localStorage.setItem(key,JSON.stringify(cur)); }catch(e){ if(fresh)subjects.pop(); ioMsg='保存できませんでした。端末の空き容量を確認してください。'; return; }
-  GS.set('subjects',subjects); switchSubject(sid); setFrom=sid; if(scope!=='all') scope=sid; if(setTg!=='all') setTg=sid;
-  ioMsg=`「${d.subject.title}」に${d.komas.length}論点を読み込みました。`; }
+  }catch(e){ to=view==='data'?'data':'shelf'; ioMsg='このファイルは読み込めませんでした。'; }
+  view=to; render(); }
+function addMaterial(d,target){ // 本ごとに差し替える。新しいファイルにない論点は外し、学習記録は残す
+  const bid=d.book?d.book.id:bookOf(d.komas[0]); if(target&&target.id!==bid){ ioMsg=`別の書籍（${d.book?d.book.title:bid}）のファイルだったので、更新しませんでした。新しい本として入れる時は「書籍を登録する」を使ってください。`; return; }
+  let sid=target?target.sid:d.subject.id; if(!subjects.some(x=>x.id===sid)){ const t=subjects.find(x=>x.title===d.subject.title); if(t) sid=t.id; } const fresh=!subjects.some(x=>x.id===sid);
+  const cur=rawGet(sid,'komaData',null)||[], ks=d.komas.map(k=>({...k,book:bid})), ids=new Set(ks.map(k=>k.id)), old=cur.filter(k=>bookOf(k)===bid), rest=cur.filter(k=>bookOf(k)!==bid&&!ids.has(k.id)), at=cur.filter(k=>!ids.has(k.id)||bookOf(k)===bid).findIndex(k=>bookOf(k)===bid), pos=at<0?rest.length:at;
+  const add=ks.filter(k=>!old.some(o=>o.id===k.id)).length, gone=old.filter(o=>!ids.has(o.id)).length;
+  try{ localStorage.setItem('zhs_'+sid+'_komaData',JSON.stringify([...rest.slice(0,pos),...ks,...rest.slice(pos)])); }catch(e){ ioMsg='保存できませんでした。端末の空き容量を確認してください。'; return; }
+  if(fresh) subjects.push({id:sid,title:d.subject.title,headColor:d.subject.headColor||'#4f9dff',createdAt:Date.now()}); GS.set('subjects',subjects);
+  const m=rawGet(sid,'books',[]).find(b=>b.id===bid)||{}; setBook(sid,bid,{at:Date.now(),on:m.on!==false,...(d.book&&!m.own?{title:d.book.title,short:d.book.short||d.book.title}:{})});
+  switchSubject(sid); if(scope!=='all') scope=sid; const nm=booksOf(sid).find(b=>b.id===bid).title;
+  ioMsg=old.length?`「${nm}」を更新しました。全${ks.length}論点（追加${add}・削除${gone}）。学習記録はそのままです。`:`「${nm}」を登録しました（${ks.length}論点）。`; }
 function saveBackup(){ const data={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(isKey(k))data[k]=localStorage.getItem(k); }
   const name=`tango-backup-${dayKey()}.json`, f=new File([JSON.stringify({type:'tango-backup',version:1,at:Date.now(),data})],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(e=>{ if(e.name!=='AbortError')dl(f); }); else dl(f); }
