@@ -152,10 +152,25 @@
   .bko{flex:none;min-width:52px;min-height:52px;border:0;background:none;color:var(--sub);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;}.bko i{width:28px;height:28px;border-radius:8px;border:2px solid var(--sub);display:flex;align-items:center;justify-content:center;}.bko.on{color:var(--ink);}.bko.on i{background:var(--accent);border-color:var(--accent);color:#fff;}.bko svg{width:20px;height:20px;}.bk .drow{margin-top:12px;}.bk label.slim{cursor:pointer;}
   .slotbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;text-align:center;}
   .slotbox .btn{margin-bottom:0;touch-action:manipulation;}
-  .reels{position:relative;display:flex;gap:8px;justify-content:center;}
-  .reel{width:76px;height:168px;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:12px;}
-  .reel .strip div{height:56px;line-height:56px;font-size:34px;text-align:center;}
-  .payline{position:absolute;left:0;right:0;top:56px;height:58px;border-top:2px solid var(--warn);border-bottom:2px solid var(--warn);pointer-events:none;}
+  .slotbox{position:relative;overflow:hidden;padding:14px 10px;}
+  .stop{display:flex;align-items:center;justify-content:center;gap:10px;height:34px;margin:0 32px -5px;border-radius:18px 18px 0 0;background:linear-gradient(#a50d26,#5c0011);border:2.5px solid #c99a3c;border-bottom:0;font-size:17px;font-weight:800;letter-spacing:.16em;color:#ffdc8a;}.stop i{width:22px;height:2px;background:linear-gradient(90deg,transparent,#ffdc8a);}.stop i:last-child{transform:scaleX(-1);}
+  .sfr{padding:14px 12px;border-radius:22px;background:radial-gradient(circle,#ffe9b0 0 2.5px,#e08a1e 3.5px,transparent 4.5px) 4px 0/26px 13px repeat-x,radial-gradient(circle,#ffe9b0 0 2.5px,#e08a1e 3.5px,transparent 4.5px) 4px 100%/26px 13px repeat-x,linear-gradient(160deg,#d0a94f,#a07018 22%,#643a05 48%,#bd9038 66%,#6d4105);box-shadow:inset 0 0 0 2px #e8cf8a,inset 0 0 0 4px #6e0a1b;}
+  .reels{position:relative;display:flex;gap:6px;padding:4px;border-radius:12px;background:#241100;}
+  .reel{flex:1;height:216px;overflow:hidden;position:relative;border-radius:8px;background:radial-gradient(120% 60% at 50% 50%,#7a0a21,#320511 70%,#180008);}
+  .reel .strip{will-change:transform;}.reel .strip div{height:72px;display:flex;align-items:center;justify-content:center;transition:opacity .3s;}.reel .sy{width:64px;height:64px;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(255,226,150,.85));}
+  .payline{position:absolute;left:1px;right:1px;top:75px;height:74px;border:2px solid rgba(255,200,80,.55);border-radius:10px;pointer-events:none;}
+  .slotmsg{min-height:30px;}.slotmsg.win{font-size:21px;}
+  .paytb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px;}.paytb span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;color:#ffe7ad;background:#3a0713;border-radius:10px;min-height:40px;white-space:nowrap;}.paytb .sy{width:28px;height:28px;flex:none;}.paytb .ln{flex-direction:column;gap:0;font-size:11px;line-height:1.35;}@media(max-width:350px){.paytb span{font-size:12px;gap:2px;}.paytb .sy{width:24px;height:24px;}.paytb .ln{font-size:10px;}}.paytb .ln b{font-size:13px;}
+  .slotbox.win .strip div:not(.hit){opacity:.38;}.slotbox.win .payline{border-color:rgba(255,200,80,.2);}.slotbox.win .hit .sy{animation:hit .5s ease-in-out 4;}.slotbox.win .hit{background:radial-gradient(closest-side,rgba(255,176,40,.5),rgba(255,138,30,.18) 65%,transparent);}
+  .wl{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;}.wl path{fill:none;stroke:#ffcf4a;stroke-width:6;stroke-linecap:round;opacity:.5;}
+  .slotbox.big5 .payline{border-color:#ffcf4a;}.slotbox.big5 .hit .sy{animation:hit .5s ease-in-out 8;}
+  .coins{position:absolute;inset:0;overflow:hidden;pointer-events:none;}.coins i{position:absolute;top:-24px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e2a92c 45%,#9a6200);border:1.5px solid #6b4200;animation:coin 1.4s linear both;}
+  @keyframes hit{50%{transform:scale(1.13);}}@keyframes coin{to{transform:translateY(460px) rotateY(900deg);}}
+  @media(prefers-reduced-motion:reduce){.slotbox .hit .sy{animation:none!important;}.coins{display:none;}}
+  .quest{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 12px;}.quest.all{border-color:#e2b040;box-shadow:0 0 0 1px #e2b040;}
+  .qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}.qh b{font-size:18px;}.qh span{font-size:14px;color:var(--sub);white-space:nowrap;}.quest.all .qh b{color:var(--warn);}
+  .qb,.ql{display:flex;gap:3px;}.qb{height:22px;margin:12px 0 8px;border-radius:11px;overflow:hidden;}.qb div{background:rgba(140,155,185,.22);}.qb i{display:block;height:100%;transition:width .5s;}.qb .m i{background:#4fd08a;}.qb .t i{background:#4f9dff;}.qb .r i{background:#a883ff;}.qb i.non{opacity:.35;}
+  .ql div{min-width:0;font-size:12px;line-height:1.5;}.ql b,.ql strong,.ql small{display:block;white-space:nowrap;}.ql strong{font-size:14px;}.ql small{font-size:12px;color:var(--sub);}.ql em{font-style:normal;font-weight:700;color:#4fd08a;display:inline-flex;align-items:center;gap:2px;}.ql em svg{width:14px;height:14px;}.ql .m b{color:#7be0a6;}.ql .t b{color:#6fb1ff;}.ql .r b{color:#c0a6ff;}.quest .big{margin-top:14px;width:100%;}
   .slotmsg{margin-top:12px;font-size:14px;color:var(--sub);}.slotmsg.win{font-size:20px;font-weight:800;color:var(--warn);}
   .quote .qt{font-size:18px;font-weight:700;line-height:1.7;}.quote .qs{font-size:12px;color:var(--sub);margin:8px 0;}.quote .qm{font-size:14px;}
   .voice{font-size:15px;line-height:1.7;margin:14px 2px;}
@@ -274,6 +289,15 @@ const DAY=86400000,EXAM=new Date(2027,7,3) /* 第77回 R9.8.3〜8.5(予定) */;
 // グローバル保存(科目一覧・現在科目・アプリ全体設定)は接頭辞 zhg_
 const GS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('zhg_'+k))??d}catch(e){return d}},
           set:(k,v)=>{try{localStorage.setItem('zhg_'+k,JSON.stringify(v))}catch(e){}}};
+// 1日の境目：dayCut=[[適用を始めた時刻,時],…]。前の境目で記録した日付が動かないよう、変えた時刻ごとに残しておく
+let dayCut=GS.get('dayCut',null)||[[0,0]];
+const cutAt=ts=>{ let h=0; for(const [t,x] of dayCut) if(ts>=t) h=x; return h; };
+const dOf=ts=>new Date(+ts-cutAt(+ts)*3600000); // その時刻が属する日
+const cutH=()=>dayCut[dayCut.length-1][1];
+function setDayCut(h){ const now=Date.now(); dayCut=dayCut.filter(x=>x[0]<=now); const cur=cutAt(now), D=x=>new Date(now-x*3600000).toDateString(); if(cur!==h){
+    let t=now; if(D(cur)!==D(h)){ const d=new Date(now); d.setHours(Math.max(cur,h),0,0,0); t=+d; } // 今すぐ変えると日付が戻る（進む）時間帯なら、次の境目から切り替える
+    dayCut.push([t,h]); } GS.set('dayCut',dayCut); }
+if(!GS.get('dayCut',null)) setDayCut(4);
 // 科目一覧: [{id,title,headColor,createdAt}]。初回はお試し用の科目を用意。
 let subjects=GS.get('subjects',null);
 if(!subjects){ subjects=[{id:'sample',title:'お試し',headColor:'#4f9dff',createdAt:Date.now()}]; GS.set('subjects',subjects); }
@@ -440,8 +464,11 @@ const POW=[.5,1,2], NEWR=[.2,.4,.6], GAPX=[.7,1,1.4];
 function pickOf(k,set=settings){ const v=(set.pick||{})[k]; return v===undefined?1:v; }
 function dueGap(days){ return Math.min(days*GAPX[pickOf('v')],Math.max(1,daysToExam()*.4)); } // 本番までの日数の4割を上限にし、本番前にもう一度出す
 const seen=b=>b.reps>0;
-function itemState(it,get=bs,now=Date.now()){ // 新規=まだ答えていない穴がある（途中で区切った残りも含む）／復習待ち=全部に答えていて、期日が来た穴がある
-  let fresh=false,due=false; it.blanks.forEach(b=>{ const x=get(b.bid); if(!x||!x.reps)fresh=true; else if((x.due||0)<=now)due=true; }); return fresh?'new':due?'due':'ok'; }
+// 復習の期日は日単位で見る。その日のうちに期日が来る穴は朝から出し、今日答えた穴は明日以降に回す（1日のクエストの量を朝に決めるため）
+function dayRange(){ const now=Date.now(), h=cutAt(now), d=dOf(now), k=dayKey(); d.setHours(h,0,0,0); let a=+d; while(keyOf(dOf(a-1))===k) a-=3600000; d.setDate(d.getDate()+1); return [a,+d]; }
+function isDue(x,r=dayRange()){ return (x.due||0)<r[1]&&(x.last||0)<r[0]; }
+function itemState(it,get=bs,r=dayRange()){ // 新規=まだ答えていない穴がある（途中で区切った残りも含む）／復習待ち=全部に答えていて、期日が来た穴がある
+  let fresh=false,due=false; it.blanks.forEach(b=>{ const x=get(b.bid); if(!x||!x.reps)fresh=true; else if(isDue(x,r))due=true; }); return fresh?'new':due?'due':'ok'; }
 const begun=it=>it.blanks.some(b=>seen(bs(b.bid)));
 function impSel(set=settings,komas=KOMA_DATA){ // 絞り込み。最初はAだけ。教材にない重要度しか選ばれていない時は、すべてを対象にする
   const have=['A','B','C'].filter(x=>(komas||[]).some(k=>impOf(k,set)===x)), on=have.filter(x=>(set.impSel||['A']).includes(x)); return on.length?on:have; }
@@ -462,7 +489,7 @@ function pickItems(pool){ // 復習と新規を決めた割合で混ぜ、足り
   if(left>0){ const extra=out.splice(at); take(g.due,left); out.push(...extra); } if(left>0) take(g.ok,left);
   return out; }
 function askable(it){ // その問題で聞く穴：期日が来た穴。1〜2穴だけの時は、期日の近い穴を足して3穴まで聞く
-  const now=Date.now(), by=it.blanks.slice().sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=by.filter(b=>(bs(b.bid).due||0)<=now).length;
+  const r=dayRange(), by=it.blanks.slice().sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=by.filter(b=>isDue(bs(b.bid),r)).length;
   return n?by.slice(0,Math.max(n,Math.min(3,by.length))):by; }
 // ===== 1ゲームの穴数 =====
 let askSet={}; // itemId -> 今回出題する穴のbid配列（小論点を途中で区切った時だけ入る）
@@ -499,7 +526,7 @@ function openBlanks(it){ const st=(laps[it.komaId]||{}).start||0; return it.blan
 function lapLeft(kid){ // この周の残りの穴数。解き終えた論点は0。教材や穴が増えて未回答ができた時は、その分だけ残りに戻す
   const L=laps[kid]||{start:0,done:0}, its=kItems(kid), fresh=its.some(it=>it.blanks.some(b=>!bs(b.bid).reps)); if(L.done&&!fresh) return 0;
   const n=its.reduce((x,it)=>x+openBlanks(it).length,0); if(!n&&its.length){ laps[kid]={...L,done:Math.max(...its.flatMap(it=>it.blanks.map(b=>bs(b.bid).last||0)))||Date.now()}; LS.set('laps',laps); } return n; }
-const lapOver=kid=>!lapLeft(kid), lapAge=kid=>daysAgo(keyOf(new Date(laps[kid].done)));
+const lapOver=kid=>!lapLeft(kid), lapAge=kid=>daysAgo(keyOf(dOf(laps[kid].done)));
 const komasIn=()=>{ const on=impSel(); return KOMA_DATA.filter(k=>on.includes(impOf(k))&&kHoles(k.id)); };
 function pairUp(l,mean){ // 穴の多い論点と少ない論点を組み、どの組も平均×2に近づくまで入れ替える。奇数なら平均にいちばん近い1つを残す
   l=l.slice().sort((a,b)=>a.h-b.h||a.i-b.i); let rest=null; if(l.length%2){ rest=l.reduce((m,x)=>Math.abs(x.h-mean)<Math.abs(m.h-mean)?x:m); l=l.filter(x=>x!==rest); }
@@ -521,9 +548,9 @@ function getPlan(next){ // 今日の論点。解き切れなかった論点は�
 const rvCap=()=>settings.rvMax||9999, rvToday=()=>plan&&plan.rv&&plan.rv.day===dayKey()?plan.rv.n:0;
 function rvAdd(n){ plan={...getPlan(),rv:{day:dayKey(),n:rvToday()+n}}; LS.set('plan',plan); }
 function rvPool(){ // 復習：一度答えた穴のうち期日が来たもの。1〜2穴だけの問題は、期日の近い穴を足して3穴まで。2周目以降の今日の論点は、どうせ全部解くので除く
-  const now=Date.now(), skip=getPlan().kids.filter(k=>(laps[k]||{}).start&&!lapOver(k)), sc=scorer(), out=[];
-  ITEMS.forEach(it=>{ if(!inSel(it)||skip.includes(it.komaId)) return; const l=it.blanks.filter(b=>seen(bs(b.bid))).sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=l.filter(b=>(bs(b.bid).due||0)<=now).length; if(!n) return;
-    const a=l.slice(0,Math.max(n,Math.min(3,l.length))); out.push({it,a,n,v:sc({...it,blanks:a})}); });
+  const r=dayRange(), skip=getPlan().kids.filter(k=>(laps[k]||{}).start&&!lapOver(k)), sc=scorer(), out=[];
+  ITEMS.forEach(it=>{ if(!inSel(it)||skip.includes(it.komaId)) return; const l=it.blanks.filter(b=>seen(bs(b.bid))).sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=l.filter(b=>isDue(bs(b.bid),r)).length; if(!n) return;
+    l.sort((a,b)=>isDue(bs(b.bid),r)-isDue(bs(a.bid),r)); const a=l.slice(0,Math.max(n,Math.min(3,l.length))); out.push({it,a,n,v:sc({...it,blanks:a})}); });
   return out.sort((x,y)=>y.v-x.v); }
 function rvPicks(cap){ let left=Math.min(gameSize(),cap); const out=[]; for(const {it,a} of rvPool()){ if(left<=0) break; const l=a.slice(0,left); out.push([it,l.length,l]); left-=l.length; } return out; }
 function topicPicks(kid){ // 教材の順に、残りの穴を続きから。あと少しで問題や論点が終わる時は、30穴までの範囲で最後まで入れる
@@ -535,9 +562,34 @@ function nextStep(){ // 今日の論点 → 復習 → 次の2論点（自分で
   const cap=rvCap()-rvToday(), rv=cap>0?rvPicks(cap):[]; if(rv.length) return {type:'review',picks:rv,label:'復習'};
   return {type:'done',label:''}; }
 
-function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+// ===== 今日のクエスト：最低ノルマ10穴・今日の2論点・復習 =====
+// quest={day,n:今日解いた穴数,kids,t:2論点の穴数,r:復習の穴数,key:出題の範囲,ok:{t,r}}。量はその日の最初に決め、達成したら動かさない
+const Q_MIN=10, Q_BASE=200, Q_NAME={t:'新規論点',r:'復習'};
+let quest=LS.get('quest',null);
+const doneToday=l=>{ const d=dayRange()[0]; return l.filter(b=>(bs(b.bid).last||0)>=d).length; };
+const rvLeft=()=>Math.min(Math.max(0,rvCap()-rvToday()),rvPool().reduce((n,x)=>n+x.a.length,0)), tLeft=l=>l.reduce((n,k)=>n+lapLeft(k),0);
+function getQuest(){ const p=getPlan(), day=dayKey(), key=impSel().join('')+rvCap()+booksOf(currentSubjectId).filter(b=>b.on).map(b=>b.id).join(), old=JSON.stringify(quest);
+  let q=quest; if(!q||q.day!==day) q=quest={day,n:doneToday(ITEMS.flatMap(it=>it.blanks)),kids:[],t:0,r:null,key:'',ok:{}};
+  if(!q.ok.t&&p.kids.join()!==q.kids.join()){ q.kids=p.kids.slice(); q.t=q.kids.reduce((n,k)=>n+lapLeft(k)+doneToday(kItems(k).flatMap(it=>it.blanks)),0); }
+  const tl=q.ok.t?0:tLeft(q.kids), rl=q.ok.r?0:rvLeft(); if(!q.ok.r&&(q.key!==key||rl>q.r)) q.r=rl+rvToday(); q.key=key;
+  const got=[]; if(!q.ok.t&&q.t&&!tl) got.push('t'); if(!q.ok.r&&q.r&&!rl) got.push('r');
+  got.forEach(k=>{ q.ok[k]=1; GS.set('qslots',[...qSlots(),{kind:k,title:curSubject().title,out:drawOut()}]); });
+  if(JSON.stringify(q)!==old) LS.set('quest',q); return {n:q.n,t:q.t,r:q.r,td:q.t-tl,rd:q.r-rl,got,all:q.n>=Q_MIN&&!tl&&!rl}; }
+function qSlots(){ return GS.get('qslots',[]); }
+function questCard(){ if(!ITEMS.length) return ''; const q=getQuest(), wait=qSlots().length, left=Math.max(Math.max(0,Q_MIN-q.n),q.t-q.td+q.r-q.rd);
+  const S=[['m',24,'最低ノルマ',Math.min(q.n,Q_MIN),Q_MIN,''],['t',43,quest.kids.length===1?'新規1論点':'新規2論点',q.td,q.t,'スロット1回'],['r',33,'復習',q.rd,q.r,'スロット1回']];
+  return `<div class="quest ${q.all?'all':''}"><div class="qh"><b>${q.all?'今日のクエスト達成！':'今日のクエスト'}</b><span>${q.all?`今日 ${q.n}穴`:`あと${left}穴で全達成`}</span></div>
+    <div class="qb" role="img" aria-label="${S.map(x=>x[2]+(x[4]?x[3]+'/'+x[4]+'穴':'今日はなし')).join('、')}">${S.map(([c,w,,v,n])=>`<div class="${c}" style="flex:${w}"><i style="width:${n?Math.min(100,v/n*100):100}%" class="${n?'':'non'}"></i></div>`).join('')}</div>
+    <div class="ql">${S.map(([c,w,l,v,n,g])=>`<div class="${c}" style="flex:${w}"><b>${l}</b><strong>${n?`${v}/${n}穴`:'今日はなし'}</strong><small>${n?v>=n?`<em>${icon('check')}達成</em>`:g||'まずここ':'達成あつかい'}</small></div>`).join('')}</div>
+    ${wait?`<button class="big gold" onclick="goQSlot()"><span>ごほうびスロットを回す（${wait}回）</span></button>`:''}</div>`; }
+function goQSlot(){ if(!qSlots().length) return; settlePending(); view='qslot'; render(); }
+function renderQSlot(){ const q=qSlots()[0]; if(!q){ view='home'; return render(); }
+  app.innerHTML=`<div class="verdict ok"><div class="vt">QUEST CLEARED</div><div class="vs" style="font-size:17px;margin-top:10px">${escHtml(q.title)} ・ ${Q_NAME[q.kind]}を達成しました</div></div>${slotHtml()}<p class="hint" style="text-align:center">基本${Q_BASE}pt。そろうと最大5倍の${(Q_BASE*5).toLocaleString()}ptです。</p>`;
+  slotStart({base:Q_BASE,out:outOf(q),quest:true},'あとで回す'); }
+
+function todayStr(){const d=dOf(Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function markStudiedToday(){const t=todayStr(); if(stats.lastDay===t)return;
-  const y=new Date(Date.now()-DAY),yStr=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  const y=new Date(+dOf(Date.now())-DAY),yStr=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
   stats.streak=(stats.lastDay===yStr)?stats.streak+1:1; stats.lastDay=t; LS.set('stats',stats);}
 function daysToExam(){return Math.max(0,Math.ceil((EXAM-Date.now())/DAY));}
 function toast(m){toastEl.textContent=m;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),1500);}
@@ -553,7 +605,7 @@ let committedItems={}; // itemId -> true（この回で確定済み）
 function render(){ timeTick(); window.scrollTo(0,0); setNav(); setDock('');
   if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
   else if(view==='home')renderHome(); else if(view==='card')renderCard();
-  else if(view==='sessionend')renderSessionEnd(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
+  else if(view==='sessionend')renderSessionEnd(); else if(view==='qslot')renderQSlot(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
   else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
   else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
 
@@ -594,7 +646,7 @@ function saveSubject(){
 function deleteSubject(){
   if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
   const id=subjEdit.id;
-  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books','quest'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
   subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
   if(currentSubjectId===id) switchSubject(subjects[0].id);
   view='subjects'; render();
@@ -606,7 +658,7 @@ function reloadSubjectState(){
   stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
   userRanges=LS.get('userRanges',{});
   settings=effSet(LS.get('settings',{}));
-  ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]); hist=loadHist(); plan=LS.get('plan',null); laps=LS.get('laps',{});
+  ranks=LS.get('ranks',{}); speed=LS.get('speed',{}); gameLog=LS.get('gameLog',[]); hist=loadHist(); plan=LS.get('plan',null); laps=LS.get('laps',{}); quest=LS.get('quest',null);
   rebuildAllItems();
 }
 
@@ -768,7 +820,7 @@ const pageOf=v=>v==='subjects'?'home':SUB_VIEWS[v]?'settings':v;
 const groupOf=v=>{ const p=pageOf(v); return GROUPS.find(g=>g[0]===p||g[3].some(x=>x[0]===p)); };
 function openSet(v,tg){ if(tg) scope=tg; if(scope!=='all'&&scope!==currentSubjectId) switchSubject(scope); ioMsg=''; restoreData=null; view=v||'settings'; render(); showEvents(); }
 function setNavLv(n){ navLv=n; GS.set('navLv',n); setNav(); fitPad(); }
-function setNav(){ const show=!['card','sessionend','edit','editpick','subjedit'].includes(view)&&!(view==='rewards'&&rwForm);
+function setNav(){ const show=!['card','sessionend','qslot','edit','editpick','subjedit'].includes(view)&&!(view==='rewards'&&rwForm);
   if(view==='subjects') scope='all'; else if(view==='home') scope=currentSubjectId; else if(scope!=='all'&&!subjects.some(x=>x.id===scope)) scope=currentSubjectId;
   if(!show){ $('#crumb').innerHTML=''; $('#nav').innerHTML=''; return; }
   const g=groupOf(view), pg=pageOf(view), leaf=g[3].find(x=>x[0]===pg), sub=SUB_VIEWS[view], nm=COMMON.includes(view)?'全科目共通':scope==='all'||view==='data'?'全体':curSubject().title; if(leaf) lastLeaf[g[0]]=pg;
@@ -777,13 +829,15 @@ function setNav(){ const show=!['card','sessionend','edit','editpick','subjedit'
   // 各段の右端：▼その段と上の段を隠す、▲隠した段を戻す
   const rows=[], top=g[3].length?3:2, lv=Math.min(navLv,top), ctl=n=>`<div class="hs">${n===lv&&lv<top?`<button aria-label="隠したボタンを表示" onclick="setNavLv(3)">${icon('up')}</button>`:''}<button aria-label="${['','すべてのボタンを隠す','この段と上の段を隠す','この段を隠す'][n]}" onclick="setNavLv(${n-1})">${icon('down')}</button></div>`;
   if(lv>=3) rows.push(`<div class="nrow n3" role="group" aria-label="小分類"><div class="mini">${g[3].map(([v,l])=>`<button class="${pg===v?'on':''}" ${pg===v?'aria-current="page"':''} onclick="go('${v}')">${l}</button>`).join('')}</div>${ctl(3)}</div>`);
-  if(lv>=2) rows.push(`<div class="nrow n2" role="group" aria-label="中分類"><div class="pages">${GROUPS.map(([v,ic,l])=>`<button class="${g[0]===v?'on':''}" ${g[0]===v?'aria-current="true"':''} onclick="go('${v}')">${icon(ic)}${l}</button>`).join('')}</div>${ctl(2)}</div>`);
+  if(lv>=2) rows.push(`<div class="nrow n2" role="group" aria-label="中分類"><div class="pages">${GROUPS.map(([v,ic,l])=>`<button class="${g[0]===v?'on':''}" ${g[0]===v?'aria-current="true"':''} onclick="${v==='settings'?'goSet()':`go('${v}')`}">${icon(ic)}${l}</button>`).join('')}</div>${ctl(2)}</div>`);
   if(lv>=1) rows.push(`<div class="nrow n1" role="group" aria-label="科目"><div class="subs">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="st ${scope===id?'on':''}" ${scope===id?'aria-current="true"':''} onclick="pick('${id}')">${escHtml(t)}</button>`).join('')}<button class="add" aria-label="科目を追加" onclick="createSubject()">${icon('plus')}</button></div>${ctl(1)}</div>`);
   if(!lv) rows.push(`<button class="nopen" onclick="setNavLv(3)">${icon('up')}ボタンを表示</button>`);
   $('#nav').innerHTML=rows.join('');
   const on=document.querySelector('.subs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-p.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
-function go(v){ settlePending(); myK=null; bkEdit=bkDel=null; szOpen=false; if(lastLeaf[v]) v=lastLeaf[v]; if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='home'&&scope==='all'?'subjects':v; render(); showEvents(); }
-function pick(id){ settlePending(); if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; go(SUB_VIEWS[view]?'settings':pageOf(view)); } // ページはそのままで、見る科目だけを変える
+let setBack=null;
+function goSet(){ if(scope!=='all') setBack=scope; scope='all'; go('settings'); }
+function go(v){ settlePending(); if(pageOf(view)==='settings'&&pageOf(v)!=='settings'){ if(scope==='all'&&setBack&&subjects.some(x=>x.id===setBack)){ if(setBack!==currentSubjectId) switchSubject(setBack); scope=setBack; } setBack=null; } myK=null; bkEdit=bkDel=null; szOpen=false; if(lastLeaf[v]) v=lastLeaf[v]; if(v==='log')logShow=14; rwForm=false; ioMsg=''; restoreData=null; view=v==='home'&&scope==='all'?'subjects':v; render(); showEvents(); }
+function pick(id){ settlePending(); setBack=null; if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; go(SUB_VIEWS[view]?'settings':pageOf(view)); } // ページはそのままで、見る科目だけを変える
 // 「全体」のままでは見られないページ（論点一覧・記録表）は、その場で科目を選んでもらう
 function chooseSubject(what){ const ds=subjects.map(x=>({x,ks:komasOf(x.id),h:sget(x.id,'hist',{})}));
   app.innerHTML=`<p class="hint" style="margin-top:0">${what}は科目ごとに見ます。科目を選んでください。</p>${ds.map(({x,ks,h})=>`<button class="menu tap" onclick="pick('${x.id}')">${icon('books')}<span>${escHtml(x.title)}<small>${ks.length?`${ks.length}論点のうち${ks.filter(k=>h[k.id]).length}論点を学習`:'教材は未登録'}</small></span>${icon('right')}</button>`).join('')}`; }
@@ -824,13 +878,13 @@ function renderTopics(){ if(scope==='all') return chooseSubject('論点一覧');
 const noBook=()=>`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、ここに論点が並びます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`;
 function renderHome(){
   const s=curSubject(), c=s.headColor||'#4f9dff', ps=predictedScore(), due=dueCount(), step=ITEMS.length?nextStep():null;
-  app.innerHTML=`<div class="hero" style="${heroBg(c)}"><h2>${escHtml(s.title)}</h2>
+  app.innerHTML=`${questCard()}<div class="hero" style="${heroBg(c)}"><h2>${escHtml(s.title)}</h2>
       <div class="chips"><span>本番まで ${daysToExam()}日</span><span>${wallet.points.toLocaleString()}pt</span><span>${clearRate()}%でクリア</span></div>
       <div class="hrow">${ring(ps/50,124,c,`<small>予想点</small><b>${ps}</b><small>/ 50</small>`)}
-        <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',`${gamesToday()}/${goalGames}${gamesToday()>=goalGames?' 達成':'回'}`,'#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
+        <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 3.0</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 3.3</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'オート'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st])=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -854,14 +908,16 @@ function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対�
 function renderSettings(){ drawSettings(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
 function drawSettings(){
   if(scope==='all'){
-    app.innerHTML=`${tgBar()}${secC('目標とバックアップ')}${segC('1日の目標（全科目の合計）',[1,2,3].map(v=>[v+'ゲーム',goalGames===v,`setGoal(${v})`]))}
-      <div style="height:10px"></div>${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}
+    app.innerHTML=`${tgBar()}${secC('バックアップ')}${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}
+      ${secC('1日の境目')}${segC('',[0,1,2,3,4,5,6].map(h=>[h+'時',cutH()===h,`setDayCut(${h});refresh()`]))}
+      <p class="hint" style="margin:8px 0 0">${cutH()?`${cutH()}時までに解いた分は、前の日の分になります。`:'夜中の0時に日付が変わります。'}クエスト・復習・連続日数・学習ログ・記録表のすべてに効きます。${dayCut[dayCut.length-1][0]>Date.now()?`<b>${new Date(dayCut[dayCut.length-1][0]).getHours()}時から切り替わります。</b>`:''}変える前の記録の日付は動きません。</p>
       ${secC('全科目の共通設定','「共通に合わせる」科目すべてに効きます。科目ごとに変えたい時は、上の「設定する対象」で科目を選びます。')}${commonCtl(common)}`;
     return; }
   const x=curSubject(), own=!!settings.own;
   app.innerHTML=`${tgBar()}${secC(escHtml(x.title)+'の問題')}
     ${ITEMS.length?menuC('target','論点ごとの重要度','A・B・Cを自分で変える',"view='imps';render()")+menuC('pen','穴埋め箇所を編集','穴を増やす・減らす・長さを変える','openEditPicker()'):''}
     ${menuC('books','科目名と見出し色','名前の変更、科目の削除',`editSubject(event,'${x.id}')`)}
+    ${menuC('save','バックアップ','全科目の教材と記録の保存、元に戻す',"view='data';render()")}
     ${secC(escHtml(x.title)+'の学習設定')}${segC('',[['全科目の共通に合わせる',!own,'setOwn(false)'],['この科目だけ変える',own,'setOwn(true)']])}
     ${own?commonCtl(settings):`<div class="sumbox" style="margin-top:12px"><b>今の設定</b><p class="hint" style="margin:6px 0 0">${sumText(settings)}</p></div>${menuC('gear','共通設定を変える','対象を「全体」に切り替えます',"openSet('settings','all')")}`}`; }
 function setPick(k,v){ const S=forAll()?common:settings; setC('pick',{...(S.pick||{}),[k]:v}); }
@@ -919,7 +975,7 @@ function setC(k,v){ if(forAll()||!settings.own){ common[k]=v; GS.set('common',co
 function setOwn(on){ settings.own=on; if(!on) Object.assign(settings,cOf(common)); LS.set('settings',settings); refresh(); }
 
 function beginGame(picks,name,kind){ queue=packGame(picks); if(!queue.length){toast('出題できる穴がありません');return;}
-  qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{},size:gameSize(),auto:!settings.sizeSel,stops:0,kind,laps:[]};
+  qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{},size:gameSize(),auto:!settings.sizeSel,stops:0,kind,laps:[],quests:[]};
   touchedAt=Date.now(); view='card'; render(); }
 function startSession(){ const st=nextStep(); lastStart={type:'due'}; if(st.type==='done') return startNextPair(); beginGame(st.picks,st.label,st.type); }
 function startNextPair(){ getPlan(true); const kid=plan.kids.find(k=>!lapOver(k)); lastStart={type:'due'}; if(kid) return beginGame(topicPicks(kid),komaName(kid),'topic'); const rv=rvPicks(9999); beginGame(rv.length?rv:pickItems(ITEMS.filter(inSel)),'復習',rv.length?'review':''); } // 進む論点がなければ、上限を超えた復習か先取り
@@ -1070,7 +1126,7 @@ function exitToMenu(){
   view='home'; render();
 }
 function commitCard(){
-  const it=curCard();
+  const it=curCard(); getQuest();
   let allOk=true; const wasOpen=!lapOver(it.komaId);
   it.blanks.forEach(b=>{ const ok=curBlankStatus[b.bid]==='correct'; if(!ok)allOk=false;
     const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style,kid:it.komaId});
@@ -1078,6 +1134,7 @@ function commitCard(){
     gradeBlank(b.bid,ok); sessionLog.blanksTotal++; if(ok)sessionLog.blanksOk++; });
   if(ITEMS.find(x=>x.id===it.id).blanks.every(b=>seen(bs(b.bid)))) gradeItem(it.id,allOk); // 全部の穴に一度は答えた問題を、1回分と数える
   if(wasOpen&&lapOver(it.komaId)) sessionLog.laps.push(it.koma); if(sessionLog.kind==='review') rvAdd(it.blanks.length);
+  { const a=quest.n; quest.n+=it.blanks.length; LS.set('quest',quest); if(a<Q_MIN&&quest.n>=Q_MIN){ sessionLog.quests.push('m'); markStudiedToday(); } sessionLog.quests.push(...getQuest().got); }
   sessionLog.items++; committedItems[it.id]=true; delete cardProgress[it.id];
   noteKoma(it.koma);
   // 次の未確定の小論点へ。無ければ終了。
@@ -1092,14 +1149,13 @@ function commitCard(){
 // ポイントとリワード券は全科目共通(zhg_)、ランクと回答速度は科目ごと(zhs_)に保存する
 let wallet=Object.assign({points:0,total:0,tickets:[],coupons:[]},GS.get('wallet',{}));
 let daily=GS.get('daily',{day:'',games:0});
-let goalGames=GS.get('goalGames',1);      // 1日の目標ゲーム数
 let ranks=LS.get('ranks',{});             // 論点ごとの習熟ランク
 let speed=LS.get('speed',{});             // 回答スタイルごとの平均回答時間(ミリ秒)
 let gameLog=LS.get('gameLog',[]);
 let result=null, lastStart={type:'due'}, rwForm=false;
 function saveWallet(){ GS.set('wallet',wallet); }
 function addPoints(n){ wallet.points+=n; wallet.total+=n; saveWallet(); }
-function dayKey(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dayKey(){ const d=dOf(Date.now()); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function gamesToday(){ return daily.day===dayKey()?daily.games:0; }
 
 // ---- クリア条件（正答率のみ） ----
@@ -1110,7 +1166,6 @@ function autoClearRate(now=new Date()){
 }
 function clearRate(){ return settings.clearRate||autoClearRate(); }
 
-function setGoal(v){ goalGames=v; GS.set('goalGames',v); refresh(); }
 
 // ---- 回答時間：カードを開いた時／直前の判定から、答えを開くまで ----
 let clockAt=0;
@@ -1283,7 +1338,7 @@ function eagle(p){ const [w,hi,mid,lo,dk]=p, A=mix(hi,w,.6), B=mix(hi,mid,.4);
    ${sakura(0,6.600,10.600,p)}
    <path d="M-4.800-14.300C-4.200-16.600-2.400-18 .2-17.700 3-17 5.200-17.700 8.300-18.500 7.400-16.600 6.200-15.900 5.200-15.700 6.400-15.700 7.400-15.500 8.100-15 7.100-14 6-13.700 5.300-13.600 6.200-13.300 6.900-12.900 7.300-12.200 6.300-11.800 5.700-11.700 5.200-11.800 5.300-10.500 5.700-9.200 6.200-8L3.900-9 2.600-7.200.8-8.900-1-7.300-2.300-9-4.300-8.300C-3.600-9.500-3.300-10.300-3.300-11z" fill="${A}" stroke="${dk}" stroke-width=".8" stroke-linejoin="round"/>
    <path d="M-3.500-15.500C-6-15.700-8.100-14-8.100-11.200-7.400-12.200-6.500-12.500-5.700-12.300-5.500-11.100-4.200-10.600-2.900-11L-2-13.500z" fill="${mix(hi,mid,.35)}" stroke="${dk}" stroke-width=".75" stroke-linejoin="round"/><path d="M-6.300-12.700C-5-13.200-3.800-13.100-2.600-12.700" fill="none" stroke="${dk}" stroke-width=".5"/>
-   <ellipse cx=".2" cy="-14.100" rx="1.900" ry="1.500" fill="#fff" stroke="${dk}" stroke-width=".6"/><circle cx="0" cy="-14.100" r=".95" fill="${dk}"/><circle cx="-.3" cy="-14.400" r=".28" fill="#fff"/><path d="M-3.300-15.700C-1.500-16.500.8-16.300 2.700-15" fill="none" stroke="${dk}" stroke-width=".9" stroke-linecap="round"/>
+   <path d="M-3.300-14.900L2.900-15.300C3-13.900 1.900-12.900.3-12.900-1.200-12.900-2.500-13.600-3.300-14.900z" fill="${dk}"/><path d="M-1.700-14.300L1.500-14.600C1.300-13.800.6-13.500-.1-13.500-.8-13.500-1.300-13.800-1.700-14.300z" fill="${mix(mid,lo,.35)}"/><circle cx="-.1" cy="-14.150" r=".52" fill="${dk}"/><path d="M-4-14.300C-2.600-15 .4-16.700 3.600-16.500L3.300-15.200C1-15.500-1.500-14.700-3.700-13.700z" fill="${mix(hi,mid,.25)}" stroke="${dk}" stroke-width=".6" stroke-linejoin="round"/>
    <path d="M2-16.500C4-16.200 5.500-16.500 7-17.300M2.800-13.200C4-12.900 5-12.700 6.200-12.500M-.8-11.600Q.8-11 1.800-11.900M2.500-10.500Q3.600-10 4.500-10.700" fill="none" stroke="${dk}" stroke-width=".45"/>`; }
 function badge(kind,lv,sub,text,on=true,size=150){ const p=on?MT[LV[lv]]:MT.off, [w,hi,mid,lo,dk]=p, id='b'+(++N); let art;
   if(kind==='p') art=oval(-1,p)+oval(1,p)+star3(p); else if(kind==='d') art=oval(-1,p,true)+oval(1,p,true)+brilliant(p); else art=wing(-1,p)+wing(1,p)+eagle(p);
@@ -1353,7 +1408,7 @@ const QUOTES=[
 // 論点ごとのバッジ。p=正解した穴の累計が論点の何周分か d=復習した日数（初日を除く） s=普段より速く解けた回数
 const KACH={p:{n:'積み上げ',u:'周',at:[.5,.8,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12]},d:{n:'復習した日数',u:'日',at:[1,2,3,4,5,6,7,8,9,10,11,12,14,16,18]},s:{n:'速く解けた回数',u:'回',at:[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20]}};
 let hist={};
-function histAdd(kid,k,at,r,fast,h=hist){ const a=h[kid]||(h[kid]=[]), d=keyOf(new Date(at)); let x=a[a.length-1]; if(!x||x.d!==d){ x={d,ok:0,n:0,g:[],r:[0,0],f:0}; a.push(x); }
+function histAdd(kid,k,at,r,fast,h=hist){ const a=h[kid]||(h[kid]=[]), d=keyOf(dOf(at)); let x=a[a.length-1]; if(!x||x.d!==d){ x={d,ok:0,n:0,g:[],r:[0,0],f:0}; a.push(x); }
   x.ok+=k.ok; x.n+=k.total; x.g.push([at,k.ok,k.total]); x.r=[r.t,r.s]; if(fast)x.f++; }
 function loadHist(){ const h=LS.get('hist',null); if(h) return h; // 2.6までの記録は、ゲームの記録から作る。ランクは同じ決まりで計算し直し、最後の日だけ今のランクに合わせる
   const o={}, st={}; gameLog.forEach(g=>Object.entries(g.koma||{}).forEach(([kid,k])=>{ let c=st[kid]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0,acc:{ok:0,total:0}}; const a={ok:c.acc.ok+k.ok,total:c.acc.total+k.total};
@@ -1374,14 +1429,14 @@ const mdOf=d=>{ const x=keyDate(d); return (x.getMonth()+1)+'/'+x.getDate(); }, 
 let myK=null, recPos=[0,0];
 function openK(id){ recPos=[window.scrollY,($('.recw')||{}).scrollLeft||0]; myK=id; render(); }
 function closeK(){ myK=null; render(); window.scrollTo(0,recPos[0]); const w=$('.recw'); if(w) w.scrollLeft=recPos[1]; }
-function kNext(its){ const now=Date.now(), l=its.filter(it=>it.blanks.length&&itemState(it)!=='new').map(it=>Math.min(...it.blanks.map(b=>bs(b.bid).due||0))); if(!l.length) return null;
-  const due=l.filter(x=>x<=now).length, m=Math.min(...l), d=keyOf(new Date(m)); return due?{due}:{d,n:l.filter(x=>keyOf(new Date(x))===d).length}; }
+function kNext(its){ const rg=dayRange(), go=its.filter(it=>it.blanks.length&&itemState(it)!=='new'), l=go.map(it=>itemState(it)==='due'?0:Math.min(...it.blanks.map(b=>{ const x=bs(b.bid); return Math.max(x.due||0,(x.last||0)>=rg[0]?rg[1]:0); }))); if(!l.length) return null;
+  const due=l.filter(x=>!x).length, m=Math.min(...l), d=keyOf(dOf(m)); return due?{due}:{d,n:l.filter(x=>keyOf(dOf(x))===d).length}; }
 function kProg(its){ let n=0,done=0; its.forEach(it=>it.blanks.forEach(b=>{ n++; if(seen(bs(b.bid)))done++; })); return {n,done}; }
 function recCell(a,x){ if(!x) return '<td class="mu">—</td>'; return `<td><b class="pc" style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b>${medalPic({t:x.r[0],s:x.r[1]},54)}<small>${a.indexOf(x)+1}回目 ${mdOf(x.d)}<br>${dayNo(a,x)}</small></td>`; }
 function renderRec(){
   if(scope==='all') return chooseSubject('記録表');
   if(!KOMA_DATA.length){ app.innerHTML=noBook(); return; }
-  if(myK&&!KOMA_DATA.some(k=>k.id===myK)) myK=null; app.innerHTML=myK?recDetail():recTable();
+  if(myK&&!KOMA_DATA.some(k=>k.id===myK)) myK=null; app.innerHTML=myK?recDetail():questCard()+recTable();
   if(myK) setDock(`<div class="drow">${sq('left','記録表','closeK()')}${big('この論点を解く',`startKoma('${myK}')`,'','play')}</div>`); }
 function recTable(){ const on=impSel(), l=KOMA_DATA.map((k,i)=>({k,i})).filter(x=>on.includes(impOf(x.k))).sort((a,b)=>W[impOf(b.k)]-W[impOf(a.k)]||(hist[b.k.id]?1:0)-(hist[a.k.id]?1:0)||a.i-b.i); // 重要度→学習済み→教材の順
   return `${filterBar(true)}${sumLine()}<div class="recw" tabindex="0" role="region" aria-label="記録表。横に動かせます"><table class="rec"><tr><th class="n">論点</th><th>前々回</th><th>前回</th><th>最新</th><th>次の復習</th><th>バッジ</th></tr>${l.map(({k})=>{ const a=hist[k.id]||[], its=ITEMS.filter(it=>it.komaId===k.id), p=kProg(its), nx=kNext(its), lv=a.length?kLevels(k.id):null;
@@ -1397,11 +1452,10 @@ function recDetail(){ const k=KOMA_DATA.find(x=>x.id===myK), a=hist[k.id]||[], i
 
 // ---- 1ゲームの精算 ----
 const PT=10, OVER_PT=30;
-function drawMult(){ const x=Math.random()*100; return x<50?1:x<80?2:x<95?3:5; }
 function settlePending(silent){ // 回さずに離れたスロットは、抽選結果どおりに自動で精算する
   const p=GS.get('pendingSlot',null); if(!p)return;
-  GS.set('pendingSlot',null); if(p.mult>1) addPoints(p.base*(p.mult-1));
-  if(!silent&&p.mult>1) toast(`スロット自動精算 ×${p.mult}`);
+  const k=outOf(p), add=ptOf(p.base,k)-p.base; GS.set('pendingSlot',null); if(add>0) addPoints(add);
+  if(!silent&&add>0) toast(`スロット自動精算 ×${OUT[k]}`);
   if(!silent){ checkAch(); }
 }
 function finishGame(){
@@ -1415,7 +1469,7 @@ function finishGame(){
   const timed=L.done.filter(d=>d.t), avg=timed.length?timed.reduce((n,d)=>n+d.t,0)/timed.length/1000:null;
   const base=clear?Math.round(ok*PT*(1+tb.rate)):Math.min(OVER_PT,total*3);
   addPoints(base);
-  if(clear){ GS.set('pendingSlot',{base,mult:drawMult()}); if(tb.rate>0){ wallet.fast=(wallet.fast||0)+1; saveWallet(); } }
+  if(clear){ GS.set('pendingSlot',{base,out:drawOut()}); if(tb.rate>0){ wallet.fast=(wallet.fast||0)+1; saveWallet(); } }
   const moves=[], avgB=avgVals();
   Object.entries(L.koma).forEach(([kid,k])=>{ const before=komaRank(kid);
     // 同じ論点の合計が20穴たまるごとに1回判定する（少ない穴数のゲームでも昇格できるように）
@@ -1425,7 +1479,7 @@ function finishGame(){
   LS.set('ranks',ranks); Object.entries(L.koma).forEach(([kid,k])=>histAdd(kid,k,Date.now(),ranks[kid],fastK[kid])); LS.set('hist',hist); const kbs=kBadgeUps(lvB);
   const focus=L.auto?focusAfter(L,ok,total,clear,tb.ratio):null;
   gameLog.push({at:Date.now(),ok,total,need,clear,avg,koma:L.koma}); gameLog=gameLog.slice(-500); LS.set('gameLog',gameLog);
-  result={kbs,laps:L.laps||[],focus,clear,ok,total,need,tb,avg,base,gain:base,mult:null,moves,ps,goalNow:gamesToday()===goalGames,
+  result={kbs,laps:L.laps||[],focus,clear,ok,total,need,tb,avg,base,gain:base,mult:null,moves,ps,quests:L.quests||[],
     prev:stats.scoreHist.length>1?stats.scoreHist[stats.scoreHist.length-2]:null,
     voice:voice(clear,firstToday), quote:QUOTES[Math.floor(Math.random()*QUOTES.length)]};
   pushRankEvents(moves,avgB,avgVals()); checkAch(); if(!clear) setTimeout(showEvents,900);
@@ -1447,7 +1501,7 @@ function renderSessionEnd(){
     ${r.clear?slotHtml():`<div class="sumbox quote"><div class="qt">${r.quote[0]}</div><div class="qs">${r.quote[1]}</div><div class="qm">${r.quote[2]}</div></div>`}
     ${r.laps.map(n=>`<div class="newbadge">「${escHtml(n)}」を最後まで解きました</div>`).join('')}<p class="voice">${r.voice}</p>
     ${r.focus?`<div class="nextsz"><b>次は${r.focus.next}穴${r.focus.next>r.focus.from?' ↑':r.focus.next<r.focus.from?' ↓':''}</b><span>${r.focus.why}</span></div>`:''}
-    ${r.goalNow?'<div class="newbadge">🎯 今日の目標を達成しました</div>':''}
+    ${r.quests.length?`<div class="newbadge">クエスト達成：${r.quests.map(k=>k==='m'?'最低ノルマ':Q_NAME[k]).join('・')}</div>`:''}
     <div class="sumbox">
       <div class="sumrow"><span class="k">獲得ポイント</span><span class="v" id="gain">${r.gain}pt</span></div>
       ${r.clear?`<div class="sumrow"><span class="k">タイムボーナス</span><span class="v">${tb}</span></div>`:''}
@@ -1461,20 +1515,37 @@ function renderSessionEnd(){
   if(r.clear) slotInit();
 }
 
-// ---- スロット：目押しで狙えるのは📗(2倍)。⭐(3倍)と👑(5倍)は抽選だけで揃う ----
-const STRIP=['📗','✏️','⭐','☕','📗','🔖','👑','💡'], SYM={2:'📗',3:'⭐',5:'👑'}, CELL=56, STEP=130;
+// ---- スロット：絵柄の並びはリールごとに違う。結果は先に抽選し、押した位置から結果に合う所まで滑らせて止める ----
+// 中央の1列は絵柄ごとの倍率、斜めと上下の列は絵柄によらず1.2倍。重なった時は一番高い1つだけ。目押しで狙えるのは生ビール
+const REELS=[['beer','toro','crown','steak','beer','melon','cake','ticket'],['beer','cake','crown','ticket','beer','melon','steak','toro'],['beer','toro','cake','melon','beer','steak','ticket','crown']];
+const OUT={crown:5,steak:3,toro:2.5,beer:2,melon:1.5,cake:1.5,ticket:1.5,line:1.2,none:1}, ODDS=[['crown',5],['steak',10],['toro',8],['beer',17],['melon',5],['cake',5],['ticket',5],['line',15],['none',30]];
+const LINES=[[0,0,0],[-1,-1,-1],[1,1,1],[-1,0,1],[1,0,-1]], LNAME=['','上の列 ','下の列 ','ななめ ','ななめ '], CELL=72, STEP=130;
+function drawOut(){ let x=Math.random()*100; for(const [k,p] of ODDS){ if(x<p) return k; x-=p; } return 'none'; }
+const outOf=p=>p.out||({5:'crown',3:'steak',2:'beer'})[p.mult]||'none', ptOf=(base,k)=>Math.round(base*OUT[k]);
+const symAt=(i,n)=>REELS[i][((n%8)+8)%8];
+function judge(t){ for(let i=0;i<5;i++){ const x=LINES[i].map((d,k)=>symAt(k,t[k]+d)); if(x[0]===x[1]&&x[1]===x[2]) return {k:i?'line':x[0],i}; } return {k:'none',i:-1}; }
+const symDefs=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="yau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.3" stop-color="#f3bd35"/><stop offset="0.55" stop-color="#a8690a"/><stop offset="0.75" stop-color="#ffdc72"/><stop offset="1" stop-color="#8a5205"/></linearGradient><linearGradient id="ybeer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="0.5" stop-color="#ffb010"/><stop offset="1" stop-color="#d96f00"/></linearGradient><linearGradient id="yfoam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe9bd"/></linearGradient><linearGradient id="ytoro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb29a"/><stop offset="0.45" stop-color="#ff7f63"/><stop offset="1" stop-color="#e0452f"/></linearGradient><linearGradient id="yrice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dbe6"/></linearGradient><linearGradient id="ylac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d58"/><stop offset="0.25" stop-color="#15161c"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="ycrust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5622b"/><stop offset="0.5" stop-color="#7d3614"/><stop offset="1" stop-color="#4e1d08"/></linearGradient><linearGradient id="ymeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a1c"/><stop offset="0.16" stop-color="#e8504a"/><stop offset="0.5" stop-color="#ff7a78"/><stop offset="0.86" stop-color="#d63a3a"/><stop offset="1" stop-color="#6b2a12"/></linearGradient><radialGradient id="yflame" cx="0.5" cy="0.85" r="0.85"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.4" stop-color="#ffb81e"/><stop offset="0.75" stop-color="#ff5a14"/><stop offset="1" stop-color="#d92406"/></radialGradient><radialGradient id="ymelon" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#e3f7a4"/><stop offset="0.5" stop-color="#8ccf4e"/><stop offset="1" stop-color="#357a22"/></radialGradient><radialGradient id="yberry" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff9a90"/><stop offset="0.35" stop-color="#f5283c"/><stop offset="1" stop-color="#a3041f"/></radialGradient><linearGradient id="ycream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe3e6"/></linearGradient><linearGradient id="ysponge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0b04a"/></linearGradient><linearGradient id="ywine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c02a86"/><stop offset="1" stop-color="#5a0a4e"/></linearGradient><linearGradient id="yglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#b9c8e6"/></linearGradient><linearGradient id="ytick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa8ff"/><stop offset="0.5" stop-color="#1f66e0"/><stop offset="1" stop-color="#0b2f96"/></linearGradient><linearGradient id="yvelvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3355"/><stop offset="1" stop-color="#8a0626"/></linearGradient><linearGradient id="yau2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#d99a1c"/></linearGradient><radialGradient id="ypearl" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d8c7a8"/></radialGradient><radialGradient id="yruby" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8a9a"/><stop offset="0.4" stop-color="#f0143c"/><stop offset="1" stop-color="#80001c"/></radialGradient><radialGradient id="ysap" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#9fd4ff"/><stop offset="0.45" stop-color="#1f78f0"/><stop offset="1" stop-color="#06297a"/></radialGradient><linearGradient id="yg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset="0.35" stop-color="#ffd84a"/><stop offset="0.7" stop-color="#f0a81c"/><stop offset="1" stop-color="#b86f06"/></linearGradient><linearGradient id="yg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#c47a08"/></linearGradient><linearGradient id="yg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset="0.5" stop-color="#ffcb38"/><stop offset="1" stop-color="#d98c0c"/></linearGradient><radialGradient id="ygb" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.45" stop-color="#ffd23c"/><stop offset="1" stop-color="#b86f06"/></radialGradient><clipPath id="yin"><path d="M24 80L15 51C24 57 30 61 36 62 47 56 55 45 60 32 65 45 73 56 84 62 90 61 96 57 105 51L96 80C74 75 46 75 24 80z"/></clipPath><symbol id="y-crown" viewBox="0 0 120 120" overflow="visible"><path d="M17 86L5 36C16 47 26 54 34 56 46 48 55 34 60 17 65 34 74 48 86 56 94 54 104 47 115 36L103 86z" fill="url(#yg2)" stroke="#5a3200" stroke-width="4" stroke-linejoin="round"/><path d="M17 86L5 36C16 47 26 54 34 56 46 48 55 34 60 17 65 34 74 48 86 56 94 54 104 47 115 36L103 86z" fill="none" stroke="#fff3b0" stroke-width="1.6" stroke-linejoin="round" transform="translate(6 6.5) scale(.9)" opacity="0"/><path d="M24 80L15 51C24 57 30 61 36 62 47 56 55 45 60 32 65 45 73 56 84 62 90 61 96 57 105 51L96 80C74 75 46 75 24 80z" fill="url(#yg1)" stroke="#a8690a" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 32C55 45 47 56 36 62 30 61 24 57 15 51L24 80C36 77.5 48 76.3 60 76.300z" fill="#fffbd6" opacity=".42"/><g clip-path="url(#yin)"><g transform="translate(0 -2.5)"><path d="M60 76C48 76 34 74 25 66" fill="none" stroke="#985405" stroke-width="1.8"/><path transform="translate(57 75) rotate(-168) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(55 74.5) rotate(-118) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(48 74) rotate(-172) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(46 73) rotate(-122) scale(0.9)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(38 72) rotate(-178) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(36 71) rotate(-125) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(29 69) rotate(-160) scale(0.7)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><g transform="translate(120 0) scale(-1 1)"><path d="M60 76C48 76 34 74 25 66" fill="none" stroke="#985405" stroke-width="1.8"/><path transform="translate(57 75) rotate(-168) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(55 74.5) rotate(-118) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(48 74) rotate(-172) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(46 73) rotate(-122) scale(0.9)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(38 72) rotate(-178) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(36 71) rotate(-125) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(29 69) rotate(-160) scale(0.7)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/></g></g></g><path d="M60 44L66.5 54 60 64 53.5 54z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 44L60 54 53.5 54z" fill="#fffbe0"/><path d="M60 64L60 54 66.5 54z" fill="#d98c0c"/><path d="M12 84C40 76 80 76 108 84L106 111C80 103 40 103 14 111z" fill="url(#yg1)" stroke="#5a3200" stroke-width="3.4" stroke-linejoin="round"/><circle cx="17.0" cy="87.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="21.2" cy="86.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="25.5" cy="85.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="29.7" cy="84.7" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="34.0" cy="83.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="38.3" cy="83.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="42.6" cy="82.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="47.0" cy="82.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="51.3" cy="82.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="55.7" cy="82.0" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="60.0" cy="81.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="64.3" cy="82.0" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="68.7" cy="82.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="73.0" cy="82.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="77.4" cy="82.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="81.7" cy="83.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="86.0" cy="83.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="90.3" cy="84.7" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="94.5" cy="85.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="98.8" cy="86.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="103.0" cy="87.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="18.0" cy="106.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="22.1" cy="105.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="26.3" cy="104.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="30.4" cy="104.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="34.6" cy="103.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="38.8" cy="102.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="43.0" cy="102.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="47.3" cy="101.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="51.5" cy="101.6" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="55.8" cy="101.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="60.0" cy="101.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="64.2" cy="101.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="68.5" cy="101.6" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="72.7" cy="101.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="77.0" cy="102.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="81.2" cy="102.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="85.4" cy="103.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="89.6" cy="104.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="93.7" cy="104.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="97.9" cy="105.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="102.0" cy="106.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><path d="M60 87.0L69 92.6 60 98.19999999999999 51 92.6z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 87.0L60 92.6 51 92.6z" fill="#fffbe0"/><path d="M60 98.19999999999999L60 92.6 69 92.6z" fill="#d98c0c"/><path d="M39 89.4L45.6 94 39 98.6 32.4 94z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M39 89.4L39 94 32.4 94z" fill="#fffbe0"/><path d="M39 98.6L39 94 45.6 94z" fill="#d98c0c"/><path d="M81 89.4L87.6 94 81 98.6 74.4 94z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M81 89.4L81 94 74.4 94z" fill="#fffbe0"/><path d="M81 98.6L81 94 87.6 94z" fill="#d98c0c"/><path d="M23 93.6L27.4 97 23 100.4 18.6 97z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 93.6L23 97 18.6 97z" fill="#fffbe0"/><path d="M23 100.4L23 97 27.4 97z" fill="#d98c0c"/><path d="M97 93.6L101.4 97 97 100.4 92.6 97z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M97 93.6L97 97 92.6 97z" fill="#fffbe0"/><path d="M97 100.4L97 97 101.4 97z" fill="#d98c0c"/><circle cx="5" cy="31" r="7" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="2.9" cy="28.55" r="1.75" fill="#fff"/><path d="M-1.6499999999999995 32.4Q5 36.25 11.649999999999999 32.4" fill="none" stroke="#8a5205" stroke-width="1.5"/><circle cx="115" cy="31" r="7" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="112.9" cy="28.55" r="1.75" fill="#fff"/><path d="M108.35 32.4Q115 36.25 121.65 32.4" fill="none" stroke="#8a5205" stroke-width="1.5"/><circle cx="60" cy="12" r="9" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="57.3" cy="8.85" r="2.25" fill="#fff"/><path d="M51.45 13.8Q60 18.75 68.55 13.8" fill="none" stroke="#8a5205" stroke-width="1.5"/></symbol><symbol id="y-steak" viewBox="0 0 120 120" overflow="visible"><path d="M18 66C10 48 22 40 21 24 31 30 33 38 32 45 40 34 38 18 50 7 51 22 62 26 60 42 68 34 70 24 79 16 79 32 94 36 88 50 95 47 98 42 101 37 107 52 105 60 100 70z" fill="url(#yflame)" stroke="#a81f04" stroke-width="2"/><ellipse cx="60" cy="91" rx="55" ry="19" fill="url(#yau)" stroke="#5b3200" stroke-width="2"/><ellipse cx="60" cy="87" rx="50" ry="16" fill="url(#ylac)"/><path d="M17 63C15 46 36 38 58 39 84 39 104 46 104 60 104 72 88 72 80 78 66 88 22 88 17 74z" fill="url(#ymeat)" stroke="#3b1204" stroke-width="3" stroke-linejoin="round"/><path d="M24 76C34 70 40 80 52 75M44 82C56 76 60 72 72 74M70 80C78 72 88 72 95 67M22 70C30 67 34 70 40 67" fill="none" stroke="#ffe3da" stroke-width="2.4" stroke-linecap="round"/><path d="M17 60C15 45 36 37 58 38 84 38 104 45 104 57 103 66 88 64 79 69 64 77 22 76 17 60z" fill="url(#ycrust)" stroke="#3b1204" stroke-width="2.5"/><path d="M30 66L44 43M45 70L61 42M62 70L78 43M79 64L92 47" stroke="#3a1203" stroke-width="4" stroke-linecap="round"/><path d="M26 53C32 45 44 43 54 43" fill="none" stroke="#f0a868" stroke-width="3" stroke-linecap="round"/><path d="M52 46L68 43 75 52 59 56z" fill="#fff0a0" stroke="#d39a1c" stroke-width="1.5"/><path d="M59 56L75 52V57L59 61z" fill="#f3c640"/><path d="M52 46L59 56V61L52 51z" fill="#ffdf6b"/><path d="M24 11Q25.08 18.92 33 20Q25.08 21.08 24 29Q22.92 21.08 15 20Q22.92 18.92 24 11z" fill="#fff"/><path d="M98 23Q98.84 29.16 105 30Q98.84 30.84 98 37Q97.16 30.84 91 30Q97.16 29.16 98 23z" fill="#fff"/></symbol><symbol id="y-beer" viewBox="0 0 120 120" overflow="visible"><path d="M80 50H94C106 50 108 58 108 70 108 84 103 91 92 91H80" fill="none" stroke="#6d3a00" stroke-width="14"/><path d="M80 50H94C106 50 108 58 108 70 108 84 103 91 92 91H80" fill="none" stroke="url(#yglass)" stroke-width="8.5"/><path d="M20 38H84L81 108C81 111 78 113 75 113H29C26 113 23 111 23 108z" fill="url(#ybeer)" stroke="#6d3a00" stroke-width="3.5"/><path d="M35 48L36 104M52 48V104M69 48L68 104" stroke="#fff0a8" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M27 50L29 102" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/><path d="M14 42C8 30 18 20 28 23 30 11 46 8 53 15 62 6 78 11 78 22 90 20 96 32 89 42 88 48 82 48 80 45 79 58 70 58 69 47 60 53 50 50 46 46 40 53 28 52 26 46 20 50 14 48 14 42z" fill="url(#yfoam)" stroke="#8a6430" stroke-width="2.8" stroke-linejoin="round"/><path d="M27 32C31 26 38 27 40 31M52 25C58 20 66 22 68 28" fill="none" stroke="#f0d197" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="76" r="3" fill="#fff8cf"/><circle cx="60" cy="88" r="3.5" fill="#fff8cf"/><circle cx="60" cy="66" r="2.2" fill="#fff8cf"/><circle cx="44" cy="95" r="2.2" fill="#fff8cf"/><path d="M98 15Q99.08 22.92 107 24Q99.08 25.08 98 33Q96.92 25.08 89 24Q96.92 22.92 98 15z" fill="#fff"/></symbol><symbol id="y-melon" viewBox="0 0 120 120" overflow="visible"><circle cx="60" cy="68" r="43" fill="url(#ymelon)" stroke="#1f5414" stroke-width="3.5"/><path d="M60 25C40 38 34 58 38 82 40 96 48 106 58 111M60 25C82 38 88 60 82 84 79 97 72 106 62 111M60 25C58 50 62 84 60 111M19 58C38 66 80 48 101 58M18 74C40 64 78 82 102 72M28 95C44 86 74 100 92 95M30 38C44 46 74 36 90 38M26 46L38 60 24 82M94 46L82 62 97 82M48 40L60 52 74 40M42 74L52 88 44 104M78 74L68 90 78 102" fill="none" stroke="#f4ffd6" stroke-width="2.6" stroke-linecap="round"/><path d="M60 27V12M38 12C48 7 72 7 84 13" fill="none" stroke="#1f5414" stroke-width="10" stroke-linecap="round"/><path d="M60 27V12M38 12C48 7 72 7 84 13" fill="none" stroke="#7cc04a" stroke-width="5.5" stroke-linecap="round"/><path d="M14 92C30 112 90 112 106 92L112 104C92 122 28 122 8 104z" fill="url(#yau)" stroke="#6b3f00" stroke-width="2"/></symbol><symbol id="y-cake" viewBox="0 0 120 120" overflow="visible"><ellipse cx="60" cy="102" rx="54" ry="11" fill="url(#yau)" stroke="#6b3f00" stroke-width="2"/><path d="M10 56L104 44V94C104 97 102 99 99 99L14 101C11 101 10 99 10 97z" fill="url(#ysponge)" stroke="#8c3a4a" stroke-width="3" stroke-linejoin="round"/><path d="M10 72L104 66V79L10 86z" fill="#fff"/><ellipse cx="22" cy="79" rx="7" ry="5.5" fill="#f5283c"/><ellipse cx="22" cy="79" rx="3" ry="2.2" fill="#ffc4c4"/><ellipse cx="42" cy="77.5" rx="7" ry="5.5" fill="#f5283c"/><ellipse cx="42" cy="77.5" rx="3" ry="2.2" fill="#ffc4c4"/><ellipse cx="62" cy="76" rx="7" ry="5.5" fill="#f5283c"/><ellipse cx="62" cy="76" rx="3" ry="2.2" fill="#ffc4c4"/><ellipse cx="82" cy="74" rx="7" ry="5.5" fill="#f5283c"/><ellipse cx="82" cy="74" rx="3" ry="2.2" fill="#ffc4c4"/><ellipse cx="98" cy="73" rx="7" ry="5.5" fill="#f5283c"/><ellipse cx="98" cy="73" rx="3" ry="2.2" fill="#ffc4c4"/><path d="M8 56C20 40 70 24 104 32 110 36 108 48 104 50 100 60 92 58 89 53 84 64 75 62 72 55 66 66 56 64 54 58 48 69 38 66 36 60 30 71 20 69 19 62 14 68 7 64 8 56z" fill="url(#ycream)" stroke="#b06a78" stroke-width="2.8" stroke-linejoin="round"/><path d="M62 47C44 40 42 22 52 17 60 13 70 13 78 18 88 25 82 42 62 47z" fill="url(#yberry)" stroke="#6f0216" stroke-width="2.8"/><path d="M49 19L58 9 62 15 70 7 72 15 83 15 76 23 65 21 57 24z" fill="#3fc052" stroke="#17672a" stroke-width="2" stroke-linejoin="round"/><path d="M56 28V31M66 28V31M75 27V30M61 36V39M70 35V38" stroke="#ffe08a" stroke-width="2.2" stroke-linecap="round"/></symbol><symbol id="y-ticket" viewBox="0 0 120 120" overflow="visible"><g transform="rotate(-14 60 62)"><path d="M8 34H112V50A11 11 0 0 0 112 72V90H8V72A11 11 0 0 0 8 50z" fill="url(#yau)" stroke="#6b3f00" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 41H105V46A17 17 0 0 0 105 77V83H15V77A17 17 0 0 0 15 46z" fill="url(#ytick)"/><path d="M36 43V82" stroke="#ffe38a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M68 45L73.5 56 86 57.8 77 66.5 79 79 68 73 57 79 59 66.5 50 57.8 62.5 56z" fill="url(#yau)" stroke="#fff3b0" stroke-width="1.5" stroke-linejoin="round"/></g></symbol><symbol id="y-toro" viewBox="0 0 120 120" overflow="visible"><path d="M8 86H112L106 97H14z" fill="url(#ylac)" stroke="#e8b63c" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 97H38V107H24zM82 97H96V107H82z" fill="#15161c" stroke="#e8b63c" stroke-width="2"/><path d="M20 66C18 84 26 88 60 88 94 88 102 84 100 66z" fill="url(#yrice)" stroke="#8c90a3" stroke-width="2"/><ellipse cx="30" cy="80" rx="4.5" ry="2.6" transform="rotate(20 30 80)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="42" cy="83" rx="4.5" ry="2.6" transform="rotate(-15 42 83)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="54" cy="81" rx="4.5" ry="2.6" transform="rotate(25 54 81)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="67" cy="83" rx="4.5" ry="2.6" transform="rotate(-10 67 83)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="79" cy="81" rx="4.5" ry="2.6" transform="rotate(20 79 81)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="90" cy="79" rx="4.5" ry="2.6" transform="rotate(-25 90 79)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="36" cy="75" rx="4.5" ry="2.6" transform="rotate(-20 36 75)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="61" cy="76" rx="4.5" ry="2.6" transform="rotate(5 61 76)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><ellipse cx="84" cy="74" rx="4.5" ry="2.6" transform="rotate(10 84 74)" fill="#fff" stroke="#c3c7d6" stroke-width=".9"/><path d="M10 66C10 44 34 30 64 30 92 30 112 44 111 64 111 72 103 73 97 70 74 61 46 62 25 73 16 77 10 74 10 66z" fill="url(#ytoro)" stroke="#8e1f12" stroke-width="3" stroke-linejoin="round"/><path d="M27 67C24 56 30 45 38 38M43 62C40 50 46 40 54 33M60 60C58 48 63 39 71 32M77 61C76 50 80 42 87 37M93 65C93 56 96 50 101 47" fill="none" stroke="#fff0ea" stroke-width="4" stroke-linecap="round"/><path d="M20 55C26 44 40 37 56 35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><circle cx="66" cy="28" r="6" fill="#ffcf3a" stroke="#a86a06" stroke-width="1.5"/><path d="M60 24L56 14 65 20 70 10 73 21 82 18 74 28" fill="url(#yau)" stroke="#a86a06" stroke-width="1.2" stroke-linejoin="round"/><path d="M96 18Q97.2 26.8 106 28Q97.2 29.2 96 38Q94.8 29.2 86 28Q94.8 26.8 96 18z" fill="#fff"/><path d="M20 29Q20.84 35.16 27 36Q20.84 36.84 20 43Q19.16 36.84 13 36Q19.16 35.16 20 29z" fill="#fff"/></symbol><symbol id="y-crownw" viewBox="0 0 120 120" overflow="visible"><path transform="rotate(-180 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-162 60 62)" d="M80 56L116 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-144 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-126 60 62)" d="M80 56L116 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-108 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-90 60 62)" d="M80 56L116 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-72 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-54 60 62)" d="M80 56L116 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-36 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(-18 60 62)" d="M80 56L116 62 80 68z" fill="#ffcf4a" opacity=".75"/><path transform="rotate(0 60 62)" d="M80 56L128 62 80 68z" fill="#ffcf4a" opacity=".75"/><path d="M17 86L5 36C16 47 26 54 34 56 46 48 55 34 60 17 65 34 74 48 86 56 94 54 104 47 115 36L103 86z" fill="url(#yg2)" stroke="#5a3200" stroke-width="4" stroke-linejoin="round"/><path d="M17 86L5 36C16 47 26 54 34 56 46 48 55 34 60 17 65 34 74 48 86 56 94 54 104 47 115 36L103 86z" fill="none" stroke="#fff3b0" stroke-width="1.6" stroke-linejoin="round" transform="translate(6 6.5) scale(.9)" opacity="0"/><path d="M24 80L15 51C24 57 30 61 36 62 47 56 55 45 60 32 65 45 73 56 84 62 90 61 96 57 105 51L96 80C74 75 46 75 24 80z" fill="url(#yg1)" stroke="#a8690a" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 32C55 45 47 56 36 62 30 61 24 57 15 51L24 80C36 77.5 48 76.3 60 76.300z" fill="#fffbd6" opacity=".42"/><g clip-path="url(#yin)"><g transform="translate(0 -2.5)"><path d="M60 76C48 76 34 74 25 66" fill="none" stroke="#985405" stroke-width="1.8"/><path transform="translate(57 75) rotate(-168) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(55 74.5) rotate(-118) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(48 74) rotate(-172) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(46 73) rotate(-122) scale(0.9)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(38 72) rotate(-178) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(36 71) rotate(-125) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(29 69) rotate(-160) scale(0.7)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><g transform="translate(120 0) scale(-1 1)"><path d="M60 76C48 76 34 74 25 66" fill="none" stroke="#985405" stroke-width="1.8"/><path transform="translate(57 75) rotate(-168) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(55 74.5) rotate(-118) scale(0.8)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(48 74) rotate(-172) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(46 73) rotate(-122) scale(0.9)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(38 72) rotate(-178) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(36 71) rotate(-125) scale(0.85)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/><path transform="translate(29 69) rotate(-160) scale(0.7)" d="M0 0C3-4.5 9-5 13 0 9 5 3 4.5 0 0z" fill="url(#yg3)" stroke="#985405" stroke-width="1.5"/></g></g></g><path d="M60 44L66.5 54 60 64 53.5 54z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 44L60 54 53.5 54z" fill="#fffbe0"/><path d="M60 64L60 54 66.5 54z" fill="#d98c0c"/><path d="M12 84C40 76 80 76 108 84L106 111C80 103 40 103 14 111z" fill="url(#yg1)" stroke="#5a3200" stroke-width="3.4" stroke-linejoin="round"/><circle cx="17.0" cy="87.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="21.2" cy="86.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="25.5" cy="85.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="29.7" cy="84.7" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="34.0" cy="83.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="38.3" cy="83.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="42.6" cy="82.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="47.0" cy="82.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="51.3" cy="82.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="55.7" cy="82.0" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="60.0" cy="81.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="64.3" cy="82.0" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="68.7" cy="82.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="73.0" cy="82.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="77.4" cy="82.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="81.7" cy="83.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="86.0" cy="83.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="90.3" cy="84.7" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="94.5" cy="85.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="98.8" cy="86.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="103.0" cy="87.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="18.0" cy="106.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="22.1" cy="105.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="26.3" cy="104.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="30.4" cy="104.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="34.6" cy="103.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="38.8" cy="102.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="43.0" cy="102.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="47.3" cy="101.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="51.5" cy="101.6" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="55.8" cy="101.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="60.0" cy="101.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="64.2" cy="101.5" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="68.5" cy="101.6" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="72.7" cy="101.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="77.0" cy="102.3" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="81.2" cy="102.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="85.4" cy="103.4" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="89.6" cy="104.1" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="93.7" cy="104.9" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="97.9" cy="105.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><circle cx="102.0" cy="106.8" r="2" fill="url(#ygb)" stroke="#8a5205" stroke-width=".9"/><path d="M60 87.0L69 92.6 60 98.19999999999999 51 92.6z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 87.0L60 92.6 51 92.6z" fill="#fffbe0"/><path d="M60 98.19999999999999L60 92.6 69 92.6z" fill="#d98c0c"/><path d="M39 89.4L45.6 94 39 98.6 32.4 94z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M39 89.4L39 94 32.4 94z" fill="#fffbe0"/><path d="M39 98.6L39 94 45.6 94z" fill="#d98c0c"/><path d="M81 89.4L87.6 94 81 98.6 74.4 94z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M81 89.4L81 94 74.4 94z" fill="#fffbe0"/><path d="M81 98.6L81 94 87.6 94z" fill="#d98c0c"/><path d="M23 93.6L27.4 97 23 100.4 18.6 97z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 93.6L23 97 18.6 97z" fill="#fffbe0"/><path d="M23 100.4L23 97 27.4 97z" fill="#d98c0c"/><path d="M97 93.6L101.4 97 97 100.4 92.6 97z" fill="#ffc42e" stroke="#7a4600" stroke-width="1.8" stroke-linejoin="round"/><path d="M97 93.6L97 97 92.6 97z" fill="#fffbe0"/><path d="M97 100.4L97 97 101.4 97z" fill="#d98c0c"/><circle cx="5" cy="31" r="7" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="2.9" cy="28.55" r="1.75" fill="#fff"/><path d="M-1.6499999999999995 32.4Q5 36.25 11.649999999999999 32.4" fill="none" stroke="#8a5205" stroke-width="1.5"/><circle cx="115" cy="31" r="7" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="112.9" cy="28.55" r="1.75" fill="#fff"/><path d="M108.35 32.4Q115 36.25 121.65 32.4" fill="none" stroke="#8a5205" stroke-width="1.5"/><circle cx="60" cy="12" r="9" fill="url(#ygb)" stroke="#5a3200" stroke-width="2.6"/><circle cx="57.3" cy="8.85" r="2.25" fill="#fff"/><path d="M51.45 13.8Q60 18.75 68.55 13.8" fill="none" stroke="#8a5205" stroke-width="1.5"/></symbol></defs></svg>`;
+const symb=k=>`<svg class="sy" viewBox="0 0 120 120"><use href="#y-${k}"/></svg>`;
 let slot=null;
-function slotHtml(){ return `<div class="slotbox"><div class="reels">${[0,1,2].map(()=>`<div class="reel"><div class="strip">${[...STRIP,...STRIP,...STRIP].map(s=>`<div>${s}</div>`).join('')}</div></div>`).join('')}<div class="payline"></div></div>
-  <div class="slotmsg" id="slotmsg">📗 2倍　⭐ 3倍　👑 5倍</div></div>`; }
+function slotHtml(){ return `<div class="slotbox">${symDefs()}<div class="stop"><i></i>ごほうび<i></i></div><div class="sfr"><div class="reels">${REELS.map(R=>`<div class="reel"><div class="strip">${[...R,...R,...R].map(k=>`<div>${symb(k)}</div>`).join('')}</div></div>`).join('')}<div class="payline"></div></div></div>
+  <div class="slotmsg" id="slotmsg">そろえるとポイントが増えます</div>
+  <div class="paytb">${['crown','steak','toro','beer','melon','cake','ticket'].map(k=>`<span>${symb(k)}${OUT[k]}倍</span>`).join('')}<span class="ln">ななめ・上下<b>${OUT.line}倍</b></span></div></div>`; }
+function slotStart(p,skip){ slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null]}; slotDraw();
+  setDock(`<div class="drow"><button class="big gold" id="slotbtn" onpointerdown="slotPress()" style="min-height:84px;font-size:22px">スロットを回す</button></div><div class="drow" id="slotskip">${slim(skip,'goHome()')}</div>`); }
+function slotWin(r){ // そろった絵だけを明るく残し、線で結ぶ。王冠は後ろに光の筋が広がる
+  if(r.i<0) return; const box=document.querySelector('.slotbox'), L=LINES[r.i], m=OUT[r.k]; box.classList.add('win'); box.classList.toggle('big5',r.k==='crown');
+  document.querySelectorAll('.reel .strip').forEach((e,i)=>{ const c=e.children[slot.target[i]%8+8+L[i]]; c.classList.add('hit'); if(r.k==='crown') c.innerHTML=symb('crownw'); });
+  if(r.i) document.querySelector('.reels').insertAdjacentHTML('beforeend',`<svg class="wl" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M50 ${150+L[0]*100}L250 ${150+L[2]*100}"/></svg>`);
+  const n=m>=5?32:m>=3?18:m>=2?10:0; if(n) box.insertAdjacentHTML('beforeend',`<div class="coins" aria-hidden="true">${[...Array(n)].map((_,i)=>`<i style="left:${(i*37+11)%100}%;animation-delay:${(i%9)*90}ms;animation-duration:${1100+(i*53)%700}ms"></i>`).join('')}</div>`); }
+function slotText(r,pt){ const e=$('#slotmsg'); e.className='slotmsg '+(r.k==='none'?'':'win'); e.textContent=`${r.i>0?LNAME[r.i]:''}${OUT[r.k]}倍${r.k==='none'?'':'！'} ${pt.toLocaleString()}pt獲得`; }
 function nextLabel(){ if(lastStart.type!=='due') return ''; const st=nextStep(); return `<br><small class="nx">${st.type==='done'?'今日の分は終わりました':escHtml(st.label)}</small>`; }
-function resultDock(){ setDock(`<div class="drow">${sq('books','学習へ','goHome()')}${big(`${lastStart.type==='due'?'次へ進む':result.clear?'もう1ゲーム':'もう一度挑戦'}${nextLabel()}`,'playAgain()','','again')}${sq('chart','講評','settlePending();openMy(currentSubjectId)')}</div>`); }
+function resultDock(){ const w=qSlots().length; setDock(`${w?`<div class="drow"><button class="big gold" onclick="goQSlot()"><span>ごほうびスロットを回す（${w}回）</span></button></div>`:''}<div class="drow">${sq('books','学習へ','goHome()')}${big(`${lastStart.type==='due'?'次へ進む':result.clear?'もう1ゲーム':'もう一度挑戦'}${nextLabel()}`,'playAgain()','','again')}${sq('chart','講評','settlePending();openMy(currentSubjectId)')}</div>`); }
 function slotInit(){ const p=GS.get('pendingSlot',null);
-  if(!p){ if(result.mult!==null){ if(slot)slotDraw(); slotDone(true); } return; }
-  slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null]}; slotDraw();
-  setDock('<div class="drow"><button class="big gold" id="slotbtn" onpointerdown="slotPress()" style="min-height:84px;font-size:22px">スロットを回す</button></div><div class="drow" id="slotskip">'+slim('回さずに終わる','goHome()')+'</div>'); }
+  if(!p){ if(result.mult!==null){ if(slot){ slotDraw(); slotWin(judge(slot.target)); } slotDone(true); } return; }
+  slotStart(p,'回さずに終わる'); }
 function slotDraw(){ document.querySelectorAll('.reel .strip').forEach((e,i)=>{ e.style.transform=`translateY(${-((slot.pos[i]%8)+8-1)*CELL}px)`; }); }
 function slotLoop(t){
-  if(!slot||view!=='sessionend'||!$('#slotbtn')) return;
+  if(!slot||!['sessionend','qslot'].includes(view)||!$('#slotbtn')) return;
   const dt=Math.min(50,t-(slot.last||t)); slot.last=t; let moving=false;
   for(let i=0;i<3;i++){ const tg=slot.target[i];
     if(tg===null){ slot.pos[i]+=dt/STEP; moving=true; }
@@ -1482,28 +1553,28 @@ function slotLoop(t){
   slotDraw();
   if(moving) requestAnimationFrame(slotLoop); else slotDone();
 }
-function slotStopAt(i){ // 押した瞬間の絵柄。抽選が当たりなら、当たりの絵柄まで滑らせて補正する
+function slotStopAt(i){ // 押した瞬間の絵柄から順に、抽選の結果になれる止め位置を探す。中央の2つが生ビールなら、抽選が外れでも3つ目を押せた時は2倍
   let n=Math.round(slot.pos[i]); if(n<slot.pos[i]-0.3) n++;
-  const at=k=>STRIP[k%8], m=slot.p.mult;
-  if(m>1){ while(at(n)!==SYM[m]) n++; }
-  else if(i===2){ const a=at(slot.target[0]), b=at(slot.target[1]); while(a===b&&a!=='📗'&&at(n)===a) n++; }
-  return n;
-}
+  const k=outOf(slot.p), t=slot.target.slice(0,i), can=l=>{ if(l.length===3) return judge(l).k===k; for(let x=0;x<8;x++) if(can([...l,x])) return true; return false; };
+  if(OUT[k]>=1.5){ while(symAt(i,n)!==k) n++; return n; }
+  if(i===2&&judge([...t,n]).k==='beer') return n;
+  for(let d=0;d<8;d++) if(can([...t,n+d])) return n+d; return n; }
 function slotPress(){
   if(!slot)return; const btn=$('#slotbtn');
-  if(slot.state==='idle'){ slot.state='spin'; $('#slotskip').remove(); btn.textContent='左を止める'; $('#slotmsg').textContent='📗を狙って止めてください'; requestAnimationFrame(slotLoop); return; }
+  if(slot.state==='idle'){ slot.state='spin'; $('#slotskip').remove(); btn.textContent='左を止める'; $('#slotmsg').textContent='生ビールを狙って止めてください'; requestAnimationFrame(slotLoop); return; }
   if(slot.stopped>2)return;
   slot.target[slot.stopped]=slotStopAt(slot.stopped); slot.stopped++;
   if(slot.stopped<3) btn.textContent=['','中を止める','右を止める'][slot.stopped]; else btn.disabled=true;
 }
 function slotDone(again){
+  const r=judge(slot.target);
+  if(slot.p.quest&&!again){ const l=qSlots(); if(!l.length||slot.state==='done')return; slot.state='done';
+    const pt=ptOf(Q_BASE,r.k); GS.set('qslots',l.slice(1)); addPoints(pt); slotWin(r); slotText(r,pt);
+    setDock(`<div class="drow">${l.length>1?big(`もう1回 回す（残り${l.length-1}回）`,'renderQSlot()','gold'):big('学習へ','goHome()','','books')}</div>`); checkAch(); setTimeout(showEvents,1300); return; }
   if(!again){ if(!GS.get('pendingSlot',null))return;
-    const s=slot.target.map(n=>STRIP[n%8]); let m=slot.p.mult; if(m===1&&s.every(x=>x==='📗')) m=2; // 目押し成功
-    GS.set('pendingSlot',null); if(m>1) addPoints(slot.p.base*(m-1));
-    result.mult=m; result.gain=slot.p.base*m;
+    GS.set('pendingSlot',null); result.mult=OUT[r.k]; result.gain=ptOf(slot.p.base,r.k); if(result.gain>slot.p.base) addPoints(result.gain-slot.p.base); slotWin(r);
     checkAch(); setTimeout(showEvents,1300); }
-  resultDock(); $('#gain').textContent=result.gain+'pt';
-  const e=$('#slotmsg'); e.className='slotmsg '+(result.mult>1?'win':''); e.textContent=result.mult>1?`${result.mult}倍！ ${result.gain}pt獲得`:`1倍 ${result.gain}pt獲得`;
+  resultDock(); $('#gain').textContent=result.gain+'pt'; slotText(r,result.gain);
 }
 
 // ---- リワード券・バッジ画面 ----
@@ -1601,16 +1672,16 @@ function subjData(s){
   const komas=komasOf(s.id), log=sget(s.id,'gameLog',[]), rk=sget(s.id,'ranks',{}), bl=sget(s.id,'blanks',{}), ur=sget(s.id,'userRanges',{}), st=sget(s.id,'stats',{}), set=effSet(sget(s.id,'settings',{}));
   const now=Date.now(), last=log.length?log[log.length-1].at:null, r10=log.slice(-10), p10=log.slice(-20,-10); let due=0,fresh=0,weak=[];
   const on=impSel(set,komas); const topics=komas.map(k=>{ const g=log.filter(x=>x.koma&&x.koma[k.id]), r=rk[k.id]||{t:0,s:0};
-    k.items.forEach(it=>{ const pr=plainAndRanges(it.text), pt=buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur), z=on.includes(impOf(k,set))?itemState({blanks:pt.filter(p=>p.bid)},id=>bl[id],now):''; if(z==='due')due++; if(z==='new')fresh++;
+    k.items.forEach(it=>{ const pr=plainAndRanges(it.text), pt=buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur), z=on.includes(impOf(k,set))?itemState({blanks:pt.filter(p=>p.bid)},id=>bl[id]):''; if(z==='due')due++; if(z==='new')fresh++;
       pt.forEach(p=>{ const b=p.bid&&bl[p.bid]; if(b&&b.reps>=2&&b.ok/b.reps<=.6) weak.push({w:p.v,q:it.q,ok:b.ok,n:b.reps}); }); });
     return {name:k.name,r,val:rankVal(r),n:g.length,holes:g.slice(-10).reduce((n,x)=>n+x.koma[k.id].total,0),rate:rateOf(g.slice(-10).map(x=>x.koma[k.id])),last:g.length?g[g.length-1].at:null}; });
   weak.sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n);
-  return {s,topics,log,n:log.length,last,gap:last?daysAgo(keyOf(new Date(last))):null,streak:curStreak(st),val:topics.length?topics.reduce((n,t)=>n+t.val,0)/topics.length:0,
+  return {s,topics,log,n:log.length,last,gap:last?daysAgo(keyOf(dOf(last))):null,streak:curStreak(st),val:topics.length?topics.reduce((n,t)=>n+t.val,0)/topics.length:0,
     rate:rateOf(r10),all:rateOf(log),prev:p10.length>=3?rateOf(p10):null,sec:secOf(r10),psec:p10.length>=3?secOf(p10):null,need:set.clearRate||autoClearRate(),due,fresh,weak,speed:sget(s.id,'speed',{}),
     time:Object.values(studyLog).reduce((n,d)=>n+(d[s.id]?toMin(d[s.id].s):0),0)};
 }
 function mySubjects(){ const l=subjects.map(subjData).filter(d=>d.topics.length), real=l.filter(d=>d.s.id!=='sample'); return real.length?real:l; } // お試しは平均に含めない
-function allStreak(ds){ const days=new Set(ds.flatMap(d=>d.log.map(g=>keyOf(new Date(g.at))))), l=lastDays(400); let i=days.has(l[0])?0:1, n=0; while(i<l.length&&days.has(l[i])){n++;i++;} return n; }
+function allStreak(ds){ const days=new Set(ds.flatMap(d=>d.log.map(g=>keyOf(dOf(g.at))))), l=lastDays(400); let i=days.has(l[0])?0:1, n=0; while(i<l.length&&days.has(l[i])){n++;i++;} return n; }
 const P=x=>Math.round(x), F1=x=>x.toFixed(1);
 // 講評：記録の数字だけを根拠に、良い点・伸びしろ・次の一手を選ぶ
 function reviewSubject(d){
@@ -1650,7 +1721,7 @@ function reviewAll(ds){
   return {good:good.slice(0,2),grow:grow.slice(0,2),next:t.due?`今日は「${t.s.title}」を1ゲーム遊びましょう。復習待ちが${t.due}問あります。`:'復習待ちはありません。伸びしろの大きい科目を1ゲーム遊びましょう。'};
 }
 function reviewHtml(r){ const row=(c,l,a)=>a.length?`<div class="rv ${c}"><b>${l}</b>${a.map(x=>`<p>${escHtml(x)}</p>`).join('')}</div>`:''; return `<div class="seg-lbl">講評</div><div class="sumbox" style="margin-top:6px">${row('g','良い点',r.good)}${row('w','伸びしろ',r.grow)}${row('n','次の一手',[r.next])}</div>`; }
-function lastText(d){ if(!d.last)return 'まだ'; const t=new Date(d.last); return `<span class="${d.gap>=3?'late':''}">${t.getMonth()+1}/${t.getDate()}（${d.gap?d.gap+'日前':'今日'}）</span>`; }
+function lastText(d){ if(!d.last)return 'まだ'; const t=dOf(d.last); return `<span class="${d.gap>=3?'late':''}">${t.getMonth()+1}/${t.getDate()}（${d.gap?d.gap+'日前':'今日'}）</span>`; }
 const pct=x=>x===null?'—':P(x)+'%', secT=x=>x===null?'—':F1(x)+'秒';
 function row(k,v){ return `<div class="sumrow"><span class="k">${k}</span><span class="v">${v}</span></div>`; }
 function myHero(r,label,rate,streak,sec,c){ return `<div class="hero" style="${heroBg(c)}"><div class="rkhero au">${INSIG.auraMedal(r.t,r.s,168)}<div><small>${label}</small><div class="nm" style="color:${TIERS[r.t].c}">${rankName(r)}</div></div></div>
