@@ -159,6 +159,8 @@
   .reel{flex:1;height:216px;overflow:hidden;position:relative;border-radius:8px;background:radial-gradient(120% 60% at 50% 50%,#7a0a21,#320511 70%,#180008);}
   .reel .strip{will-change:transform;}.reel .strip div{height:72px;display:flex;align-items:center;justify-content:center;transition:opacity .3s;}.reel .sy{width:64px;height:64px;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(255,226,150,.85));}
   .payline{position:absolute;left:1px;right:1px;top:75px;height:74px;border:2px solid rgba(255,200,80,.55);border-radius:10px;pointer-events:none;}
+  .scv{position:absolute;inset:0;width:100%;height:100%;}.kp{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-top:4px;}
+  .evrow span{word-break:keep-all;}
   .slotmsg{min-height:30px;}.slotmsg.win{font-size:21px;}
   .paytb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px;}.paytb span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;color:#ffe7ad;background:#3a0713;border-radius:10px;min-height:40px;white-space:nowrap;}.paytb .sy{width:28px;height:28px;flex:none;}.paytb .ln{flex-direction:column;gap:0;font-size:11px;line-height:1.35;}@media(max-width:350px){.paytb span{font-size:12px;gap:2px;}.paytb .sy{width:24px;height:24px;}.paytb .ln{font-size:10px;}}.paytb .ln b{font-size:13px;}
   .slotbox.win .strip div:not(.hit){opacity:.38;}.slotbox.win .payline{border-color:rgba(255,200,80,.2);}.slotbox.win .hit .sy{animation:hit .5s ease-in-out 4;}.slotbox.win .hit{background:radial-gradient(closest-side,rgba(255,176,40,.5),rgba(255,138,30,.18) 65%,transparent);}
@@ -286,12 +288,12 @@
   .bgrid{grid-template-columns:repeat(3,minmax(0,1fr));}.bd img{display:block;margin:0 auto 6px;max-width:100%;height:auto;}.ladder div{opacity:.75;min-width:0;}.bd:not(.on)>img{opacity:.72;}.mhd{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 0;font-size:16px;}.mhd span{font-size:13px;color:var(--sub);}.ladder img{display:block;margin:0 auto 4px;max-width:100%;height:auto;}.ladder .on{opacity:1;}
   #ev{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#1d2536,#080a0f 75%);display:flex;flex-direction:column;overflow:hidden;animation:fadein .25s;}
   .evin{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(env(safe-area-inset-top) + 16px) 12px 0;text-align:center;position:relative;}.evt{font-size:32px;font-weight:800;letter-spacing:.06em;}.evc{font-size:18px;font-weight:700;margin-top:6px;}
-  .evrow{display:flex;align-items:center;justify-content:center;gap:4px;margin:44px 0 30px;}.evrow svg{display:block;position:relative;}.evrow span{display:block;font-weight:800;margin-top:12px;position:relative;}.evo{opacity:.72;}.evo span{font-size:14px;}.evn span{font-size:21px;}.evn{position:relative;animation:pop .6s .25s cubic-bezier(.2,1.6,.4,1) backwards;}.eva{font-size:34px;font-weight:800;}
+  .evrow{display:flex;align-items:center;justify-content:center;gap:4px;margin:36px 0 24px;}.evrow svg{display:block;position:relative;}.evrow span{display:block;font-weight:800;margin-top:12px;position:relative;}.evo{opacity:.72;}.evo span{font-size:14px;}.evn span{font-size:21px;}.evn{position:relative;animation:pop .6s .25s cubic-bezier(.2,1.6,.4,1) backwards;}.eva{font-size:34px;font-weight:800;}
   .evrow:not(.wide) .evo span,.evrow:not(.wide) .evn span{padding-right:20%;}.evrow.wide{gap:0;}
   .burst{position:absolute;left:50%;top:44%;width:380px;height:380px;margin:-190px;border-radius:50%;background:repeating-conic-gradient(var(--c) 0 7deg,transparent 7deg 20deg);opacity:.34;-webkit-mask:radial-gradient(closest-side,#000 12%,transparent 96%);mask:radial-gradient(closest-side,#000 12%,transparent 96%);animation:turn 40s linear infinite;}.evrow:not(.wide) .burst{left:39%;}
-  .evm{font-size:15px;line-height:1.7;margin:0;position:relative;}.evb{padding:14px 14px calc(env(safe-area-inset-bottom) + 18px);display:flex;position:relative;max-width:560px;width:100%;margin:0 auto;}
+  .evw{width:100%;max-width:360px;margin:0;padding:14px 18px;box-sizing:border-box;position:relative;text-align:left;background:rgba(16,20,30,.82);border:1px solid var(--line);border-radius:18px;}.evw dt,.hw dt{font-size:13px;font-weight:700;color:var(--sub);}.evw dd,.hw dd{margin:2px 0 10px;font-size:16px;font-weight:700;line-height:1.5;}.evw dd:last-child,.hw dd:last-child{margin-bottom:0;}.evw small{display:block;font-size:13px;font-weight:500;color:var(--sub);}.hw{margin:0 0 16px;padding:12px 16px;text-align:left;background:var(--bg);border-radius:16px;}.hw .hint{font-size:13px;font-weight:500;margin:0;}.hw small{display:block;font-size:13px;font-weight:500;color:var(--sub);}.evb{padding:14px 14px calc(env(safe-area-inset-bottom) + 18px);display:flex;position:relative;max-width:560px;width:100%;margin:0 auto;}
   @keyframes turn{to{transform:rotate(360deg);}}@keyframes pop{from{transform:scale(.3);opacity:0;}}@keyframes fadein{from{opacity:0;}}
-  @media(max-width:350px){.evrow{zoom:.84;}}@media(prefers-reduced-motion:reduce){.burst,.evn,#ev{animation:none;}}
+  @media(max-width:350px){.evrow{zoom:.84;}}@media(max-height:760px){.evrow{zoom:.8;margin:22px 0 18px;}.evt{font-size:27px;}.evc{font-size:16px;margin-top:2px;}.evw{padding:11px 16px;}.evw dd{margin-bottom:6px;font-size:15px;}.mhm{margin:8px 0;zoom:.8;}}@media(max-height:620px){.evrow{zoom:.62;}.mhb{padding:14px 16px;}.hw{margin-bottom:10px;padding:10px 14px;}.hw dd{margin-bottom:6px;}#mh{padding:10px 16px;}}.evin{min-height:0;overflow-y:auto;justify-content:safe center;}.evb{flex:none;}.mhb{max-height:100%;overflow-y:auto;box-sizing:border-box;}@media(prefers-reduced-motion:reduce){.burst,.evn,#ev{animation:none;}}
 </style>
 </head>
 <body>
@@ -435,21 +437,18 @@ common={...common,...cOf(common)}; // 後から増えた項目は、初期値で
 function effSet(o){ o=o||{}; return o.own?{...o,...cOf(o)}:{...o,...cOf(common)}; }
 let settings=effSet(LS.get('settings',{}));
 rebuildAllItems(); // 全状態の宣言後に項目を構築
-// 選択した穴が「上に前文1行分」見える位置に来るよう自動スクロール
+// 穴が「上に前文1行分」見える高さ（画面の約1/3）に来るよう自動スクロール。端末の設定や機種で動きが変わらないよう、自前で少しずつ動かす
+let glideId=0;
+function glideTo(y){ cancelAnimationFrame(glideId); const a=window.scrollY, b=Math.max(0,Math.min(y,document.documentElement.scrollHeight-window.innerHeight)); if(Math.abs(b-a)<8) return; let t0=0;
+  const f=t=>{ t0=t0||t; const q=Math.min(1,(t-t0)/320); window.scrollTo(0,a+(b-a)*(1-Math.pow(1-q,3))); if(q<1) glideId=requestAnimationFrame(f); }; glideId=requestAnimationFrame(f); }
+['touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>cancelAnimationFrame(glideId),{passive:true,capture:true})); // 指で動かしたら、そちらを優先
 function scrollToBlank(bid){
   if(!settings.autoScroll)return;
-  requestAnimationFrame(()=>{ setTimeout(()=>{
-    const target = bid? document.querySelector(`.blank[data-bid="${bid}"]`)
-                      : document.querySelector('.eblank.editing');
-    if(!target)return;
-    const rect=target.getBoundingClientRect();
-    const lineH=(parseFloat(getComputedStyle(target).fontSize)||16)*2.1;
-    // 穴の上に前文1行分が見えるよう、画面の約1/3の高さに穴を置く
-    const want=window.innerHeight*0.33;
-    const dy=rect.top - want - lineH;
-    if(Math.abs(dy)>8) window.scrollBy({top:dy,behavior:'smooth'});
-  },40); });
+  setTimeout(()=>{ const e=bid?document.querySelector(`.body [data-bid="${bid}"]`):document.querySelector('.eblank.editing'); if(!e)return;
+    const vh=(window.visualViewport||{}).height||window.innerHeight; glideTo(window.scrollY+e.getBoundingClientRect().top-vh*0.33-(parseFloat(getComputedStyle(e).fontSize)||16)*2.1); },40);
 }
+function scrollToNext(bid){ const l=curCard().blanks.map(b=>b.bid), i=l.indexOf(bid), n=[...l.slice(i+1),...l.slice(0,i)].find(b=>curBlankStatus[b]==='hidden'); if(n) scrollToBlank(n); } // 答えた後は、次の空欄へ
+document.addEventListener('focusin',e=>{ if(!e.target.matches||!e.target.matches('input.typing'))return; setTimeout(()=>{ if(document.activeElement!==e.target)return; const r=e.target.getBoundingClientRect(), vh=(window.visualViewport||{}).height||window.innerHeight; if(r.top<70||r.bottom>vh*0.6) scrollToBlank(e.target.dataset.bid); },350); }); // キーボードが出きってから合わせる
 // mode: 'auto' | 'manual'
 
 const RANK_ORDER=['b','a','c'];
@@ -999,7 +998,7 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.8</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 5.0</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'穴')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1024,7 +1023,8 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <p class="hint" style="margin:8px 0 0">続けて正解すると 1日→3日→約1週間→約2週間と延び、間違えると翌日に戻ります。「自動」は、あなたの忘れる速さに合わせて伸び縮みさせ、目標日に目標の精度を保てる時期に復習が来るようにします。</p>
     ${segC('確認モード',[['あり',S.confirm!==false,"setC('confirm',true)"],['なし',S.confirm===false,"setC('confirm',false)"]])}
     <p class="hint" style="margin:8px 0 0">「あり」は、1ゲームを最後まで解いた後に、まちがえた問題だけを文章ごと見直します。「なし」は、すぐに結果の画面へ進みます。</p>
-    ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}`; }
+    ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}
+    <p class="hint" style="margin:8px 0 0">答えた後、次の空欄が見やすい高さに来るように画面を動かします。1画面に収まる短い問題では動きません。</p>`; }
 function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'穴':'穴数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}穴まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点'),'確認モードは'+(S.confirm===false?'なし':'あり')].join(' ・ '); }
 function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs" role="group" aria-label="設定する対象">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${scope===id?'on':''}" aria-pressed="${scope===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
 function renderSettings(){ drawSettings(); wheels(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
@@ -1298,7 +1298,7 @@ function judgeBlank(bid,ok){
   const el=document.querySelector(`.blank[data-bid="${bid}"]`);
   if(el){ el.style.borderColor=ok?'var(--good)':'var(--bad)'; el.style.color=ok?'var(--good)':'var(--bad)';
     if(!ok){const m=document.createElement('span');m.textContent=' ×';m.style.fontSize='11px';el.appendChild(m);} }
-  renderJudgeRow(); updateControls();
+  renderJudgeRow(); updateControls(); scrollToNext(bid);
 }
 function allJudged(){
   const it=curCard();
@@ -1572,20 +1572,24 @@ function achBadge(k,l,size){ const r=achRank(l); return l?INSIG.badge(k,r.t-1,r.
 function updateBestStreak(){ const all=subjects.map(s=>({s})), n=Math.max(stats.streak||0,allStreak(all)); if(n>(wallet.bestStreak||0)){ wallet.bestStreak=n; saveWallet(); } }
 function checkAch(){ // 新しく届いた段階を昇格イベントに積む（初回は今の段階を記録するだけ）
   updateBestStreak(); const now={}; Object.keys(ACH).forEach(k=>now[k]=achLevel(k));
-  if(ach) Object.keys(ACH).forEach(k=>{ const a=ach[k]||0,b=now[k]; if(b>a) evQ.push({cat:ACH[k].n,wide:true,from:achRank(a),to:achRank(b),old:achBadge(k,a,120),neu:achBadge(k,b,210),msg:`${achText(k,b-1)}に届きました。`}); else now[k]=a; });
+  if(ach) Object.keys(ACH).forEach(k=>{ const a=ach[k]||0,b=now[k]; if(b>a) evQ.push({cat:ACH[k].n,wide:true,from:achRank(a),to:achRank(b),old:achBadge(k,a,120),neu:achBadge(k,b,210),why:[`${ACH[k].n} ${achText(k,b-1)}以上`,`${k==='s'?'加点':''}${ACH[k].v().toLocaleString()}${ACH[k].u}`]}); else now[k]=a; });
   ach=now; GS.set('ach',ach); }
 // 平均ランク（論点が2つ以上の科目と、2科目以上の全体）
 function avgVals(){ const ds=mySubjects(), o={}; ds.forEach(d=>{ if(d.topics.length>1) o[d.s.id]={n:`${d.s.title}の平均`,v:d.val}; }); if(ds.length>1) o['*']={n:'全科目の平均',v:mean(ds.map(d=>d.val))}; return o; }
-function pushRankEvents(moves,before,after){
-  moves.forEach(m=>{ if(rankVal(m.after)>rankVal(m.before)) evQ.push({cat:m.name,from:m.before,to:m.after,old:INSIG.rankMedal(m.before.t,m.before.s,104),neu:INSIG.rankMedal(m.after.t,m.after.s,172),msg:m.after.t>m.before.t?`${TIERS[m.after.t].r}%の基準に届きました。`:'基準をまた達成しました。'}); });
-  Object.keys(after).forEach(k=>{ if(!before[k])return; const a=valRank(before[k].v), b=valRank(after[k].v); if(rankVal(b)>rankVal(a)) evQ.push({cat:after[k].n,from:a,to:b,old:INSIG.rankMedal(a.t,a.s,104),neu:INSIG.rankMedal(b.t,b.s,172),msg:'論点ごとの積み重ねが、平均を押し上げました。'}); }); }
+// 判定に使った正答率と、越えた基準を言葉にする。同じランクの中では同じ基準を続けて越えるとクラスが上がる
+const nb=t=>`<span style="white-space:nowrap">${t}</span>`;
+function rankWhy(m){ const a=m.acc, n=TIERS[m.after.t], up=m.after.t>m.before.t, all=n.r===100;
+  return [`${a.total}穴の判定で、正答率${n.r}%${all?'':'以上'}<br><small>${tierName(m.after.t)}の基準${up?m.after.s>1?`を${m.after.s}回以上続けて達成したので、クラス${m.after.s}から始まります`:'':`をもう一度達成したので、クラスが1つ上がりました`}</small>`,`${a.total}穴のうち${a.ok}穴正解（${Math.floor(a.ok/a.total*100)}%）`]; }
+function pushRankEvents(moves,before,after){ const ups=moves.filter(m=>rankVal(m.after)>rankVal(m.before));
+  moves.forEach(m=>{ if(rankVal(m.after)>rankVal(m.before)) evQ.push({cat:m.name,from:m.before,to:m.after,old:INSIG.rankMedal(m.before.t,m.before.s,104),neu:INSIG.rankMedal(m.after.t,m.after.s,172),why:rankWhy(m)}); });
+  Object.keys(after).forEach(k=>{ if(!before[k])return; const a=valRank(before[k].v), b=valRank(after[k].v); if(rankVal(b)>rankVal(a)) evQ.push({cat:after[k].n,from:a,to:b,old:INSIG.rankMedal(a.t,a.s,104),neu:INSIG.rankMedal(b.t,b.s,172),why:[`${k==='*'?'全科目':'全論点'}のランクの平均が、${nb(rankName(b))}以上`,ups.length?ups.map(m=>`「${escHtml(m.name)}」が${nb(rankName(m.after))}に${m.after.t>m.before.t?'昇格':'昇級'}`).join('、')+'し、平均が届きました':'平均が届きました']}); }); }
 // ---- 昇格イベント：（旧ランク）→（新ランク） ----
 let evN=0, evOpen=0;
 function showEvents(){ if($('#ev')||!evQ.length||view==='confirm')return; evN=0; const d=document.createElement('div'); d.id='ev'; document.body.appendChild(d); drawEvent(); }
 function drawEvent(){ const e=evQ[evN], up=e.to.t>e.from.t, c=TIERS[e.to.t].c, more=evN<evQ.length-1; evOpen=Date.now();
   $('#ev').innerHTML=`<div class="evin"><div class="evt" style="color:${c}">${up?'ランク昇格':'昇級'}</div><div class="evc">${escHtml(e.cat)}</div>
     <div class="evrow ${e.wide?'wide':''}"><div class="evo">${e.old}<span>${e.from.t?rankName(e.from):e.wide?'未獲得':'ノーランク'}</span></div><div class="eva" style="color:${c}">→</div><div class="evn"><div class="burst" style="--c:${c}"></div>${e.neu}<span style="color:${c}">${rankName(e.to)}</span></div></div>
-    <p class="evm">${escHtml(e.msg)}</p></div><div class="evb">${big(more?`次を見る（${evN+1}/${evQ.length}）`:'閉じる','nextEvent()',up?'gold':'',more?'right':'check')}</div>`; }
+    <dl class="evw"><dt>クリアした基準</dt><dd>${e.why[0]}</dd><dt>結果</dt><dd>${e.why[1]}</dd></dl></div><div class="evb">${big(more?`次を見る（${evN+1}/${evQ.length}）`:'閉じる','nextEvent()',up?'gold':'',more?'right':'check')}</div>`; }
 function nextEvent(){ if(Date.now()-evOpen<500)return; if(++evN<evQ.length) return drawEvent(); evQ=[]; $('#ev').remove(); clockReset(); touchedAt=Date.now(); }
 
 // ---- 声掛け（実際の行動だけを根拠にする）と格言 ----
@@ -1629,7 +1633,7 @@ function kVals(kid){ const a=hist[kid]||[], holes=ITEMS.reduce((n,it)=>n+(it.kom
 function kLevels(kid){ const v=kVals(kid), o={}; Object.keys(KACH).forEach(k=>o[k]=KACH[k].at.filter(x=>v[k]>=x-1e-9).length); return o; }
 const kText=(k,i)=>KACH[k].at[i]+KACH[k].u;
 function kBadgeUps(before){ const out=[]; Object.keys(before).forEach(kid=>{ const a=before[kid], b=kLevels(kid), name=(KOMA_DATA.find(x=>x.id===kid)||{name:''}).name; Object.keys(KACH).forEach(k=>{ if(b[k]<=a[k]) return; out.push({name,k,lv:b[k]}); const f=achRank(a[k]), t=achRank(b[k]);
-    if(t.t>f.t&&t.t>=2) evQ.push({cat:name+' ・ '+KACH[k].n,wide:true,from:f,to:t,old:kBadge(k,a[k],120),neu:kBadge(k,b[k],210),msg:`${kText(k,b[k]-1)}に届きました。`}); }); }); return out; } // 論点が多く画面が続きすぎるので、昇格の画面はシルバー以上のランクだけ
+    if(t.t>f.t&&t.t>=2) evQ.push({cat:name+' ・ '+KACH[k].n,wide:true,from:f,to:t,old:kBadge(k,a[k],120),neu:kBadge(k,b[k],210),why:[`この論点の${KACH[k].n} ${kText(k,b[k]-1)}以上`,`${Math.floor(kVals(kid)[k]*10+1e-9)/10}${KACH[k].u}`]}); }); }); return out; } // 論点が多く画面が続きすぎるので、昇格の画面はシルバー以上のランクだけ
 // 同じ絵を何十個も並べるので、絵柄ごとに1回だけ描いて画像として使い回す
 const PICS={}; function pic(key,make,w,h,alt){ const u=PICS[key]||(PICS[key]=URL.createObjectURL(new Blob([make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}))); return `<img src="${u}" width="${w}" height="${h}" alt="${alt}">`; }
 const medalPic=(r,size)=>pic('m'+r.t+r.s,()=>INSIG.rankMedal(r.t,r.s,164),size,Math.round(size*86/82),rankName(r));
@@ -1665,9 +1669,9 @@ function recDetail(){ const k=KOMA_DATA.find(x=>x.id===myK), a=hist[k.id]||[], i
 
 // ---- 1ゲームの精算 ----
 const PT=10, OVER_PT=30;
-function settlePending(silent){ // 回さずに離れたスロットは、抽選結果どおりに自動で精算する
+function settlePending(silent){ // 回さずに離れたスロットは、でたらめな所で3つ止めたことにして精算する
   const p=GS.get('pendingSlot',null); if(!p)return;
-  const k=outOf(p), add=ptOf(p.base,k)-p.base; GS.set('pendingSlot',null); if(add>0) addPoints(add);
+  const k=slotPlan([0,0,0].map(()=>Math.floor(Math.random()*8)),outOf(p)).k, add=ptOf(p.base,k)-p.base; GS.set('pendingSlot',null); if(add>0) addPoints(add);
   if(!silent&&add>0) toast(`スロット自動精算 ×${OUT[k]}`);
   if(!silent){ checkAch(); }
 }
@@ -1728,10 +1732,10 @@ function renderSessionEnd(){
   if(r.clear) slotInit();
 }
 
-// ---- スロット：絵柄の並びはリールごとに違う。結果は先に抽選し、押した位置から結果に合う所まで滑らせて止める ----
-// 中央の1列は絵柄ごとの倍率、斜めと上下の列は絵柄によらず1.2倍。重なった時は一番高い1つだけ。目押しで狙えるのは生ビール
+// ---- スロット：絵柄の並びはリールごとに違う。押した所でそのまま止める。リーチの時だけ、止め終わった後に回して当たりへ寄せる ----
+// 中央の1列は絵柄ごとの倍率、斜めと上下の列は絵柄によらず1.2倍。重なった時は一番高い1つだけ。押して自力でそろえば、どの絵柄でもその倍率
 const REELS=[['beer','toro','crown','steak','beer','melon','cake','ticket'],['beer','cake','crown','ticket','beer','melon','steak','toro'],['beer','toro','cake','melon','beer','steak','ticket','crown']];
-const OUT={crown:5,steak:3,toro:2.5,beer:2,melon:1.5,cake:1.5,ticket:1.5,line:1.2,none:1}, ODDS=[['crown',5],['steak',10],['toro',8],['beer',17],['melon',5],['cake',5],['ticket',5],['line',15],['none',30]];
+const OUT={crown:5,steak:3,toro:2.5,beer:2,melon:1.5,cake:1.5,ticket:1.5,line:1.2,none:1}, ODDS=[['crown',5],['steak',10],['toro',8],['beer',17],['melon',5],['cake',5],['ticket',5],['none',45]]; // 当たりを1つ持つ確率。リーチで使うまで持ち越す
 const LINES=[[0,0,0],[-1,-1,-1],[1,1,1],[-1,0,1],[1,0,-1]], LNAME=['','上の列 ','下の列 ','ななめ ','ななめ '], CELL=72, STEP=130;
 function drawOut(){ let x=Math.random()*100; for(const [k,p] of ODDS){ if(x<p) return k; x-=p; } return 'none'; }
 const outOf=p=>p.out||({5:'crown',3:'steak',2:'beer'})[p.mult]||'none', ptOf=(base,k)=>Math.round(base*OUT[k]);
@@ -1743,7 +1747,14 @@ let slot=null;
 function slotHtml(){ return `<div class="slotbox">${symDefs()}<div class="stop"><i></i>ごほうび<i></i></div><div class="sfr"><div class="reels">${REELS.map(R=>`<div class="reel"><div class="strip">${[...R,...R,...R].map(k=>`<div>${symb(k)}</div>`).join('')}</div></div>`).join('')}<div class="payline"></div></div></div>
   <div class="slotmsg" id="slotmsg">そろえるとポイントが増えます</div>
   <div class="paytb">${['crown','steak','toro','beer','melon','cake','ticket'].map(k=>`<span>${symb(k)}${OUT[k]}倍</span>`).join('')}<span class="ln">ななめ・上下<b>${OUT.line}倍</b></span></div></div>`; }
-function slotStart(p,skip){ slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null]}; slotDraw();
+// 回転中は、絵柄を先に画像にしておき、3枚のキャンバスに必要な4コマだけ描く（影付きの絵を72個も動かすと、描き直しで引っかかるため）
+let slotPic=null;
+function slotPics(){ if(slotPic) return; slotPic={}; const defs=symDefs().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''), px=Math.round(CELL*Math.min(3,window.devicePixelRatio||1));
+  Object.keys(OUT).slice(0,7).forEach(k=>{ const im=new Image(), u=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="-7.5 -7.5 135 135">${defs}<use href="#y-${k}" width="120" height="120"/></svg>`],{type:'image/svg+xml'}));
+    im.onload=()=>{ const c=document.createElement('canvas'); c.width=c.height=px; const x=c.getContext('2d'); x.shadowColor='rgba(255,226,150,.85)'; x.shadowBlur=px/CELL*3; x.drawImage(im,0,0,px,px); slotPic[k]=c; URL.revokeObjectURL(u); }; im.src=u; }); }
+function slotCv(){ if(Object.keys(slotPic||{}).length<7) return null; const d=Math.min(3,window.devicePixelRatio||1);
+  return [...document.querySelectorAll('.reel')].map(e=>{ const c=document.createElement('canvas'), w=e.clientWidth; c.className='scv'; c.width=Math.round(w*d); c.height=Math.round(CELL*3*d); e.appendChild(c); e.firstElementChild.style.visibility='hidden'; return {x:c.getContext('2d'),w:c.width,h:c.height,z:CELL*d}; }); }
+function slotStart(p,skip){ slotPics(); slot={p,state:'idle',pos:[0,3,6],stopped:0,target:[null,null,null],tw:[null,null,null]}; slotDraw(); if(GS.get('slotStock',null)) $('#slotmsg').textContent='当たりを持ち越し中です。次のリーチでそろいます';
   setDock(`<div class="drow"><button class="big gold" id="slotbtn" onpointerdown="slotPress()" style="min-height:84px;font-size:22px">スロットを回す</button></div><div class="drow" id="slotskip">${slim(skip,'goHome()')}</div>`); }
 function slotWin(r){ // そろった絵だけを明るく残し、線で結ぶ。王冠は後ろに光の筋が広がる
   if(r.i<0) return; const box=document.querySelector('.slotbox'), L=LINES[r.i], m=OUT[r.k]; box.classList.add('win'); box.classList.toggle('big5',r.k==='crown');
@@ -1754,40 +1765,51 @@ function slotText(r,pt){ const e=$('#slotmsg'); e.className='slotmsg '+(r.k==='n
 function nextLabel(){ if(lastStart.type!=='due') return ''; const st=nextStep(); return `<br><small class="nx">${st.type==='done'?'今日の分は終わりました':escHtml(st.label)}</small>`; }
 function resultDock(){ const w=qSlots().length; setDock(`${w?`<div class="drow"><button class="big gold" onclick="goQSlot()"><span>ごほうびスロットを回す（${w}回）</span></button></div>`:''}<div class="drow">${sq('books','学習へ','goHome()')}${big(`${lastStart.type==='due'?'次へ進む':result.clear?'もう1ゲーム':'もう一度挑戦'}${nextLabel()}`,'playAgain()','','again')}${sq('chart','講評','settlePending();openMy(currentSubjectId)')}</div>`); }
 function slotInit(){ const p=GS.get('pendingSlot',null);
-  if(!p){ if(result.mult!==null){ if(slot){ slotDraw(); slotWin(judge(slot.target)); } slotDone(true); } return; }
+  if(!p){ if(result.mult!==null){ if(slot){ slot.target=slot.pos=slot.end; slot.cv=null; slot.state='done'; slotDraw(); slotWin(judge(slot.end)); } slotDone(true); } return; }
   slotStart(p,'回さずに終わる'); }
-function slotDraw(){ document.querySelectorAll('.reel .strip').forEach((e,i)=>{ e.style.transform=`translateY(${-((slot.pos[i]%8)+8-1)*CELL}px)`; }); }
-function slotLoop(t){
-  if(!slot||!['sessionend','qslot'].includes(view)||!$('#slotbtn')) return;
+function slotDraw(){
+  if(slot.cv){ slot.cv.forEach((c,i)=>{ const n=Math.floor(slot.pos[i]), f=slot.pos[i]-n, o=(c.w-c.z)/2; c.x.clearRect(0,0,c.w,c.h); for(let r=-1;r<=2;r++) c.x.drawImage(slotPic[symAt(i,n+r)],o,(r+1-f)*c.z,c.z,c.z); }); return; }
+  document.querySelectorAll('.reel .strip').forEach((e,i)=>{ e.style.transform=`translateY(${-((slot.pos[i]%8)+8-1)*CELL}px)`; e.style.visibility=''; }); }
+function slotLoop(t){ const me=slot;
+  if(!slot||slot.state==='done'||!['sessionend','qslot'].includes(view)||!$('#slotbtn')) return;
   const dt=Math.min(50,t-(slot.last||t)); slot.last=t; let moving=false;
-  for(let i=0;i<3;i++){ const tg=slot.target[i];
-    if(tg===null){ slot.pos[i]+=dt/STEP; moving=true; }
-    else if(slot.pos[i]!==tg){ const d=tg-slot.pos[i]; slot.pos[i]=d>0?Math.min(tg,slot.pos[i]+dt/60):Math.max(tg,slot.pos[i]-dt/300); moving=true; } }
+  for(let i=0;i<3;i++){ const w=slot.tw[i];
+    if(slot.target[i]===null){ slot.pos[i]+=dt/STEP; moving=true; }
+    else if(w){ w.t+=dt; const q=Math.min(1,w.t/w.d), e=w.soft?(q<.5?2*q*q:1-2*(1-q)*(1-q)):1-(1-q)*(1-q); slot.pos[i]=w.a+(w.b-w.a)*e; if(q>=1){ slot.pos[i]=w.b; slot.tw[i]=null; } moving=true; } }
   slotDraw();
-  if(moving) requestAnimationFrame(slotLoop); else slotDone();
+  if(moving) return requestAnimationFrame(slotLoop);
+  const nx=slot.plan.shift(); // 3つとも止まった。リーチで当たりを持っていれば、ここから回して寄せる
+  if(nx){ setTimeout(()=>{ if(slot!==me||slot.state==='done') return; nx.to.forEach((b,i)=>slotGo(i,b,true)); slot.last=0; requestAnimationFrame(slotLoop); },nx.wait); return; }
+  const cv=slot.cv; slot.cv=null; slotDraw(); if(cv) requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.scv').forEach(e=>e.remove())));
+  slotDone();
 }
-function slotStopAt(i){ // 押した瞬間の絵柄から順に、抽選の結果になれる止め位置を探す。中央の2つが生ビールなら、抽選が外れでも3つ目を押せた時は2倍
-  let n=Math.round(slot.pos[i]); if(n<slot.pos[i]-0.3) n++;
-  const k=outOf(slot.p), t=slot.target.slice(0,i), can=l=>{ if(l.length===3) return judge(l).k===k; for(let x=0;x<8;x++) if(can([...l,x])) return true; return false; };
-  if(OUT[k]>=1.5){ while(symAt(i,n)!==k) n++; return n; }
-  if(i===2&&judge([...t,n]).k==='beer') return n;
-  for(let d=0;d<8;d++) if(can([...t,n+d])) return n+d; return n; }
+function slotGo(i,b,soft){ const a=slot.pos[i]; slot.target[i]=b; if(a!==b) slot.tw[i]={a,b,t:0,d:soft?400+Math.abs(b-a)*95:110,soft}; }
+const slotReach=t=>LINES.map((l,i)=>({i,l,s:symAt(0,t[0]+l[0])})).filter(x=>x.s===symAt(1,t[1]+x.l[1])); // 左と中がそろっている列
+const fwd=(i,n,s)=>{ do n++; while(symAt(i,n)!==s); return n; };
+function slotPlan(t,out){ // 止めた所(t)から結果を決める。自力でそろえばそのまま。リーチなら当たりを使って回す。リーチでなければ次回へ持ち越す
+  const old=GS.get('slotStock',null), st=OUT[out]>=1.5&&!(old&&OUT[old]>=OUT[out])?out:old, own=judge(t), rc=slotReach(t); let k=own.k, end=t; const plan=[];
+  const use=own.i<0&&rc.length&&st;
+  if(use){ k=st; const l=rc.find(x=>OUT[x.i?'line':x.s]<=OUT[st]);
+    if(l){ const d=l.l[2]; end=[t[0],t[1],fwd(2,t[2]+d,l.s)-d]; plan.push({to:end,wait:500}); }
+    if(judge(end).k!==st){ end=end.map((n,i)=>fwd(i,n+i*2,st)); plan.push({to:end,wait:l?700:500}); } }
+  GS.set('slotStock',use?null:st); return {k,end,plan,keep:!use&&!!st,reach:rc.length>0}; }
 function slotPress(){
-  if(!slot)return; const btn=$('#slotbtn');
-  if(slot.state==='idle'){ slot.state='spin'; $('#slotskip').remove(); btn.textContent='左を止める'; $('#slotmsg').textContent='生ビールを狙って止めてください'; requestAnimationFrame(slotLoop); return; }
-  if(slot.stopped>2)return;
-  slot.target[slot.stopped]=slotStopAt(slot.stopped); slot.stopped++;
-  if(slot.stopped<3) btn.textContent=['','中を止める','右を止める'][slot.stopped]; else btn.disabled=true;
+  if(!slot||slot.state==='done')return; const btn=$('#slotbtn');
+  if(slot.state==='idle'){ slot.state='spin'; slot.cv=slotCv(); $('#slotskip').style.visibility='hidden'; btn.textContent='左を止める'; $('#slotmsg').textContent='好きな絵柄を狙って止めてください'; requestAnimationFrame(slotLoop); return; }
+  const i=slot.stopped; if(i>2)return;
+  slotGo(i,Math.round(slot.pos[i])); slot.stopped++; // 押した時に中央にある絵柄で、そのまま止める
+  if(i<2){ btn.textContent=['中を止める','右を止める'][i]; return; }
+  btn.disabled=true; $('#slotmsg').textContent=''; const p=slotPlan(slot.target.slice(),outOf(slot.p)); slot.plan=p.plan; slot.end=p.end; slot.keep=p.keep; const pt=ptOf(slot.p.base,p.k); // ポイントはここで確定する（途中で画面を離れても変わらない）
+  if(slot.p.quest){ GS.set('qslots',qSlots().slice(1)); addPoints(pt); }
+  else { GS.set('pendingSlot',null); result.mult=OUT[p.k]; result.gain=pt; if(pt>slot.p.base) addPoints(pt-slot.p.base); }
 }
+function slotKeep(){ if(slot&&slot.keep) $('#slotmsg').insertAdjacentHTML('beforeend','<small class="kp">当たりは次のリーチまで持ち越します</small>'); }
 function slotDone(again){
-  const r=judge(slot.target);
-  if(slot.p.quest&&!again){ const l=qSlots(); if(!l.length||slot.state==='done')return; slot.state='done';
-    const pt=ptOf(Q_BASE,r.k); GS.set('qslots',l.slice(1)); addPoints(pt); slotWin(r); slotText(r,pt);
-    setDock(`<div class="drow">${l.length>1?big(`もう1回 回す（残り${l.length-1}回）`,'renderQSlot()','gold'):big('学習へ','goHome()','','books')}</div>`); checkAch(); setTimeout(showEvents,1300); return; }
-  if(!again){ if(!GS.get('pendingSlot',null))return;
-    GS.set('pendingSlot',null); result.mult=OUT[r.k]; result.gain=ptOf(slot.p.base,r.k); if(result.gain>slot.p.base) addPoints(result.gain-slot.p.base); slotWin(r);
-    checkAch(); setTimeout(showEvents,1300); }
-  resultDock(); $('#gain').textContent=result.gain+'pt'; slotText(r,result.gain);
+  const r=slot?judge(slot.target):null, n=qSlots().length; if(slot) slot.state='done';
+  if(slot&&slot.p.quest&&!again){ slotWin(r); slotText(r,ptOf(Q_BASE,r.k)); slotKeep();
+    setDock(`<div class="drow">${n?big(`もう1回 回す（残り${n}回）`,'renderQSlot()','gold'):big('学習へ','goHome()','','books')}</div>`); checkAch(); setTimeout(showEvents,1300); return; }
+  if(!again){ slotWin(r); checkAch(); setTimeout(showEvents,1300); }
+  resultDock(); $('#gain').textContent=result.gain+'pt'; if(r){ slotText(r,result.gain); slotKeep(); }
 }
 
 // ---- リワード券・バッジ画面 ----
@@ -1840,12 +1862,12 @@ window.addEventListener('resize',fitMedal);
 // 次の昇格の条件。判定は同じ論点で20穴たまるごと。20穴ちょうどで判定した時の、許されるミスの数で示す
 function nextUp(r){ const need=r.t===6&&r.s===3?null:TIERS[r.t&&r.s<3?r.t:r.t+1].r; if(need===null) return null; const a=r.acc||{ok:0,total:0}, left=20-a.total, ok=Math.ceil(need*20/100-1e-9), miss=20-ok-(a.total-a.ok);
   return {need,to:nextRank({...r,run:r.run||[0,0,0,0,0,0,0]},need,100),a,left,miss}; }
-function medalHint(sid,kid){ const d=medalRows(sid).find(x=>x.k.id===kid), u=nextUp(d.r); let big,sub;
+function medalHint(sid,kid){ const d=medalRows(sid).find(x=>x.k.id===kid), u=nextUp(d.r); let big,sub,rule='';
   if(!u){ big='最高ランクに到達しています'; sub='次の判定でも全問正解なら、マスターランク クラス3のままです。'; }
-  else { const up=u.to.t>d.r.t?'昇格':'昇級', to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
+  else { const up=u.to.t>d.r.t?'昇格':'昇級'; rule=`20穴の判定で、正答率${u.need===100?'100%（全問正解）':u.need+'%以上'}<br><small>${tierName(u.to.t)}の基準${up==='昇級'?'をもう一度達成すると、クラスが1つ上がります':u.to.s>1?`を${u.to.s}回以上続けて達成することになるので、クラス${u.to.s}から始まります`:''}</small>`; const to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
     if(u.miss<0){ big=`まず、あと${u.left}穴で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20穴の判定では${to}に届きません。次の20穴で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と${up}です。`; }
-    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に${up}`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。必要な正答率は${u.need===100?'100%':u.need+'%以上'}です。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
-  const e=document.createElement('div'); e.id='mh'; e.innerHTML=`<div class="mhb" role="dialog" aria-modal="true" aria-label="次の昇格までのヒント"><div class="mhn">${escHtml(d.k.name)} ${impTag(d.p)}</div><div class="mhm">${medalPic(d.r,76)}${u?`<span>→</span>${medalPic(u.to,96)}`:''}</div><p class="mht">${big}</p><p class="hint" style="margin:0 0 16px">${sub}</p><button class="big">閉じる</button></div>`;
+    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に${up}`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
+  const e=document.createElement('div'); e.id='mh'; e.innerHTML=`<div class="mhb" role="dialog" aria-modal="true" aria-label="次の昇格までのヒント"><div class="mhn">${escHtml(d.k.name)} ${impTag(d.p)}</div><div class="mhm">${medalPic(d.r,76)}${u?`<span>→</span>${medalPic(u.to,96)}`:''}</div>${rule?`<dl class="hw"><dt>次の${u.to.t>d.r.t?'昇格':'昇級'}の基準</dt><dd>${rule}</dd><dt>残りの条件</dt><dd style="font-size:18px">${big}</dd><dd class="hint">${sub}</dd></dl>`:`<p class="mht">${big}</p><p class="hint" style="margin:0 0 16px">${sub}</p>`}<button class="big">閉じる</button></div>`;
   e.onclick=x=>{ if(x.target===e||x.target.closest('button')) e.remove(); }; document.body.appendChild(e); e.querySelector('button').focus(); }
 
 // ===== 学習時間の自動計測：問題の画面を開き、操作している間だけ数える =====
