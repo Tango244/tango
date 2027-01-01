@@ -175,7 +175,7 @@
   .imp{display:inline-block;padding:1px 7px;border-radius:7px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;}.iA{color:#f2a3a0;background:rgba(240,90,85,.15);}.iB{color:#e3c178;background:rgba(235,175,50,.13);}.iC{color:#92bcb4;background:rgba(80,170,155,.13);}
   .ownb{display:flex;gap:10px;align-items:center;background:rgba(235,175,50,.12);border:1px solid rgba(235,175,50,.45);border-radius:14px;padding:12px;margin:10px 0;font-size:14px;line-height:1.5;}.ownb span{flex:1;}.ownb button{flex:none;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;}
   .why{margin:10px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;}.why summary{padding:13px 14px;font-size:14px;font-weight:700;cursor:pointer;}.why p{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--sub);}.why b{color:var(--ink);}
-  .gl{width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;font-family:inherit;padding:10px 0 0;min-height:44px;align-items:center;}.gh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 4px;font-size:14px;color:var(--sub);font-weight:700;}.gh b{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;}.gr{width:100%;height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y;}
+  .gl{width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;font-family:inherit;padding:10px 0 0;min-height:44px;align-items:center;}.gh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 4px;font-size:14px;color:var(--sub);font-weight:700;}.gh b{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;}.g2{display:flex;gap:10px;}.g2 label{flex:1.25;min-width:0;}.g2 label+label{flex:1;}.g2 label>span:first-child{display:block;font-size:12px;color:var(--sub);margin-bottom:4px;}.g2 .subjinput{width:100%;min-width:0;margin:0;box-sizing:border-box;}.gn{display:flex;align-items:center;gap:6px;}.gn b{flex:none;font-size:14px;}.gn input{text-align:right;font-variant-numeric:tabular-nums;}.gr{width:100%;height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y;}
   .cast small{font-size:13px;color:var(--sub);}.cs{display:flex;gap:10px;margin-top:8px;}.cs span{flex:1;font-size:12px;color:var(--sub);min-width:0;}.cs b{display:block;font-size:19px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em;}.cs i{font-style:normal;}@media(max-width:350px){.cs{gap:6px;}.cs b{font-size:16px;}.cs span{font-size:11px;}}.cw{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(235,175,50,.12);font-size:13px;line-height:1.6;}input[type=date].subjinput{min-height:52px;-webkit-appearance:none;appearance:none;color-scheme:dark;}
   .gl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:12px;color:var(--sub);}.gl b{color:var(--ink);font-size:14px;margin-left:4px;}
   .mtk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;}.mtk i{display:inline-block;width:13px;height:13px;border:2px solid var(--warn);border-radius:4px;vertical-align:-2px;margin-right:5px;}
@@ -506,7 +506,7 @@ function skillNow(){ const l=autoNow().lam, at=Date.now()+DAY; let n=0,r=0; ITEM
 function project(V,o){ const H=ITEMS.filter(inSel).sort((a,b)=>W[b.importance]-W[a.importance]).flatMap(it=>it.blanks.map(b=>bs(b.bid))), k=Math.max(1,Math.ceil(H.length/600)), L=H.filter((_,i)=>i%k===0), n=L.length, now=Date.now(); if(!n) return 0;
   const I=new Float64Array(n), T=new Float64Array(n), D=new Float64Array(n), E=new Float64Array(n), on=new Uint8Array(n), K=new Float64Array(n), {left,rest,p,lam}=o, tg=-Math.log(tgtOf(p))/lam, kp=-Math.log(p+(1-p)*KQ)/lam; let un=[], sd=12345, off=.5;
   L.forEach((x,i)=>{ E[i]=x.ease; if(x.reps){ on[i]=1; I[i]=Math.max(.5,x.interval); T[i]=(x.last-now)/DAY; D[i]=(x.due-now)/DAY; K[i]=x.keep||0; } else un.push(i); });
-  const rnd=()=>{ sd=(sd*1103515245+12345)%2147483648; return sd/2147483648; }, day=Math.max(1,left*COV)*(7-rest)/7, nw=un.length?Math.max(un.length/day,20/k):0, rv0=Math.max(40,V-nw*k)/k, rvN=V/k; let cn=0, cr=0, u=0, tot=0, ds=0;
+  const rnd=()=>{ sd=(sd*1103515245+12345)%2147483648; return sd/2147483648; }, day=Math.max(1,left*COV)*(7-rest)/7, nw=un.length?Math.min(V*.75/k,Math.max(un.length/day,20/k)):0, rv0=Math.max(40,V-nw*k)/k, rvN=V/k; let cn=0, cr=0, u=0, tot=0, ds=0;
   const rec=(i,t)=>Math.exp(-lam*(t-T[i])/I[i]);
   const ans=(i,t,ok)=>{ const gone=t-T[i], old=I[i]; if(ok){ const lg=Math.max(old,Math.min(gone,old*8)); if(K[i]){ I[i]=Math.max(1,K[i]); K[i]=0; } else I[i]=!on[i]?1:lg<=1.5?3:Math.max(3,Math.round((old+(lg-old)*.7)*E[i])); E[i]=Math.min(2.8,E[i]+.08); } else { if(old>=5) K[i]=Math.min(10,Math.round(old*.2)); I[i]=.5; E[i]=Math.max(1.6,E[i]-.2); }
     tot++; on[i]=1; T[i]=t; const r=left-t; let g=I[i]<1?1:Math.max(1,I[i]*tg); if(I[i]>=1){ const kd=I[i]*kp; g=g<r?(r-g<kd*.5?Math.max(1,Math.min(g,r-kd)):g):kd>=r?r+1:Math.max(1,r-kd*1.5); } D[i]=t+g; };
@@ -521,9 +521,9 @@ function needVol(o){ // 目標に届く最小の量。上限でも届かなけ�
 function restNow(){ // 実際の休みが予定より多い時は、実際の方で計算する
   const days=studyDays(), first=days.size?Math.max(...[...days].map(daysAgo)):0, l=lastDays(15).slice(1).filter(k=>daysAgo(k)<=first), off=l.filter(k=>!days.has(k)).length, plan=goalC().rest; return l.length>=7?Math.min(4,Math.max(plan,off/l.length*7)):plan; }
 function autoNow(){ const G=goalOf(), gid=[G.exam,G.before,G.pct,G.rest].join(), id='4'+currentSubjectId+dayKey()+impSel().join('')+gid; if(autoMemo&&autoMemo.id===id) return autoMemo; const sv=LS.get('autoSet',null); if(sv&&sv.id===id) return autoMemo=sv;
-  const left=planLeft(), p=G.pct/100, TGT=tgtOf(p), r=dayRange(), wk=r[1]+6*DAY, rest=restNow(); let due=rvToday(), soon=0, sn=0, wn=0, aM=0, aN=0;
+  const left=planLeft(), p=G.pct/100, TGT=tgtOf(p), r=dayRange(), wk=r[1]+6*DAY, rest=restNow(), lam=forgetRate(); if(sv&&sv.gid&&sv.gid!==gid) redue(lam); let due=rvToday(), soon=0, sn=0, wn=0, aM=0, aN=0;
   ITEMS.forEach(it=>{ const on=inSel(it); it.blanks.forEach(b=>{ const x=bs(b.bid); if(it.importance==='A'){ aN++; aM+=blankMastery(b.bid); } if(!seen(x)) return; sn++; if(x.reps>=2&&x.ok/x.reps<.7) wn++; if(!on) return; if(isDue(x,r)) due++; else if(x.due<wk) soon++; }); });
-  const lam=forgetRate(), T=komasIn().filter(k=>!lapOver(k.id)).length, cd=Math.max(1,Math.round(left*COV)), sd=Math.max(1,cd*(7-rest)/7), nk=T?Math.max(1,Math.min(3,Math.ceil(T/sd-.25))):0;
+  const T=komasIn().filter(k=>!lapOver(k.id)).length, cd=Math.max(1,Math.round(left*COV)), sd=Math.max(1,cd*(7-rest)/7), nk=T?Math.max(1,Math.min(3,Math.ceil(T/sd-.25))):0;
   const nv=needVol({left,rest,p,lam}), same=sv&&sv.gid===gid&&sv.vol, vol=Math.round((same?(sv.vol*2+nv.v)/3:nv.v)/5)*5; // 日ごとの揺れをならす
   const per=T?komasIn().filter(k=>!lapOver(k.id)).reduce((n,k)=>n+lapLeft(k.id),0)/T*nk:0, room=Math.max(40,vol-per), rv=Math.max(15,Math.round(Math.min(room,Math.max(due/RVDIV,soon/7,Math.min(due,30)))/5)*5);
   const m=-Math.log(TGT)/lam, weak=sn?wn/sn:0, aPct=aN?aM/aN:1, f=due>rv?2:1, w=sn<40?1:weak>=.25?2:weak<.08?0:1, i=!nv.ok||left<=30&&aPct<.85?2:1, v=m<.85?0:m>1.2?2:1;
@@ -536,9 +536,11 @@ function autoNow(){ const G=goalOf(), gid=[G.exam,G.before,G.pct,G.rest].join(),
     rv:`${gd}に${G.pct}%へ届くには、1日平均${nv.avg}穴ほど必要な計算です（多い日は${vol}穴まで）。今は復習待ち${due}穴、今後1週間の予定${soon}穴です${rest>goalC().rest+.5?'。休みが予定より多いので、その分を上乗せしています':''}`,
     v:`期日に${Math.round(TGT*100)}%思い出せる長さにすると、全体で${G.pct}%を保てる計算です${rcl.length<20?'。覚え具合の記録がたまると、あなたに合わせて変わります':'。あなたの忘れる速さに合わせています'}`}};
   LS.set('autoSet',autoMemo); return autoMemo; }
-function dueGap(days){ const GOAL=goalP(), TGT=tgtOf(GOAL), left=(horizon()-Date.now())/DAY;
+// 目標が変わったら、もう解いた穴の次の復習日も、最後に答えた日から計算し直す（科目を開いた時に一度）
+function redue(lam){ if(pickRaw('v')!=='a') return; ITEMS.forEach(it=>it.blanks.forEach(b=>{ const x=blankState[b.bid]; if(x&&x.reps&&x.interval>=1) x.due=x.last+dueGap(x.interval,x.last,lam)*DAY; })); LS.set('blanks',blankState); }
+function dueGap(days,from=Date.now(),lam){ const GOAL=goalP(), TGT=tgtOf(GOAL), left=(horizon()-from)/DAY;
   if(pickRaw('v')!=='a') return Math.min(days*GAPX[pickOf('v')],Math.max(1,left*.4)); // 手動の時の上限は、本番までの日数の4割
-  if(days<1) return days; const l=autoNow().lam, g=Math.max(1,days*-Math.log(TGT)/l), keep=days*-Math.log(GOAL+(1-GOAL)*KQ)/l; // keep=95%を保てる日数
+  if(days<1) return days; const l=lam||autoNow().lam, g=Math.max(1,days*-Math.log(TGT)/l), keep=days*-Math.log(GOAL+(1-GOAL)*KQ)/l; // keep=95%を保てる日数
   if(g<left) return left-g<keep*.5?Math.max(1,Math.min(g,left-keep)):g; // 普通は、思い出せる割合がTGTまで下がる日
   return keep>=left?left+1:Math.max(1,left-keep*1.5); } // 本番をまたぐ時は、本番で95%を保てる時期にもう1回。もう足りている穴は出さない
 const seen=b=>b.reps>0;
@@ -987,7 +989,7 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.1</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.2</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1043,6 +1045,11 @@ const WD='日月火水木金土', beforeT=n=>n?`${n}日前`:'当日';
 function goalSum(g){ return `試験 ${g.exam.replace(/-0?/g,'/')} ・ ${beforeT(g.before)}に${g.pct}% ・ 週休${g.rest}日`; }
 function goalMenu(){ const g=scope==='all'?goalC():goalOf(); return menuC('target',`${mdAt(targetAt(g))}までに${g.pct}%`,`試験 ${g.exam.replace(/-0?/g,'/')} ・ 週休${g.rest}日`+(scope!=='all'&&goalOwn(scope)?'（この科目だけ）':''),"openSet('goal')"); }
 function setGoal(k,v){ if(k==='exam'&&!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; if(scope==='all'||k==='rest'||k==='ws') GS.set('goal',{...goalC(),[k]:v}); else LS.set('goal',{...goalOwn(scope),[k]:v}); autoMemo=null; renderGoal(); }
+const ymd=t=>{ const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }, dateAt=v=>examAt({exam:v}), g0=()=>scope==='all'?goalC():goalOf();
+function setBefore(n){ const g=g0(), max=Math.round((examAt(g)-dateAt(ymd(Date.now())))/DAY)-1; // 明日から試験の当日まで
+  if(!Number.isFinite(n)){ toast('日付か日数を入れてください'); return renderGoal(); }
+  n=Math.round(n); if(n<0){ toast('試験日より後にはできないので、当日にしました'); n=0; } else if(n>Math.max(0,max)){ toast(`今日より後の日にしてください（${Math.max(0,max)}日前まで）`); return renderGoal(); }
+  setGoal('before',n); }
 function setGoalOwn(on){ const g=goalOf(); if(on) LS.set('goal',{exam:g.exam,before:g.before,pct:g.pct}); else localStorage.removeItem('zhs_'+scope+'_goal'); autoMemo=null; renderGoal(); }
 let castT=0;
 function renderGoal(){ const all=scope==='all', own=!all&&!!goalOwn(scope), g=all?goalC():goalOf(), edit=all||own, y=window.scrollY;
@@ -1051,7 +1058,7 @@ function renderGoal(){ const all=scope==='all', own=!all&&!!goalOwn(scope), g=al
   app.innerHTML=`${tgBar().replaceAll("openSet('settings',","openSet('goal',")}<div class="sumbox cast" id="cast"></div>
     ${all?ownS.length?`<p class="hint">${ownS.map(x=>escHtml(x.title)).join('、')}は、科目だけの目標を使っています。</p>`:'':segC('',[['全科目の共通に合わせる',!own,'setGoalOwn(false)'],['この科目だけ変える',own,'setGoalOwn(true)']])}
     ${edit?`<div class="seg-lbl">試験日</div><input type="date" class="subjinput" id="gexam" aria-label="試験日" value="${g.exam}" onchange="setGoal('exam',this.value)">
-    <div class="gh"><span>いつまでに</span><b id="gv_before">${beforeT(g.before)}</b></div>${sl('before',0,90,5,g.before)}
+    <div class="seg-lbl">いつまでに（どちらでも入れられます）</div><div class="g2"><label><span>カレンダー</span><input type="date" class="subjinput" id="gdate" value="${ymd(targetAt(g))}" min="${ymd(Date.now()+DAY)}" max="${g.exam}" onchange="setBefore(Math.round((examAt(g0())-dateAt(this.value))/DAY))"></label><label><span>試験の何日前</span><span class="gn"><input type="number" inputmode="numeric" class="subjinput" id="gbefore" min="0" step="1" value="${g.before}" onchange="setBefore(this.value.trim()===''?NaN:+this.value)"><b>日前</b></span></label></div>
     <div class="gh"><span>どのくらいの精度に</span><b id="gv_pct">${g.pct}%</b></div>${sl('pct',80,98,1,g.pct)}
     <p class="hint" style="margin:8px 0 0">精度は、出題範囲の穴のうち思い出せる割合です。目標日を過ぎたら、試験日まで同じ精度を保ちます。</p>`:`<div class="sumbox" style="margin-top:12px"><b>今の目標（共通）</b><p class="hint" style="margin:6px 0 0">${goalSum(g)}</p></div>`}
     ${all?`${segC('週の休み',[0,1,2,3].map(v=>[v?v+'日':'なし',g.rest===v,`setGoal('rest',${v})`]))}
@@ -1061,7 +1068,7 @@ function renderGoal(){ const all=scope==='all', own=!all&&!!goalOwn(scope), g=al
 const secAvg=()=>{ const g=gameLog.filter(x=>x.avg).slice(-20), h=g.reduce((n,x)=>n+x.total,0); return h?g.reduce((n,x)=>n+x.avg*x.total,0)/h:null; };
 function castHtml(){ const g=goalOf(), c=curSubject(); if(!ITEMS.length) return '<p class="hint" style="margin:0">教材を登録すると、1日に必要な量の見通しが出ます。</p>'; if(examAt(g)+DAY<Date.now()) return '<b>試験日を過ぎています</b><p class="hint" style="margin:6px 0 0">次の試験日を入れると、計算し直します。</p>';
   const a=autoNow(), sec=secAvg(), t=sec?Math.round(a.avg*sec/60):null; let h=`<small>${escHtml(c.title)}の見通し</small><div class="cs"><span>1日に解く量<b>平均${a.avg}穴</b>${t?`<i>約${t}分</i>`:''}</span><span>${a.gd}の見込み<b>${Math.round(Math.min(a.pred,1)*100)}%</b><i>目標${g.pct}%</i></span><span>今の実力<b>${Math.floor(skillNow()*100)}%</b><i>${a.fin?'1周 '+a.fin:'1周済み'}</i></span></div>`;
-  if(!a.ok){ const o={left:planLeft(),rest:restNow(),p:g.pct/100,lam:a.lam}, tips=[]; if(o.rest>0&&needVol({...o,rest:0}).ok) tips.push('週の休みをなしにする'); if(Date.now()<targetAt(g)&&g.before>0){ for(let b=g.before-5;b>=0;b-=5) if(needVol({...o,left:daysTo(examAt(g)-b*DAY)}).ok){ tips.push(`目標日を試験の${beforeT(b)}にする`); break; } } for(let q=g.pct-1;q>=80;q--) if(needVol({...o,p:q/100}).ok){ tips.push(`精度を${q}%にする`); break; }
+  if(!a.ok){ const o={left:planLeft(),rest:restNow(),p:g.pct/100,lam:a.lam}, tips=[]; if(o.rest>0&&needVol({...o,rest:0}).ok) tips.push('週の休みをなしにする'); if(Date.now()<targetAt(g)&&g.before>0){ const can=b=>needVol({...o,left:daysTo(examAt(g)-b*DAY)}).ok; if(can(0)){ let lo=0, hi=g.before-1; while(lo<hi){ const m=lo+hi+1>>1; if(can(m)) lo=m; else hi=m-1; } tips.push(`目標日を${mdAt(examAt(g)-lo*DAY)}（試験の${beforeT(lo)}）にする`); } } for(let q=g.pct-1;q>=80;q--) if(needVol({...o,p:q/100}).ok){ tips.push(`精度を${q}%にする`); break; }
     h+=`<p class="cw"><b>1日${VMAX}穴でも届かない見込みです。</b><br>${tips.length?'次のどれかで届きます：'+tips.join('／'):'試験日までの日数が足りないので、重要度Aにしぼるのも1つの方法です'}</p>`; }
   else if(a.avg>=190) h+='<p class="cw">1日の量がかなり多めです。続けられる量か、数日試してから決めるのがおすすめです。</p>';
   return h; }
