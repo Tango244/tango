@@ -134,7 +134,7 @@
   .lenb:active{background:var(--card2);}
   .subjinput{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:17px;padding:14px;margin:6px 0 10px;}
   .rankchip{border:1px solid;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;}
-  .rankmove{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:14px;flex-wrap:wrap;}
+  .rankmove{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-size:14px;line-height:1.45;}.rankmove+.rankmove{border-top:1px solid var(--line);}.rankmove>span:first-child{flex:1;min-width:0;}.rankmove>:last-child{flex:none;text-align:right;}.rankmove.mv{flex-wrap:wrap;}.rankmove.mv>span:first-child{flex:1 1 130px;}.rankmove.mv>:last-child{margin-left:auto;}.rkr{display:flex;align-items:center;justify-content:flex-end;}.rkr b{width:46px;font-weight:700;}
   .verdict{text-align:center;padding:26px 0 6px;}.verdict .vt{font-size:26px;font-weight:800;letter-spacing:.08em;}
   .verdict.ok .vt,.verdict.ok .vr{color:var(--good);}.verdict.ng .vt,.verdict.ng .vr{color:var(--warn);}
   .verdict .vr{font-size:60px;font-weight:800;line-height:1.1;}.verdict .vr span{font-size:24px;}.verdict .vs{font-size:13px;color:var(--sub);}
@@ -167,10 +167,24 @@
   .coins{position:absolute;inset:0;overflow:hidden;pointer-events:none;}.coins i{position:absolute;top:-24px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e2a92c 45%,#9a6200);border:1.5px solid #6b4200;animation:coin 1.4s linear both;}
   @keyframes hit{50%{transform:scale(1.13);}}@keyframes coin{to{transform:translateY(460px) rotateY(900deg);}}
   @media(prefers-reduced-motion:reduce){.slotbox .hit .sy{animation:none!important;}.coins{display:none;}}
+  .bar{container-type:inline-size;}.bar>i,.tk .bar i{background:linear-gradient(90deg,#8b3df0,#4466ff 18%,#14b4ea 36%,#2fcf6b 53%,#ffd42e 70%,#ff8a1e 85%,#f0233c) 0 0/100cqw 100% no-repeat;}
+  .seg button.as{background:rgba(79,157,255,.16);border-color:rgba(79,157,255,.55);color:#b9d6ff;}.pkr .seg button{padding-left:2px;padding-right:2px;}
+  .whs{display:flex;align-items:center;gap:8px;margin-top:8px;}.whs>b{font-size:26px;}.whl{position:relative;width:78px;height:132px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;border-radius:14px;border:1px solid var(--line);background:linear-gradient(transparent 44px,rgba(79,157,255,.2) 44px 88px,transparent 88px) local,var(--card2);background-attachment:scroll;padding:0;}.whl::-webkit-scrollbar{display:none;}.whl::before,.whl::after{content:"";display:block;height:44px;}
+  .whl i{display:flex;align-items:center;justify-content:center;height:44px;scroll-snap-align:center;font-style:normal;font-size:20px;color:var(--sub);font-variant-numeric:tabular-nums;opacity:.6;}.whl i.on{font-size:27px;font-weight:800;color:var(--ink);opacity:1;}
+  .whb{flex:1;min-width:0;min-height:72px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;}.whb:disabled{background:var(--card2);color:var(--sub);opacity:1;}
+  .mtk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;}.mtk i{display:inline-block;width:13px;height:13px;border:2px solid var(--warn);border-radius:4px;vertical-align:-2px;margin-right:5px;}
+  .mth{position:sticky;top:env(safe-area-inset-top);z-index:6;display:flex;margin:0 -16px;background:#0f1115;border-bottom:1px solid var(--line);}.mth::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top);background:#0f1115;}
+  .mth .mtn{display:flex;align-items:center;width:160px;color:var(--sub);font-size:13px;font-weight:700;}.mtv{flex:1;min-width:0;overflow:hidden;}#mti{display:flex;width:max-content;}#mti .g{width:156px;text-align:center;padding:8px 0 5px;border-left:1.5px dashed #56627a;}#mti .g0{width:60px;border:0;}#mti b{font-size:14px;white-space:nowrap;}#mti .g0 b{font-size:13px;}#mti small{display:flex;font-size:12px;color:var(--sub);}#mti u{flex:1;text-decoration:none;}
+  .mtw{overflow-x:auto;margin:0 -16px;-webkit-overflow-scrolling:touch;}.mtr{display:flex;width:max-content;min-width:100%;border-bottom:1px solid var(--line);}.mtn{flex:none;width:116px;padding:8px 4px 8px 16px;background:#0f1115;}.mtr .mtn{position:sticky;left:0;z-index:2;display:flex;flex-direction:column;justify-content:center;}.mtn b{font-size:13px;line-height:1.35;}.mtn small{font-size:12px;color:var(--sub);}
+  .mtb{flex:none;width:44px;position:sticky;left:116px;z-index:2;background:#0f1115;display:flex;align-items:center;justify-content:center;}.mtb button{width:44px;height:52px;border:0;background:none;color:#9cc7ff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;}.mtb button::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(79,157,255,.6);background:rgba(79,157,255,.14);}
+  .mc{flex:none;width:52px;display:flex;align-items:center;justify-content:center;padding:6px 0;position:relative;}.mc:nth-child(3){width:60px;}.mc.d{border-left:1.5px dashed #56627a;}.mc.d img{margin-left:-1.5px;}.mc.now::after{content:"";position:absolute;inset:4px 2px;border:2px solid var(--warn);border-radius:11px;pointer-events:none;}
+  .mts{background:var(--card2);width:max-content;min-width:100%;}.mts span{position:sticky;left:0;display:inline-block;padding:9px 16px;font-size:14px;font-weight:800;}
+  .ladder div{opacity:1!important;}@media(max-width:350px){.ql strong{font-size:13px;letter-spacing:-.02em;}.ql strong svg{width:12px;height:12px;margin-left:0;}}
+  #mh{position:fixed;inset:0;z-index:90;background:rgba(4,6,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadein .15s;}.mhb{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px 18px;text-align:center;}.mhn{font-size:15px;font-weight:700;color:var(--sub);}.mhm{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0;font-size:24px;color:var(--sub);}.mht{font-size:19px;font-weight:800;line-height:1.5;margin:0 0 8px;}.mhb .big{width:100%;}
   .quest{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 12px;}.quest.all{border-color:#e2b040;box-shadow:0 0 0 1px #e2b040;}
   .qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}.qh b{font-size:18px;}.qh span{font-size:14px;color:var(--sub);white-space:nowrap;}.quest.all .qh b{color:var(--warn);}
-  .qb,.ql{display:flex;gap:3px;}.qb{height:22px;margin:12px 0 8px;border-radius:11px;overflow:hidden;}.qb div{background:rgba(140,155,185,.22);}.qb i{display:block;height:100%;transition:width .5s;}.qb .m i{background:#4fd08a;}.qb .t i{background:#4f9dff;}.qb .r i{background:#a883ff;}.qb i.non{opacity:.35;}
-  .ql div{min-width:0;font-size:12px;line-height:1.5;}.ql b,.ql strong,.ql small{display:block;white-space:nowrap;}.ql strong{font-size:14px;}.ql small{font-size:12px;color:var(--sub);}.ql em{font-style:normal;font-weight:700;color:#4fd08a;display:inline-flex;align-items:center;gap:2px;}.ql em svg{width:14px;height:14px;}.ql .m b{color:#7be0a6;}.ql .t b{color:#6fb1ff;}.ql .r b{color:#c0a6ff;}.quest .big{margin-top:14px;width:100%;}
+  .qb,.ql{display:flex;}.ql{gap:3px;}.qb{height:22px;margin:12px 0 8px;border-radius:11px;overflow:hidden;background:linear-gradient(90deg,#8b3df0,#4466ff 18%,#14b4ea 36%,#2fcf6b 53%,#ffd42e 70%,#ff8a1e 85%,#f0233c);}.qb div{position:relative;overflow:hidden;}.qb div+div{border-left:3px solid var(--card);}.qb i{position:absolute;top:0;bottom:0;right:-1px;background:#2a3040;transition:left .5s;}.qb i.non{opacity:.6;}
+  .ql div{min-width:0;font-size:12px;line-height:1.5;}.ql b,.ql strong,.ql small{display:block;white-space:nowrap;}.ql strong{font-size:14px;}.ql small{font-size:12px;color:var(--sub);}.ql em{font-style:normal;font-weight:700;color:#4fd08a;display:inline-flex;align-items:center;gap:2px;}.ql em svg{width:14px;height:14px;}.ql b{color:var(--sub);}.ql strong svg{width:16px;height:16px;color:#4fd08a;vertical-align:-3px;margin-left:2px;}.quest .big{margin-top:14px;width:100%;}
   .slotmsg{margin-top:12px;font-size:14px;color:var(--sub);}.slotmsg.win{font-size:20px;font-weight:800;color:var(--warn);}
   .quote .qt{font-size:18px;font-weight:700;line-height:1.7;}.quote .qs{font-size:12px;color:var(--sub);margin:8px 0;}.quote .qm{font-size:14px;}
   .voice{font-size:15px;line-height:1.7;margin:14px 2px;}
@@ -292,10 +306,11 @@ const GS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('zhg_'+k))??d}c
 // 1日の境目：dayCut=[[適用を始めた時刻,時],…]。前の境目で記録した日付が動かないよう、変えた時刻ごとに残しておく
 let dayCut=GS.get('dayCut',null)||[[0,0]];
 const cutAt=ts=>{ let h=0; for(const [t,x] of dayCut) if(ts>=t) h=x; return h; };
-const dOf=ts=>new Date(+ts-cutAt(+ts)*3600000); // その時刻が属する日
+const cutMs=h=>Math.round(h*60)*60000, hhmm=h=>{ const m=Math.round(h*60); return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
+const dOf=ts=>new Date(+ts-cutMs(cutAt(+ts))); // その時刻が属する日
 const cutH=()=>dayCut[dayCut.length-1][1];
-function setDayCut(h){ const now=Date.now(); dayCut=dayCut.filter(x=>x[0]<=now); const cur=cutAt(now), D=x=>new Date(now-x*3600000).toDateString(); if(cur!==h){
-    let t=now; if(D(cur)!==D(h)){ const d=new Date(now); d.setHours(Math.max(cur,h),0,0,0); t=+d; } // 今すぐ変えると日付が戻る（進む）時間帯なら、次の境目から切り替える
+function setDayCut(h){ const now=Date.now(); dayCut=dayCut.filter(x=>x[0]<=now); const cur=cutAt(now), D=x=>new Date(now-cutMs(x)).toDateString(); if(cur!==h){
+    let t=now; if(D(cur)!==D(h)){ const d=new Date(now); d.setHours(0,Math.round(Math.max(cur,h)*60),0,0); t=+d; } // 今すぐ変えると日付が戻る（進む）時間帯なら、次の境目から切り替える
     dayCut.push([t,h]); } GS.set('dayCut',dayCut); }
 if(!GS.get('dayCut',null)) setDayCut(4);
 // 科目一覧: [{id,title,headColor,createdAt}]。初回はお試し用の科目を用意。
@@ -461,11 +476,22 @@ function gradeItem(id,allOk){
 // ===== おまかせ出題：忘れていそうな度合い × 苦手さ × 重要度 =====
 // 設定は0=弱め 1=標準 2=強め（新規の割合は0=2割 1=4割 2=6割、間隔は0=短め 1=標準 2=長め）
 const POW=[.5,1,2], NEWR=[.2,.4,.6], GAPX=[.7,1,1.4];
-function pickOf(k,set=settings){ const v=(set.pick||{})[k]; return v===undefined?1:v; }
+const pickRaw=(k,set=settings)=>{ const v=(set.pick||{})[k]; return v===undefined?1:v; };
+function pickOf(k,set=settings){ const v=pickRaw(k,set); return v==='a'?autoNow()[k]:v; }
+// 「自動」の中身。その科目の記録から1日の最初に決め、その日は動かさない（今日の目標の量が途中で変わらないように）
+let autoMemo=null;
+function autoNow(){ const id=currentSubjectId+dayKey(); if(autoMemo&&autoMemo.id===id) return autoMemo; const sv=LS.get('autoSet',null); if(sv&&sv.id===id) return autoMemo=sv;
+  const g=gameLog.slice(-10), n=g.reduce((a,x)=>a+x.total,0), acc=g.length>=3?g.reduce((a,x)=>a+x.ok,0)/n*100:null, left=daysToExam(), r=dayRange();
+  let due=rvToday(); ITEMS.forEach(it=>it.blanks.forEach(b=>{ const x=bs(b.bid); if(seen(x)&&isDue(x,r)) due++; }));
+  const A=ITEMS.filter(it=>it.importance==='A'), rv=due<=15?15:due<=45?30:45;
+  autoMemo={id,rv, f:left<=60||due>rv*2?2:1, w:acc===null?1:acc<80?2:acc>=90?0:1, i:left<=60||A.some(it=>it.blanks.some(b=>!seen(bs(b.bid))))?2:1, v:acc===null?1:acc<80||left<=60?0:acc>=90?2:1};
+  LS.set('autoSet',autoMemo); return autoMemo; }
 function dueGap(days){ return Math.min(days*GAPX[pickOf('v')],Math.max(1,daysToExam()*.4)); } // 本番までの日数の4割を上限にし、本番前にもう一度出す
 const seen=b=>b.reps>0;
-// 復習の期日は日単位で見る。その日のうちに期日が来る穴は朝から出し、今日答えた穴は明日以降に回す（1日のクエストの量を朝に決めるため）
-function dayRange(){ const now=Date.now(), h=cutAt(now), d=dOf(now), k=dayKey(); d.setHours(h,0,0,0); let a=+d; while(keyOf(dOf(a-1))===k) a-=3600000; d.setDate(d.getDate()+1); return [a,+d]; }
+// 復習の期日は日単位で見る。その日のうちに期日が来る穴は朝から出し、今日答えた穴は明日以降に回す（今日の目標の量を朝に決めるため）
+let drMemo=[];
+function dayRange(){ const now=Date.now(), h=cutAt(now), k=dayKey(), id=k+h+dayCut.length; if(drMemo[0]===id) return drMemo[1];
+  const d=dOf(now); d.setHours(0,Math.round(h*60),0,0); let a=+d; while(keyOf(dOf(a-1))===k) a-=60000; d.setDate(d.getDate()+1); drMemo=[id,[a,+d]]; return drMemo[1]; }
 function isDue(x,r=dayRange()){ return (x.due||0)<r[1]&&(x.last||0)<r[0]; }
 function itemState(it,get=bs,r=dayRange()){ // 新規=まだ答えていない穴がある（途中で区切った残りも含む）／復習待ち=全部に答えていて、期日が来た穴がある
   let fresh=false,due=false; it.blanks.forEach(b=>{ const x=get(b.bid); if(!x||!x.reps)fresh=true; else if(isDue(x,r))due=true; }); return fresh?'new':due?'due':'ok'; }
@@ -493,7 +519,7 @@ function askable(it){ // その問題で聞く穴：期日が来た穴。1〜2�
   return n?by.slice(0,Math.max(n,Math.min(3,by.length))):by; }
 // ===== 1ゲームの穴数 =====
 let askSet={}; // itemId -> 今回出題する穴のbid配列（小論点を途中で区切った時だけ入る）
-// 穴数は sizeSel（0=オート）。オートの段は集中の代わりに「正答率・速さ・手の止まり」で動かす
+// 穴数は sizeSel（0=自動）。自動の段は集中の代わりに「正答率・速さ・手の止まり」で動かす
 const SIZES=[10,15,20,25,30], FOCUS_GAP=30*60000;
 function autoSize(){ const f=GS.get('focus',null); return f&&f.day===dayKey()&&Date.now()-f.at<FOCUS_GAP&&SIZES.includes(f.size)?f.size:10; }
 function gameSize(){ return settings.sizeSel||autoSize(); }
@@ -511,7 +537,7 @@ function focusAfter(L,ok,total,clear,ratio){ // 終わったゲームを普段�
   else { step=0; why=rGood?'普段より少し時間がかかりました':diff===null?'まずは同じ量でもう一度です':'正答率が普段より少し下がりました'; }
   const next=setFocus(from,step); return {from,next,why};
 }
-function sizeSeg(){ const n=autoSize(); return `<div class="seg szseg">${[[0,`オート<br><small>${settings.sizeSel?'おまかせ':'今は'+n+'穴'}</small>`],[10,'10穴'],[15,'15穴'],[20,'20穴'],[30,'30穴']].map(([v,l])=>`<button class="${(settings.sizeSel||0)===v?'on':''}" onclick="setGameSize(${v})">${l}</button>`).join('')}</div>`; }
+function sizeSeg(){ const n=autoSize(); return `<div class="seg szseg">${[[0,`自動<br><small>${settings.sizeSel?'おまかせ':'今は'+n+'穴'}</small>`],[10,'10穴'],[15,'15穴'],[20,'20穴'],[30,'30穴']].map(([v,l])=>`<button class="${(settings.sizeSel||0)===v?'on':!settings.sizeSel&&v===n?'as':''}" onclick="setGameSize(${v})">${l}</button>`).join('')}</div>`; }
 function curCard(){ const it=ITEMS.find(x=>x.id===queue[qIdx]); const ask=askSet[it.id]; if(!ask)return it;
   return {...it,blanks:it.blanks.filter(b=>ask.includes(b.bid)),
     parts:it.parts.map(p=>p.t==='blank'&&!ask.includes(p.bid)?{t:'text',v:p.v}:p)}; }
@@ -545,7 +571,7 @@ function getPlan(next){ // 今日の論点。解き切れなかった論点は�
   const ok=new Set(komasIn().map(k=>k.id)), today=dayKey(); let p=plan||{day:'',kids:[]}; const kids=p.kids.filter(k=>ok.has(k)), open=kids.filter(k=>!lapOver(k));
   let ks=next?[]:p.day===today?kids:open; if(!ks.length) ks=makePair();
   if(p.day!==today||ks.join()!==p.kids.join()){ plan={...p,day:today,kids:ks}; LS.set('plan',plan); } return plan||p; }
-const rvCap=()=>settings.rvMax||9999, rvToday=()=>plan&&plan.rv&&plan.rv.day===dayKey()?plan.rv.n:0;
+const rvCap=()=>settings.rvMax==='a'?autoNow().rv:settings.rvMax||9999, rvToday=()=>plan&&plan.rv&&plan.rv.day===dayKey()?plan.rv.n:0;
 function rvAdd(n){ plan={...getPlan(),rv:{day:dayKey(),n:rvToday()+n}}; LS.set('plan',plan); }
 function rvPool(){ // 復習：一度答えた穴のうち期日が来たもの。1〜2穴だけの問題は、期日の近い穴を足して3穴まで。2周目以降の今日の論点は、どうせ全部解くので除く
   const r=dayRange(), skip=getPlan().kids.filter(k=>(laps[k]||{}).start&&!lapOver(k)), sc=scorer(), out=[];
@@ -562,7 +588,7 @@ function nextStep(){ // 今日の論点 → 復習 → 次の2論点（自分で
   const cap=rvCap()-rvToday(), rv=cap>0?rvPicks(cap):[]; if(rv.length) return {type:'review',picks:rv,label:'復習'};
   return {type:'done',label:''}; }
 
-// ===== 今日のクエスト：最低ノルマ10穴・今日の2論点・復習 =====
+// ===== 今日の目標：最低ノルマ10穴・今日の2論点・復習 =====
 // quest={day,n:今日解いた穴数,kids,t:2論点の穴数,r:復習の穴数,key:出題の範囲,ok:{t,r}}。量はその日の最初に決め、達成したら動かさない
 const Q_MIN=10, Q_BASE=200, Q_NAME={t:'新規論点',r:'復習'};
 let quest=LS.get('quest',null);
@@ -577,14 +603,14 @@ function getQuest(){ const p=getPlan(), day=dayKey(), key=impSel().join('')+rvCa
   if(JSON.stringify(q)!==old) LS.set('quest',q); return {n:q.n,t:q.t,r:q.r,td:q.t-tl,rd:q.r-rl,got,all:q.n>=Q_MIN&&!tl&&!rl}; }
 function qSlots(){ return GS.get('qslots',[]); }
 function questCard(){ if(!ITEMS.length) return ''; const q=getQuest(), wait=qSlots().length, left=Math.max(Math.max(0,Q_MIN-q.n),q.t-q.td+q.r-q.rd);
-  const S=[['m',24,'最低ノルマ',Math.min(q.n,Q_MIN),Q_MIN,''],['t',43,quest.kids.length===1?'新規1論点':'新規2論点',q.td,q.t,'スロット1回'],['r',33,'復習',q.rd,q.r,'スロット1回']];
-  return `<div class="quest ${q.all?'all':''}"><div class="qh"><b>${q.all?'今日のクエスト達成！':'今日のクエスト'}</b><span>${q.all?`今日 ${q.n}穴`:`あと${left}穴で全達成`}</span></div>
-    <div class="qb" role="img" aria-label="${S.map(x=>x[2]+(x[4]?x[3]+'/'+x[4]+'穴':'今日はなし')).join('、')}">${S.map(([c,w,,v,n])=>`<div class="${c}" style="flex:${w}"><i style="width:${n?Math.min(100,v/n*100):100}%" class="${n?'':'non'}"></i></div>`).join('')}</div>
-    <div class="ql">${S.map(([c,w,l,v,n,g])=>`<div class="${c}" style="flex:${w}"><b>${l}</b><strong>${n?`${v}/${n}穴`:'今日はなし'}</strong><small>${n?v>=n?`<em>${icon('check')}達成</em>`:g||'まずここ':'達成あつかい'}</small></div>`).join('')}</div>
+  const S=[[24,'最低ノルマ',Math.min(q.n,Q_MIN),Q_MIN],[43,quest.kids.length===1?'新規1論点':'新規2論点',q.td,q.t],[33,'復習',q.rd,q.r]];
+  return `<div class="quest ${q.all?'all':''}"><div class="qh"><b>${q.all?'今日の目標達成！':'今日の目標'}</b><span>${q.all?`今日 ${q.n}穴`:`あと${left}穴で全達成`}</span></div>
+    <div class="qb" role="img" aria-label="${S.map(x=>x[1]+(x[3]?x[2]+'/'+x[3]+'穴':'今日はなし')).join('、')}">${S.map(([w,,v,n])=>`<div style="flex:${w}"><i style="left:${n?Math.min(100,v/n*100):0}%" class="${n?'':'non'}"></i></div>`).join('')}</div>
+    <div class="ql">${S.map(([w,l,v,n])=>`<div style="flex:${w}"><b>${l}</b><strong>${n?`${v}/${n}穴${v>=n?icon('check'):''}`:'今日はなし'}</strong></div>`).join('')}</div>
     ${wait?`<button class="big gold" onclick="goQSlot()"><span>ごほうびスロットを回す（${wait}回）</span></button>`:''}</div>`; }
 function goQSlot(){ if(!qSlots().length) return; settlePending(); view='qslot'; render(); }
 function renderQSlot(){ const q=qSlots()[0]; if(!q){ view='home'; return render(); }
-  app.innerHTML=`<div class="verdict ok"><div class="vt">QUEST CLEARED</div><div class="vs" style="font-size:17px;margin-top:10px">${escHtml(q.title)} ・ ${Q_NAME[q.kind]}を達成しました</div></div>${slotHtml()}<p class="hint" style="text-align:center">基本${Q_BASE}pt。そろうと最大5倍の${(Q_BASE*5).toLocaleString()}ptです。</p>`;
+  app.innerHTML=`<div class="verdict ok"><div class="vt">GOAL CLEARED</div><div class="vs" style="font-size:17px;margin-top:10px">${escHtml(q.title)} ・ ${Q_NAME[q.kind]}を達成しました</div></div>${slotHtml()}<p class="hint" style="text-align:center">基本${Q_BASE}pt。そろうと最大5倍の${(Q_BASE*5).toLocaleString()}ptです。</p>`;
   slotStart({base:Q_BASE,out:outOf(q),quest:true},'あとで回す'); }
 
 function todayStr(){const d=dOf(Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -646,7 +672,7 @@ function saveSubject(){
 function deleteSubject(){
   if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
   const id=subjEdit.id;
-  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books','quest'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books','quest','autoSet'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
   subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
   if(currentSubjectId===id) switchSubject(subjects[0].id);
   view='subjects'; render();
@@ -814,7 +840,7 @@ const slim=(label,act,dis,ic='')=>`<button class="slim" ${dis?'disabled':''} onc
 function setDock(html){ $('#dock').innerHTML=html; fitPad(); }
 // 場所は「科目(scope)」×「ページ(view)」。下から 科目 → 中分類 → 小分類 の3段。並びはどの科目でも同じで、どの科目からでも全部のページに入れる
 const GROUPS=[['learn','books','学習',[['home','今日'],['topics','論点一覧']]],['record','chart','記録',[['rec','記録表'],['mypage','成績'],['log','ログ'],['badges','メダル']]],['shelf','book','教材',[]],['rewards','gift','リワード',[]],['settings','gear','設定',[]]];
-const COMMON=['rewards','badges'], SUB_VIEWS={imps:'論点ごとの重要度',data:'バックアップ'};
+const COMMON=['rewards'], SUB_VIEWS={imps:'論点ごとの重要度',data:'バックアップ'};
 let scope=currentSubjectId, lastLeaf={learn:'home',record:'rec'}, navLv=GS.get('navLv',3); // navLv=下から何段見せるか（3=全部、0=すべて隠す）
 const pageOf=v=>v==='subjects'?'home':SUB_VIEWS[v]?'settings':v;
 const groupOf=v=>{ const p=pageOf(v); return GROUPS.find(g=>g[0]===p||g[3].some(x=>x[0]===p)); };
@@ -884,33 +910,45 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 3.3</p>`;
-  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'オート'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 3.4</p>`;
+  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
-const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st])=>`<button class="${on?'on':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
+const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
 const menuC=(ic,t,sub,act)=>`<button class="menu tap" onclick="${act}">${icon(ic)}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${icon('right')}</button>`;
 const secC=(t,h)=>`<h2 class="sec">${t}</h2>${h?`<p class="hint" style="margin:0 0 6px">${h}</p>`:''}`;
 function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけの設定の画面で使い回す
-  return `${segC('1ゲームの穴の数',[[0,'オート','flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st]))}
-    <p class="hint" style="margin:8px 0 0">オートは10穴から始め、正答率・速さ・手の止まり方を普段と比べて、10〜30穴の間で増減します。30分あくか日が変わると、10穴に戻ります。</p>
-    ${segC('出題レベル',[['オート（単語ごと）',S.mode==='auto',"setC('mode','auto')"],['マニュアル（一律）',S.mode==='manual',"setC('mode','manual')"]])}
+  return `${segC('1ゲームの穴の数',[[0,S.sizeSel?'自動':`自動<br><small>今は${autoSize()}穴</small>`,'flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st,!S.sizeSel&&v===autoSize()]))}
+    <p class="hint" style="margin:8px 0 0">自動は10穴から始め、正答率・速さ・手の止まり方を普段と比べて、10〜30穴の間で増減します。30分あくか日が変わると、10穴に戻ります。</p>
+    ${segC('出題レベル',[['自動（単語ごと）',S.mode==='auto',"setC('mode','auto')"],['マニュアル（一律）',S.mode==='manual',"setC('mode','manual')"]])}
     ${S.mode==='manual'?segC('',[['b','Lv.1 頭文字'],['a','Lv.2 めくる'],['c','Lv.3 入力']].map(([v,l])=>[l,S.manualRank===v,`setC('manualRank','${v}')`])):'<p class="hint" style="margin:8px 0 0">初回はLv.1（頭文字ヒント）。正答でLv.2（めくる）、Lv.3（タイピング）へ上がり、誤答で1つ下がります。</p>'}
-    ${segC('クリアに必要な正答率（自動は試験日に向けて上がります）',[[0,'自動 '+autoClearRate()+'%'],[75,'75'],[80,'80'],[85,'85'],[90,'90'],[95,'95']].map(([v,l])=>[l,(S.clearRate||0)===v,`setC('clearRate',${v})`,v?'':'flex:2']))}
+    ${segC('クリアに必要な正答率（自動は試験日に向けて上がります）',[[0,'自動'],[75,'75'],[80,'80'],[85,'85'],[90,'90'],[95,'95']].map(([v,l])=>[l,(S.clearRate||0)===v,`setC('clearRate',${v})`,'',!S.clearRate&&v===autoClearRate()]))}
     <div class="seg-lbl">おまかせ出題で重く見るもの</div>
-    ${[['f','忘却曲線','忘れていそう'],['w','苦手','正答率が低い'],['i','重要度','A→B→C']].map(([k,l,h])=>`<div class="pkr"><div><b>${l}</b><small>${h}</small></div>${segC('',['弱め','標準','強め'].map((t,v)=>[t,pickOf(k,S)===v,`setPick('${k}',${v})`]))}</div>`).join('')}
-    ${segC('1日の復習の上限（科目ごと）',[[15,'15穴'],[30,'30穴'],[45,'45穴'],[0,'なし']].map(([v,l])=>[l,(S.rvMax??30)===v,`setC('rvMax',${v})`]))}
+    ${[['f','忘却曲線','忘れていそう'],['w','苦手','正答率が低い'],['i','重要度','A→B→C']].map(([k,l,h])=>`<div class="pkr"><div><b>${l}</b><small>${h}</small></div>${segC('',[['a','自動'],[0,'弱め'],[1,'標準'],[2,'強め']].map(([v,t])=>[t,pickRaw(k,S)===v,v==='a'?`setPick('${k}','a')`:`setPick('${k}',${v})`,'',pickRaw(k,S)==='a'&&pickOf(k,S)===v]))}</div>`).join('')}
+    <p class="hint" style="margin:8px 0 0">「自動」は、正答率・復習の残り・本番までの日数から、1日の最初に決めます。薄く光っているのが、今日の${escHtml(curSubject().title)}で選ばれている設定です。</p>
+    ${segC('1日の復習の上限（科目ごと）',[['a','自動'],[15,'15穴'],[30,'30穴'],[45,'45穴'],[0,'なし']].map(([v,l])=>[l,(S.rvMax??30)===v,v==='a'?"setC('rvMax','a')":`setC('rvMax',${v})`,'',S.rvMax==='a'&&autoNow().rv===v]))}
     <p class="hint" style="margin:8px 0 0">今日の2論点を解き終えると、忘れていそう・苦手・重要度の順に、この穴数まで復習が出ます。</p>
-    ${segC('復習の間隔（次に答えた時から変わります）',['短め','標準','長め'].map((t,v)=>[t,pickOf('v',S)===v,`setPick('v',${v})`]))}
+    ${segC('復習の間隔（次に答えた時から変わります）',[['a','自動'],[0,'短め'],[1,'標準'],[2,'長め']].map(([v,t])=>[t,pickRaw('v',S)===v,v==='a'?"setPick('v','a')":`setPick('v',${v})`,'',pickRaw('v',S)==='a'&&pickOf('v',S)===v]))}
     <p class="hint" style="margin:8px 0 0">標準では、続けて正解すると 1日→3日→約1週間→約2週間と延び、間違えると半日後に戻ります。本番が近づくと短くなります。</p>
     ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}`; }
-function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S); return [S.sizeSel?S.sizeSel+'穴':'穴数オート',S.mode==='auto'?'レベルはオート':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax??30?`1日${S.rvMax??30}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')],'忘却'+L[p('f')],'苦手'+L[p('w')],'重要度'+L[p('i')]].join(' ・ '); }
+function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'穴':'穴数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}穴まで）`:S.rvMax??30?`1日${S.rvMax??30}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i')].join(' ・ '); }
 function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs" role="group" aria-label="設定する対象">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${scope===id?'on':''}" aria-pressed="${scope===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
-function renderSettings(){ drawSettings(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
+function renderSettings(){ drawSettings(); wheels(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
+// 周回できるダイヤル：同じ数字の列をくり返し並べ、止まるたびに真ん中の列へ戻す
+const WH=44, WR=7;
+function wheels(){ const c=Math.round(cutH()*60); [['#whH',Math.floor(c/60)],['#whM',c%60]].forEach(([q,v])=>{ const e=$(q); if(!e) return; const n=+e.dataset.n, mid=Math.floor((n<30?WR*2+1:WR)/2);
+    e.innerHTML=[...Array((mid*2+1)*n)].map((_,i)=>`<i data-i="${i}">${String(i%n).padStart(2,'0')}</i>`).join(''); e.v=v; e.scrollTop=(mid*n+v)*WH;
+    const mark=()=>{ const i=Math.round(e.scrollTop/WH), o=e.querySelector('.on'); if(o)o.classList.remove('on'); if(e.children[i])e.children[i].classList.add('on'); e.v=i%n; cutBtn(); };
+    e.onscroll=()=>{ mark(); clearTimeout(e.t); e.t=setTimeout(()=>{ const i=Math.round(e.scrollTop/WH), g=mid*n+i%n; if(Math.abs(i-g)>=n) e.scrollTop=g*WH; },160); };
+    e.onclick=x=>{ const i=x.target.dataset.i; if(i!==undefined) e.scrollTo({top:i*WH,behavior:'smooth'}); };
+    e.onkeydown=x=>{ const d={ArrowUp:-1,ArrowDown:1}[x.key]; if(d){ x.preventDefault(); e.scrollTop+=d*WH; } }; mark(); }); }
+const cutPick=()=>$('#whH').v+$('#whM').v/60;
+function cutBtn(){ const b=$('#whB'), m=$('#whM'); if(!b||$('#whH').v===undefined||m.v===undefined) return; const h=cutPick(), same=hhmm(h)===hhmm(cutH()); b.disabled=same; b.innerHTML=same?`今は<br>${hhmm(h)}`:`${hhmm(h)}<br>に変える`; }
+function saveCut(){ const h=cutPick(); setDayCut(h); refresh(); toast(`1日の境目を${hhmm(h)}にしました`); }
 function drawSettings(){
   if(scope==='all'){
     app.innerHTML=`${tgBar()}${secC('バックアップ')}${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}
-      ${secC('1日の境目')}${segC('',[0,1,2,3,4,5,6].map(h=>[h+'時',cutH()===h,`setDayCut(${h});refresh()`]))}
-      <p class="hint" style="margin:8px 0 0">${cutH()?`${cutH()}時までに解いた分は、前の日の分になります。`:'夜中の0時に日付が変わります。'}クエスト・復習・連続日数・学習ログ・記録表のすべてに効きます。${dayCut[dayCut.length-1][0]>Date.now()?`<b>${new Date(dayCut[dayCut.length-1][0]).getHours()}時から切り替わります。</b>`:''}変える前の記録の日付は動きません。</p>
+      ${secC('1日の境目')}<div class="whs"><div class="whl" id="whH" data-n="24" role="listbox" aria-label="時" tabindex="0"></div><b>:</b><div class="whl" id="whM" data-n="60" role="listbox" aria-label="分" tabindex="0"></div><button class="whb" id="whB" onclick="saveCut()"></button></div>
+      <p class="hint" style="margin:8px 0 0">${cutH()?`${hhmm(cutH())}より前に解いた分は、前の日の分になります。`:'夜中の0時に日付が変わります。'}今日の目標・復習・連続日数・学習ログ・記録表のすべてに効きます。${dayCut[dayCut.length-1][0]>Date.now()?`<b>${fmtClock(dayCut[dayCut.length-1][0])}から切り替わります。</b>`:''}変える前の記録の日付は動きません。</p>
       ${secC('全科目の共通設定','「共通に合わせる」科目すべてに効きます。科目ごとに変えたい時は、上の「設定する対象」で科目を選びます。')}${commonCtl(common)}`;
     return; }
   const x=curSubject(), own=!!settings.own;
@@ -1007,7 +1045,7 @@ function renderCard(){
   const doneN=Object.keys(committedItems).length;
   app.innerHTML=`<div class="prog"><i style="width:${doneN/queue.length*100}%"></i></div>
     <div class="chead"><b>${escHtml(it.koma)}</b><span>${qIdx+1} / ${queue.length}</span></div>
-    <div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${settings.mode==='auto'?'オート':RANK_LV[settings.manualRank]+' 一律'}</span></div>
+    <div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${settings.mode==='auto'?'自動':RANK_LV[settings.manualRank]+' 一律'}</span></div>
     <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${bodyHtml}</div>
       <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta"><span>重要度 ${it.importance}</span><span>${it.blanks.length}穴 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
   setDock(`<div class="act"><div id="judgerow"></div><div id="controls"></div></div>
@@ -1424,6 +1462,9 @@ function kBadgeUps(before){ const out=[]; Object.keys(before).forEach(kid=>{ con
 const PICS={}; function pic(key,make,w,h,alt){ const u=PICS[key]||(PICS[key]=URL.createObjectURL(new Blob([make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}))); return `<img src="${u}" width="${w}" height="${h}" alt="${alt}">`; }
 const medalPic=(r,size)=>pic('m'+r.t+r.s,()=>INSIG.rankMedal(r.t,r.s,164),size,Math.round(size*86/82),rankName(r));
 function kBadge(k,l,size){ const r=achRank(l); return pic('b'+k+l,()=>INSIG.badge(k,l?r.t-1:0,r.s,kText(k,Math.max(0,l-1)),l>0,252),size,Math.round(size*59.5/126),`${KACH[k].n} ${l?rankName(r):'未獲得'}`); }
+// 未獲得：形と彫りの線だけが分かる濃いグレーに、色を1つずつ置きかえる
+const greyOf=v=>v.replace(/(\(?)#([0-9a-f]{6}|[0-9a-f]{3})\b/gi,(m,p,h)=>{ if(p) return m; if(h.length===3) h=[...h].map(c=>c+c).join(''); const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)), y=(.3*r+.59*g+.11*b)/255, k=Math.round(17+Math.pow(y,1.25)*62).toString(16).padStart(2,'0'), q=Math.round(20+Math.pow(y,1.25)*68).toString(16).padStart(2,'0'); return '#'+k+k+q; });
+const greyMedal=(r,size)=>pic('g'+r.t+r.s,()=>greyOf(INSIG.rankMedal(r.t,r.s,164)),size,Math.round(size*86/82),rankName(r)+' 未獲得');
 const rateCol=(ok,n)=>{ const f=x=>ok*100>=x*n; return f(95)?'#ffffff':f(85)?'#6fb1ff':f(75)?'#4fd08a':'#ff7b7b'; }; // エクセルと同じ4段階
 const mdOf=d=>{ const x=keyDate(d); return (x.getMonth()+1)+'/'+x.getDate(); }, dayNo=(a,x)=>{ const n=Math.round((keyDate(x.d)-keyDate(a[0].d))/DAY); return n?n+'日目':'初日'; };
 let myK=null, recPos=[0,0];
@@ -1474,7 +1515,7 @@ function finishGame(){
   Object.entries(L.koma).forEach(([kid,k])=>{ const before=komaRank(kid);
     // 同じ論点の合計が20穴たまるごとに1回判定する（少ない穴数のゲームでも昇格できるように）
     const p=before.acc||{ok:0,total:0}, a={ok:p.ok+k.ok,total:p.total+k.total};
-    if(a.total>=20){ const after=nextRank(before,a.ok,a.total); ranks[kid]=after; moves.push({name:k.name,before,after,acc:a}); }
+    if(a.total>=20){ const after=nextRank(before,a.ok,a.total); after.best=Math.max(before.best||0,rankVal(before),rankVal(after)); ranks[kid]=after; moves.push({name:k.name,before,after,acc:a}); }
     else { const after={...before,acc:a}; ranks[kid]=after; moves.push({name:k.name,before,after,wait:20-a.total}); } });
   LS.set('ranks',ranks); Object.entries(L.koma).forEach(([kid,k])=>histAdd(kid,k,Date.now(),ranks[kid],fastK[kid])); LS.set('hist',hist); const kbs=kBadgeUps(lvB);
   const focus=L.auto?focusAfter(L,ok,total,clear,tb.ratio):null;
@@ -1492,7 +1533,7 @@ function renderSessionEnd(){
   const need=Math.ceil(r.total*r.need/100);
   const tb=r.tb.ratio===null?'平均を計測中':(r.tb.rate>0?'+':'')+Math.round(r.tb.rate*100)+'%';
   const rows=r.moves.map(m=>{ const d=rankVal(m.after)-rankVal(m.before);
-    return `<div class="rankmove"><span>${escHtml(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?' <b class="up">昇格</b>':d<0?' <b class="down">1段降格</b>':''}</span></div>
+    return `<div class="rankmove mv"><span>${escHtml(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?' <b class="up">昇格</b>':d<0?' <b class="down">1段降格</b>':''}</span></div>
       <p class="hint" style="margin:0 0 8px">${m.wait?`あと${m.wait}穴で判定します。`:`たまった${m.acc.total}穴のうち${m.acc.ok}正解（${Math.floor(m.acc.ok/m.acc.total*100)}%）で判定しました。`}</p>`; }).join('');
   app.innerHTML=`
     <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEARED':'NOT CLEARED'}</div>
@@ -1501,7 +1542,7 @@ function renderSessionEnd(){
     ${r.clear?slotHtml():`<div class="sumbox quote"><div class="qt">${r.quote[0]}</div><div class="qs">${r.quote[1]}</div><div class="qm">${r.quote[2]}</div></div>`}
     ${r.laps.map(n=>`<div class="newbadge">「${escHtml(n)}」を最後まで解きました</div>`).join('')}<p class="voice">${r.voice}</p>
     ${r.focus?`<div class="nextsz"><b>次は${r.focus.next}穴${r.focus.next>r.focus.from?' ↑':r.focus.next<r.focus.from?' ↓':''}</b><span>${r.focus.why}</span></div>`:''}
-    ${r.quests.length?`<div class="newbadge">クエスト達成：${r.quests.map(k=>k==='m'?'最低ノルマ':Q_NAME[k]).join('・')}</div>`:''}
+    ${r.quests.length?`<div class="newbadge">目標達成：${r.quests.map(k=>k==='m'?'最低ノルマ':Q_NAME[k]).join('・')}</div>`:''}
     <div class="sumbox">
       <div class="sumrow"><span class="k">獲得ポイント</span><span class="v" id="gain">${r.gain}pt</span></div>
       ${r.clear?`<div class="sumrow"><span class="k">タイムボーナス</span><span class="v">${tb}</span></div>`:''}
@@ -1581,8 +1622,8 @@ function slotDone(again){
 function subHead(t){ return `<h1 class="pt">${t}</h1>`; }
 function renderRewards(){
   if(rwForm){ app.innerHTML=`${subHead('券を作る')}<div class="seg-lbl">券の名前</div><input class="subjinput" id="rwname" maxlength="30" placeholder="例：ビール1缶、映画1本">
-      <div class="seg-lbl">必要ポイント</div><input class="subjinput" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="例：1500">
-      <p class="hint">クリアしたゲームの正解1穴は、平均で15ptほどです。1500ptなら約100穴分です。</p>`;
+      <div class="seg-lbl">必要ポイント</div><input class="subjinput" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="例：1000">
+      <p class="hint">クリアしたゲームは、正解1穴＝10ptが基本です。1,000ptなら100穴分です。スロットで当たると、さらに増えます。</p>`;
     setNav(); setDock(`<div class="drow">${sq('close','やめる','rwForm=false;render()')}${big('この券を追加','addTicket()','gold','plus')}</div>`); return; }
   app.innerHTML=`
     <div class="hero" style="${heroBg('#eeb02c')};text-align:center"><small>いま使えるポイント</small><div style="font-size:48px;font-weight:800;line-height:1.2;color:var(--warn)">${wallet.points.toLocaleString()}<span style="font-size:20px"> pt</span></div></div>
@@ -1599,15 +1640,36 @@ function delTicket(i,el){ if(!twoStep(el))return; wallet.tickets.splice(i,1); sa
 function buyTicket(i){ const t=wallet.tickets[i]; if(!t||wallet.points<t.cost)return;
   wallet.points-=t.cost; wallet.coupons.push({name:t.name,at:Date.now()}); saveWallet(); renderRewards(); toast('券に交換しました'); }
 function useCoupon(i,el){ if(!twoStep(el))return; const c=wallet.coupons.splice(i,1)[0]; saveWallet(); renderRewards(); toast(`${c.name}を使いました`); }
+let bdTab='m';
+const ALLR=[{t:0,s:0},...[1,2,3,4,5,6].flatMap(t=>[1,2,3].map(x=>({t,s:x})))];
+function medalRows(sid){ const set=sid===currentSubjectId?settings:{...rawGet(sid,'settings',{})}, R=rawGet(sid,'ranks',{}), H=rawGet(sid,'hist',{}), on=new Set(komasOf(sid).map(k=>k.id));
+  return rawKomas(sid).map((k,i)=>({k,i,p:impOf(k,set),r:R[k.id]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0},h:H[k.id]||[]})).filter(x=>on.has(x.k.id)||x.h.length).sort((a,b)=>W[b.p]-W[a.p]||a.i-b.i)
+    .map(x=>({...x,done:!!(x.h.length||x.r.played),peak:Math.max(rankVal(x.r),x.r.best||0,...x.h.map(d=>rankVal({t:d.r[0],s:d.r[1]})))})); }
 function renderBadges(){
-  const best=Math.max(0,GS.get('bestRank',0),...subjects.flatMap(s=>Object.values(sget(s.id,'ranks',{})).map(rankVal))); GS.set('bestRank',best); const br=valRank(best);
-  app.innerHTML=`${Object.keys(ACH).map(k=>{ const l=achLevel(k), r=achRank(l), A=ACH[k], nx=A.at[l], pv=l?A.at[l-1]:0, val=A.v();
+  const tab=`<div class="seg" style="margin:0 0 12px">${[['m','論点のメダル'],['a','実績バッジ']].map(([v,l])=>`<button class="${bdTab===v?'on':''}" aria-pressed="${bdTab===v}" onclick="bdTab='${v}';render();scrollTo(0,0)">${l}</button>`).join('')}</div>`;
+  if(bdTab==='a'){ app.innerHTML=`${tab}${Object.keys(ACH).map(k=>{ const l=achLevel(k), r=achRank(l), A=ACH[k], nx=A.at[l], pv=l?A.at[l-1]:0, val=A.v();
       return `<div class="sumbox ach"><div class="chead"><b>${A.n}</b><span style="color:${TIERS[r.t].c};font-weight:700">${l?rankName(r):'未獲得'}</span></div><div class="achb">${achBadge(k,l,280)}</div>
         ${nx?`<div class="bar"><i style="width:${Math.min(100,(val-pv)/(nx-pv)*100)}%"></i></div><p class="hint" style="margin:6px 0 0">次は${rankName(achRank(l+1))}（${achText(k,l)}）。あと${(nx-val).toLocaleString()}${k==='p'?'pt':k==='d'?'日':'回'}</p>`:'<p class="hint" style="margin:6px 0 0">最高ランクに到達しました。</p>'}
-        <div class="ladder">${[1,2,3,4,5].map(t=>`<div class="${r.t>=t?'on':''}">${pic('a'+k+t,()=>INSIG.badge(k,t-1,1,achText(k,t*3-3),true,252),58,27,TIERS[t].n)}<span>${A.at[t*3-3].toLocaleString()}</span></div>`).join('')}</div></div>`; }).join('')}
-    <div class="seg-lbl">論点のランク（これまでの最高：${best?rankName(br):'ノービス'}）</div>${[1,2,3,4,5,6].map(t=>`<div class="mrow"><div class="mhd"><b style="color:${TIERS[t].c}">${TIERS[t].n}</b><span>${t===6?'正答率100%':`正答率${TIERS[t].r}%以上`}</span></div><div class="bgrid">${[1,2,3].map(x=>{ const on=best>=(t-1)*3+x; return `<div class="bd ${on?'on':''}">${medalPic({t,s:x},92)}<span>${SUB[x]} ・ ${on?'獲得':'未獲得'}</span></div>`; }).join('')}</div></div>`).join('')}
-    <p class="note">連続日数は、全科目を通した最長の日数です。バッジは一度届くと下がりません。<br>累積ポイントは、券に交換しても減りません。</p>`;
+        <div class="ladder">${[1,2,3,4,5].map(t=>{ const on=r.t>=t, mk=()=>INSIG.badge(k,t-1,1,achText(k,t*3-3),true,252); return `<div class="${on?'on':''}">${pic((on?'a':'h')+k+t,on?mk:()=>greyOf(mk()),58,27,TIERS[t].n+(on?'':' 未獲得'))}<span>${A.at[t*3-3].toLocaleString()}</span></div>`; }).join('')}</div></div>`; }).join('')}
+    <p class="note">実績バッジは全科目共通です。一度届くと下がりません。<br>連続日数は、全科目を通した最長の日数です。累積ポイントは、券に交換しても減りません。</p>`; return; }
+  const l0=subjects.filter(x=>scope==='all'||x.id===scope).map(x=>({x,rows:medalRows(x.id)})).filter(d=>d.rows.length), real=l0.filter(d=>d.x.id!=='sample'), ds=real.length?real:l0;
+  if(!ds.length){ app.innerHTML=tab+'<p class="hint">教材を登録すると、ここに論点ごとのメダルが並びます。</p>'; return; }
+  app.innerHTML=`${tab}<p class="hint mtk" style="margin:0 0 10px"><span><i class="now"></i>今のランク</span><span>色つき：獲得済み</span><span>グレー：未獲得</span></p>
+    <div class="mth"><div class="mtn">論点</div><div class="mtv"><div id="mti">${TIERS.map((t,i)=>`<div class="${i?'g':'g g0'}"><b style="color:${t.c}">${t.n}</b><small>${i?'<u>Ⅰ</u><u>Ⅱ</u><u>Ⅲ</u>':'&nbsp;'}</small></div>`).join('')}</div></div></div>
+    <div class="mtw" tabindex="0" role="region" aria-label="論点ごとのメダル。横に動かせます" onscroll="$('#mti').style.transform='translateX('+-this.scrollLeft+'px)'">${ds.map(({x,rows})=>`${scope==='all'?`<div class="mts"><span>${escHtml(x.title)}</span></div>`:''}${rows.map(d=>{ const v=rankVal(d.r);
+      return `<div class="mtr"><div class="mtn"><b>${escHtml(d.k.name)}</b><small>重要度${d.p}</small></div><div class="mtb"><button onclick="medalHint('${x.id}','${d.k.id}')" aria-label="${escHtml(d.k.name)}の次の昇格までのヒント">?</button></div>${ALLR.map((r,i)=>`<div class="mc ${i&&r.s<2?'d':''} ${d.done&&v===i?'now':''}">${d.done&&i<=d.peak?medalPic(r,44):greyMedal(r,44)}</div>`).join('')}</div>`; }).join('')}`).join('')}</div>
+    <p class="note" style="text-align:left">ランクが下がっても、一度獲得したメダルは色つきのまま残ります。飛び級で通り過ぎたメダルも獲得済みにします。</p>`;
 }
+// 次の昇格の条件。判定は同じ論点で20穴たまるごと。20穴ちょうどで判定した時の、許されるミスの数で示す
+function nextUp(r){ const need=r.t===6&&r.s===3?null:TIERS[r.t&&r.s<3?r.t:r.t+1].r; if(need===null) return null; const a=r.acc||{ok:0,total:0}, left=20-a.total, ok=Math.ceil(need*20/100-1e-9), miss=20-ok-(a.total-a.ok);
+  return {need,to:nextRank({...r,run:r.run||[0,0,0,0,0,0,0]},need,100),a,left,miss}; }
+function medalHint(sid,kid){ const d=medalRows(sid).find(x=>x.k.id===kid), u=nextUp(d.r); let big,sub;
+  if(!u){ big='最高ランクに到達しています'; sub='次の判定でも全問正解なら、マスターⅢのままです。'; }
+  else { const to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
+    if(u.miss<0){ big=`まず、あと${u.left}穴で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20穴の判定では${to}に届きません。次の20穴で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と昇格です。`; }
+    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に昇格`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。必要な正答率は${u.need===100?'100%':u.need+'%以上'}です。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
+  const e=document.createElement('div'); e.id='mh'; e.innerHTML=`<div class="mhb" role="dialog" aria-modal="true" aria-label="次の昇格までのヒント"><div class="mhn">${escHtml(d.k.name)}</div><div class="mhm">${medalPic(d.r,76)}${u?`<span>→</span>${medalPic(u.to,96)}`:''}</div><p class="mht">${big}</p><p class="hint" style="margin:0 0 16px">${sub}</p><button class="big">閉じる</button></div>`;
+  e.onclick=x=>{ if(x.target===e||x.target.closest('button')) e.remove(); }; document.body.appendChild(e); e.querySelector('button').focus(); }
 
 // ===== 学習時間の自動計測：問題の画面を開き、操作している間だけ数える =====
 // studyLog = {日付:{科目ID:{s:秒,a:開始時刻,z:終了時刻,k:[論点名]}}}（全科目共通で保存）
@@ -1743,7 +1805,7 @@ function renderMy(){
       <div class="sumbox">${row('最後にプレイした日',lastText(d))}${row('遊んだゲーム',d.n+'ゲーム')}${row('全期間の正答率',pct(d.all))}${row('学習時間の累計',minText(d.time))}${row('復習待ち',d.due+'問')}</div>
       <div class="seg-lbl">出題レベル別の時間（正解した穴の平均）</div><div class="stats" style="margin:6px 0 14px">${lv}</div>
       ${d.weak.length?`<div class="seg-lbl">まちがいが多い単語</div><div class="sumbox" style="margin-top:6px">${d.weak.slice(0,5).map(w=>row(`${escHtml(w.w)}<br><small>${escHtml(w.q)}</small>`,`${w.ok}/${w.n}正解`)).join('')}</div>`:''}
-      <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}</span><span>${rankChip(t.r)} ${pct(t.rate)}</span></div>`).join('')}</div>
+      <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}</span><span class="rkr">${rankChip(t.r)}<b>${pct(t.rate)}</b></span></div>`).join('')}</div>
       <p class="note">平均正答率と平均時間は、直近10ゲームの数字です。</p>`; }
   app.innerHTML=list.length&&h?h:'<p class="hint">教材を読み込んで問題を解くと、ここに成績が出ます。</p>';
 }
