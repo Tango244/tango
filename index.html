@@ -183,7 +183,8 @@
   .brb{position:sticky;top:env(safe-area-inset-top);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:#123a2b;border-bottom:2px solid #39c07a;}.brb b{display:block;font-size:18px;color:#8ff0bd;letter-spacing:.04em;}.brb small{font-size:12px;color:#b9dccb;}.brb button{flex:none;display:flex;align-items:center;gap:2px;min-height:44px;padding:0 8px 0 14px;border-radius:12px;border:1px solid #39c07a;background:none;color:#8ff0bd;font-size:14px;font-weight:700;font-family:inherit;}.brb svg{width:18px;height:18px;}
   .brb.cf{background:#2f1c52;border-color:#a56bff;}.brb.cf b{color:#d6b8ff;}.brb.cf small{color:#c9b9e6;}.brb.cf button{border-color:#a56bff;color:#d6b8ff;}
   .askb{position:fixed;inset:0;z-index:90;background:rgba(4,6,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;}.askb .slim{width:100%;margin-top:10px;min-height:52px;justify-content:center;font-size:15px;}
-  .brv:not(.hint){color:#8ff0bd;border-color:#39c07a;background:rgba(57,192,122,.14);font-weight:700;}.bra{gap:8px;}.bra .slim{flex:1;min-height:56px;font-size:15px;}
+  .brv:not(.hint){color:#8ff0bd;border-color:#39c07a;background:rgba(57,192,122,.14);font-weight:700;}.bra{gap:8px;}.bra .slim{flex:1;min-height:56px;font-size:15px;}.bra .all{color:#8ff0bd;border-color:#39c07a;background:rgba(57,192,122,.14);font-weight:700;}.bra .all.cf{color:#f0dfff;border-color:#b27bff;background:rgba(165,107,255,.34);}
+  .okw{color:var(--good);font-weight:700;}
   .brv.ng:not(.hint){color:#f0dfff;border-color:#b27bff;background:rgba(165,107,255,.34);}.brv.ng.hint{border-color:#b27bff;}
   .mtk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;}.mtk i{display:inline-block;width:13px;height:13px;border:2px solid var(--warn);border-radius:4px;vertical-align:-2px;margin-right:5px;}
   .mtw{position:relative;overflow:auto;margin:0 -16px -24px;overscroll-behavior:contain;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;}.mtw:focus{outline:none;}
@@ -998,7 +999,7 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.6</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.8</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'穴')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1143,13 +1144,14 @@ let cfm=null; // {list:[{id,ng:[まちがえた穴]}],i,hid}
 function renderConfirm(){ const c=cfm.list[cfm.i], it=ITEMS.find(x=>x.id===c.id), n=cfm.list.length, last=cfm.i===n-1;
   app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ ${cfm.i+1} / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
     <div class="chead"><b>${escHtml(it.koma)}</b></div><div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>ミス ${c.ng.length}穴</span></div>
-    <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${it.parts.map(p=>p.t==='text'||!c.ng.includes(p.bid)?escHtml(p.v):`<span class="blank brv ng" role="button" tabindex="0" data-bid="${p.bid}" onclick="cfTap('${p.bid}')"></span>`).join('')}</div>
+    <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${it.parts.map(p=>p.t==='text'?escHtml(p.v):!c.ng.includes(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:`<span class="blank brv ng" role="button" tabindex="0" data-bid="${p.bid}" onclick="cfTap('${p.bid}')"></span>`).join('')}</div>
       <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}穴のうちミス${c.ng.length}穴</span></div></div>
-    <p class="hint" style="text-align:center">紫の所が、まちがえた穴です。タップすると、頭文字だけにできます。</p>`;
-  setDock(`${last?`<div class="drow">${big('結果を見る','cfEnd()','','chart')}</div>`:''}
+    <p class="hint" style="text-align:center">紫はまちがえた穴、緑の文字は正解した穴です。紫の所をタップすると、頭文字だけにできます。</p>`;
+  setDock(`<div class="drow bra"><button class="slim all cf" onclick="cfAll(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="cfAll(true)">${icon('eyeoff')}全てを隠す</button></div>${last?`<div class="drow">${big('結果を見る','cfEnd()','','chart')}</div>`:''}
     <div class="drow cardrow">${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','cfMove(-1)',!cfm.i,'left')}${slim('次の問','cfMove(1)',last,'right')}</div>`); cfDraw(); }
 function cfDraw(){ const it=ITEMS.find(x=>x.id===cfm.list[cfm.i].id); document.querySelectorAll('.brv').forEach(e=>{ const p=it.parts.find(x=>x.bid===e.dataset.bid), h=cfm.hid.has(p.bid); e.classList.toggle('hint',h); e.textContent=h?p.v.charAt(0)+'…':p.v; }); }
 function cfTap(b){ if(!cfm.hid.delete(b)) cfm.hid.add(b); cfDraw(); }
+function cfAll(h){ cfm.hid=new Set(h?cfm.list[cfm.i].ng:[]); cfDraw(); }
 function cfMove(d){ cfm.i=Math.max(0,Math.min(cfm.list.length-1,cfm.i+d)); cfm.hid=new Set(); render(); }
 function cfSkip(){ const r=cfm.list.length-1-cfm.i; if(!r) return cfEnd(); askBox('確認モードを終えますか？',`まだ見直していない問題が${r}問あります。`,'終えて結果を見る','確認を続ける',cfEnd); }
 function cfEnd(){ cfm=null; view='sessionend'; render(); if(result&&!result.clear) setTimeout(showEvents,900); }
@@ -1166,7 +1168,7 @@ function renderBrowse(){ const it=brw.list[brw.i], n=brw.list.length, last=brw.i
     <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${it.parts.map(p=>p.t==='text'?escHtml(p.v):`<span class="blank brv" role="button" tabindex="0" data-bid="${p.bid}" onclick="brTap('${p.bid}')"></span>`).join('')}</div>
       <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}穴</span></div></div>
     <p class="hint" style="text-align:center">緑の所をタップすると、頭文字だけにできます。</p>`;
-  setDock(`<div class="drow bra"><button class="slim" onclick="brAll(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="brAll(true)">${icon('eyeoff')}全てを隠す</button></div>
+  setDock(`<div class="drow bra"><button class="slim all" onclick="brAll(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="brAll(true)">${icon('eyeoff')}全てを隠す</button></div>
     ${last?`<div class="drow">${big('問題を始める','brEnd()','','play')}</div>`:''}
     <div class="drow cardrow">${slim('終了','brQuit()',false,'close')}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','brMove(-1)',!brw.i,'left')}${slim('次の問','brMove(1)',last,'right')}</div>`); brDraw(); }
 function brDraw(){ const it=brw.list[brw.i]; document.querySelectorAll('.brv').forEach(e=>{ const p=it.parts.find(x=>x.bid===e.dataset.bid), h=brw.hid.has(p.bid); e.classList.toggle('hint',h); e.textContent=h?p.v.charAt(0)+'…':p.v; e.setAttribute('aria-label',h?'頭文字だけ表示中':p.v); }); }
