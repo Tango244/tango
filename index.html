@@ -422,7 +422,7 @@ function initSrs(id){ if(!srs[id]) srs[id]={interval:0,due:0,reps:0,ease:2.3}; r
 ITEMS.forEach(it=>initSrs(it.id));
 
 let stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
-const CKEYS=['mode','manualRank','sizeSel','pick','clearRate','autoScroll','rvMax','newK'], CBASE={newK:'a',rvMax:'a',mode:'auto',manualRank:'b',sizeSel:0,pick:{f:'a',w:'a',i:'a',v:'a'},clearRate:0,autoScroll:true}; // 全科目で共通にできる項目
+const CKEYS=['mode','manualRank','sizeSel','pick','clearRate','autoScroll','rvMax','newK','confirm'], CBASE={confirm:true,newK:'a',rvMax:'a',mode:'auto',manualRank:'b',sizeSel:0,pick:{f:'a',w:'a',i:'a',v:'a'},clearRate:0,autoScroll:true}; // 全科目で共通にできる項目
 const cOf=x=>{ const o={}; CKEYS.forEach(k=>o[k]=x&&x[k]!==undefined?x[k]:CBASE[k]); return o; };
 let common=GS.get('common',null);
 if(!common){ // 1.9までの設定を引き継ぐ：いま使っている科目の設定を共通にし、違う設定にしていた科目はその科目だけの設定として残す
@@ -430,6 +430,7 @@ if(!common){ // 1.9までの設定を引き継ぐ：いま使っている科目�
 if(!GS.get('autoV2',0)){ // 3.8：自動がある項目をすべて自動にし、科目ごとの切り離しを解く（一度だけ）
   common={...cOf(null),autoScroll:common.autoScroll!==false}; GS.set('common',common);
   subjects.forEach(x=>{ const key='zhs_'+x.id+'_settings'; try{ const o=JSON.parse(localStorage.getItem(key)); if(o){ delete o.own; delete o.impSel; CKEYS.forEach(k=>delete o[k]); localStorage.setItem(key,JSON.stringify(o)); } }catch(e){} }); GS.set('autoV2',1); }
+common={...common,...cOf(common)}; // 後から増えた項目は、初期値で補う
 function effSet(o){ o=o||{}; return o.own?{...o,...cOf(o)}:{...o,...cOf(common)}; }
 let settings=effSet(LS.get('settings',{}));
 rebuildAllItems(); // 全状態の宣言後に項目を構築
@@ -997,7 +998,7 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.5</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.6</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'穴')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1020,8 +1021,10 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <p class="hint" style="margin:8px 0 0">今日の新規論点を解き終えると、この穴数まで復習が出ます。</p>
     ${segC('復習の間隔（次に答えた時から変わります）',[['a','自動'],[0,'短め'],[1,'標準'],[2,'長め']].map(([v,t])=>[t,pickRaw('v',S)===v,v==='a'?"setPick('v','a')":`setPick('v',${v})`,'',pickRaw('v',S)==='a'&&pickOf('v',S)===v]))}
     <p class="hint" style="margin:8px 0 0">続けて正解すると 1日→3日→約1週間→約2週間と延び、間違えると翌日に戻ります。「自動」は、あなたの忘れる速さに合わせて伸び縮みさせ、目標日に目標の精度を保てる時期に復習が来るようにします。</p>
+    ${segC('確認モード',[['あり',S.confirm!==false,"setC('confirm',true)"],['なし',S.confirm===false,"setC('confirm',false)"]])}
+    <p class="hint" style="margin:8px 0 0">「あり」は、1ゲームを最後まで解いた後に、まちがえた問題だけを文章ごと見直します。「なし」は、すぐに結果の画面へ進みます。</p>
     ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}`; }
-function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'穴':'穴数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}穴まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点')].join(' ・ '); }
+function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'穴':'穴数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}穴まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点'),'確認モードは'+(S.confirm===false?'なし':'あり')].join(' ・ '); }
 function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs" role="group" aria-label="設定する対象">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${scope===id?'on':''}" aria-pressed="${scope===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
 function renderSettings(){ drawSettings(); wheels(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
 // 周回できるダイヤル：同じ数字の列をくり返し並べ、止まるたびに真ん中の列へ戻す
@@ -1186,7 +1189,7 @@ let szOpen=false; function setGameSize(n){ szOpen=false; setC('sizeSel',n); }
 
 function srcText(it){ const k=KOMA_DATA.find(x=>x.id===it.komaId), b=booksOf(currentSubjectId).find(x=>x.id===bookOf(k)); return b.short+(it.src?' '+it.src:''); }
 function renderCard(){
-  if(qIdx>=queue.length){ finishGame(); if(sessionLog.miss.length){ cfm={list:sessionLog.miss,i:0,hid:new Set(),seen:0}; view='confirm'; window.scrollTo(0,0); return renderConfirm(); } view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
+  if(qIdx>=queue.length){ finishGame(); if(settings.confirm!==false&&sessionLog.miss.length){ cfm={list:sessionLog.miss,i:0,hid:new Set(),seen:0}; view='confirm'; window.scrollTo(0,0); return renderConfirm(); } view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
   const it=curCard();
   // 保存済みの判定状態を復元（小論点を移動しても保持）。無ければ初期化。
   if(cardProgress[it.id]){ curBlankStatus=Object.assign({},cardProgress[it.id]); }
