@@ -180,11 +180,16 @@
   .gl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:12px;color:var(--sub);}.gl b{color:var(--ink);font-size:14px;margin-left:4px;}
   .cardrow{gap:6px;}.cardrow .slim{flex:1;min-width:0;flex-direction:column;gap:2px;padding:7px 2px;min-height:56px;font-size:12px;white-space:nowrap;}
   #pz{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 18px);}.pzb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}.pzb svg{width:64px;height:64px;color:var(--accent);}.pzb h2{margin:14px 0 8px;font-size:24px;}.pzb p{margin:0;font-size:14px;line-height:1.7;color:var(--sub);}#pz .drow{width:100%;max-width:560px;margin:0 auto;}#pz .big{min-height:84px;font-size:20px;}
+  .brb{position:sticky;top:env(safe-area-inset-top);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:#123a2b;border-bottom:2px solid #39c07a;}.brb b{display:block;font-size:18px;color:#8ff0bd;letter-spacing:.04em;}.brb small{font-size:12px;color:#b9dccb;}.brb button{flex:none;display:flex;align-items:center;gap:2px;min-height:44px;padding:0 8px 0 14px;border-radius:12px;border:1px solid #39c07a;background:none;color:#8ff0bd;font-size:14px;font-weight:700;font-family:inherit;}.brb svg{width:18px;height:18px;}
+  .brb.cf{background:#2f1c52;border-color:#a56bff;}.brb.cf b{color:#d6b8ff;}.brb.cf small{color:#c9b9e6;}.brb.cf button{border-color:#a56bff;color:#d6b8ff;}
+  .askb{position:fixed;inset:0;z-index:90;background:rgba(4,6,10,.72);display:flex;align-items:center;justify-content:center;padding:20px;}.askb .slim{width:100%;margin-top:10px;min-height:52px;justify-content:center;font-size:15px;}
+  .brv:not(.hint){color:#8ff0bd;border-color:#39c07a;background:rgba(57,192,122,.14);font-weight:700;}.bra{gap:8px;}.bra .slim{flex:1;min-height:56px;font-size:15px;}
+  .brv.ng:not(.hint){color:#f0dfff;border-color:#b27bff;background:rgba(165,107,255,.34);}.brv.ng.hint{border-color:#b27bff;}
   .mtk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;}.mtk i{display:inline-block;width:13px;height:13px;border:2px solid var(--warn);border-radius:4px;vertical-align:-2px;margin-right:5px;}
   .mtw{position:relative;overflow:auto;margin:0 -16px -24px;overscroll-behavior:contain;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;}.mtw:focus{outline:none;}
   .mtg{position:sticky;top:0;height:0;width:1156px;z-index:3;}.mtg i,.mth>i{position:absolute;top:0;width:3px;height:calc(var(--h) - 2px);background:radial-gradient(circle,#8492ae 0 1px,transparent 1.4px) left top/3px 7px repeat-y;pointer-events:none;}.mth>i{height:100%;}
   .mth{position:sticky;top:0;z-index:6;display:flex;width:1156px;background:#0f1115;border-bottom:1px solid var(--line);}
-  .mth .mtn{display:flex;align-items:center;width:160px;color:var(--sub);font-size:13px;font-weight:700;position:sticky;left:0;z-index:2;}#mti{display:flex;}#mti .g{width:156px;text-align:center;padding:8px 0 5px;}#mti .g0{width:60px;}#mti b{font-size:14px;white-space:nowrap;}#mti .g0 b{font-size:13px;}#mti small{display:flex;font-size:12px;color:var(--sub);}#mti u{flex:1;text-decoration:none;}
+  .mth .mtn{display:flex;align-items:center;width:160px;color:var(--sub);font-size:13px;font-weight:700;position:sticky;left:0;z-index:2;}#mti{display:flex;}#mti .g{width:156px;text-align:center;padding:8px 0 5px;}#mti .g0{width:60px;}#mti b{font-size:14px;white-space:nowrap;}#mti .g0 b{font-size:11.5px;letter-spacing:-.03em;}#mti small{display:flex;font-size:11.5px;color:var(--sub);}#mti u{flex:1;text-decoration:none;}
   .mtr{display:flex;width:1156px;border-bottom:1px solid var(--line);}.mtn{flex:none;width:116px;padding:8px 4px 8px 16px;background:#0f1115;}.mtr .mtn{position:sticky;left:0;z-index:4;display:flex;flex-direction:column;justify-content:center;}.mtn b{font-size:13px;line-height:1.35;}.mtn small{font-size:12px;color:var(--sub);}
   .mte{width:1156px;position:relative;z-index:4;background:#0f1115;}.mte span{position:sticky;left:0;display:block;width:min(100vw,560px);padding:14px 16px 18px;font-size:12px;line-height:1.6;color:var(--sub);}
   .mtb{flex:none;width:44px;position:sticky;left:116px;z-index:4;background:#0f1115;display:flex;align-items:center;justify-content:center;}.mtb button{width:44px;height:52px;border:0;background:none;color:#9cc7ff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;}.mtb button::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(79,157,255,.6);background:rgba(79,157,255,.14);}
@@ -446,13 +451,14 @@ function scrollToBlank(bid){
 // mode: 'auto' | 'manual'
 
 const RANK_ORDER=['b','a','c'];
-const RANK_LABEL={b:'頭文字ヒント',a:'めくる',c:'タイピング'};
-const RANK_LV={b:'Lv.1',a:'Lv.2',c:'Lv.3'};
+const RANK_LABEL={v:'閲覧＋頭文字',b:'頭文字ヒント',a:'めくる',c:'タイピング'};
+const RANK_LV={v:'Lv.1',b:'Lv.2',a:'Lv.3',c:'Lv.4'};
 function rankUp(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.min(i+1,2)]; }
 function rankDown(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.max(i-1,0)]; }
 
 // effective rank for a blank this session (auto uses stored rank; manual overrides)
-function effRank(bid){ return settings.mode==='manual'? settings.manualRank : bs(bid).rank; }
+function effRank(bid){ const r=settings.mode==='manual'?settings.manualRank:bs(bid).rank; return r==='v'?'b':r; } // 出し方：Lv.1の問題も頭文字ヒントで聞く
+const lvKey=bid=>settings.mode==='manual'?settings.manualRank:!bs(bid).reps&&bs(bid).rank==='b'?'v':bs(bid).rank; // 表示と計測のレベル：初めて答える穴はLv.1
 
 // ---- importance weight & predicted score (blank mastery based) ----
 const W={A:3,B:2,C:1};
@@ -473,9 +479,9 @@ function predictedScore(){
 
 // ---- grading a blank ----
 function gradeBlank(bid,ok){
-  const b=bs(bid), gone=(Date.now()-b.last)/DAY; if(b.reps&&b.interval>=1&&gone>=.5){ rcl.push([b.interval,Math.round(gone*10)/10,ok?1:0]); rcl=rcl.slice(-400); LS.set('rcl',rcl); }
+  const b=bs(bid), first=!b.reps, gone=(Date.now()-b.last)/DAY; if(b.reps&&b.interval>=1&&gone>=.5){ rcl.push([b.interval,Math.round(gone*10)/10,ok?1:0]); rcl=rcl.slice(-400); LS.set('rcl',rcl); }
   b.reps++; b.last=Date.now(); if(ok)b.ok++;
-  if(ok){ b.rank=rankUp(b.rank);
+  if(ok){ if(!first) b.rank=rankUp(b.rank); // 初回（Lv.1）の正答はLv.2へ。表示はlvKeyが決める
     const long=Math.max(b.interval,Math.min(gone,b.interval*8)); if(b.keep){ b.interval=Math.max(1,b.keep); delete b.keep; } else if(b.interval===0)b.interval=1; else if(long<=1.5)b.interval=3; else b.interval=Math.max(3,Math.round((b.interval+(long-b.interval)*.7)*b.ease));
     b.ease=Math.min(2.8,b.ease+0.08);
   } else { b.rank=rankDown(b.rank); if(b.interval>=5) b.keep=Math.min(10,Math.round(b.interval*.2)); b.interval=0.5; b.ease=Math.max(1.6,b.ease-0.2); }
@@ -711,7 +717,7 @@ let committedItems={}; // itemId -> true（この回で確定済み）
 
 function render(){ timeTick(); window.scrollTo(0,0); setNav(); setDock('');
   if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
-  else if(view==='home')renderHome(); else if(view==='card')renderCard();
+  else if(view==='home')renderHome(); else if(view==='card')renderCard(); else if(view==='browse')renderBrowse(); else if(view==='confirm')renderConfirm();
   else if(view==='sessionend')renderSessionEnd(); else if(view==='qslot')renderQSlot(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='goal')renderGoal(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
   else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
   else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
@@ -753,7 +759,7 @@ function saveSubject(){
 function deleteSubject(){
   if(!subjEdit.confirmDel){ keepTitle(); subjEdit.confirmDel=true; render(); return; }
   const id=subjEdit.id;
-  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books','quest','autoSet','rcl','qlog','goal','sdays'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
+  ['komaData','blanks','srs','stats','userRanges','settings','session','ranks','speed','gameLog','hist','plan','laps','books','quest','autoSet','rcl','qlog','goal','sdays','browsed','brpos'].forEach(k=>{try{localStorage.removeItem('zhs_'+id+'_'+k)}catch(e){}});
   subjects=subjects.filter(s=>s.id!==id); GS.set('subjects',subjects);
   if(currentSubjectId===id) switchSubject(subjects[0].id);
   view='subjects'; render();
@@ -906,7 +912,7 @@ function editMove(d){ if(editingRange)editingRange=null; editIdx+=d; render(); }
 function finishEdit(){ editingRange=null; view='settings'; render(); }
 
 // ===== 画面の共通部品（v1.3）：上に情報、下に操作 =====
-const ICON={pause:'<path d="M8 5v14M16 5v14"/>',book:'<path d="M5 4.500A2.500 2.500 0 0 1 7.500 2H20v17H7.500A2.500 2.500 0 0 0 5 21.500zM5 21.500V4.500M20 19v3H7.500A2.500 2.500 0 0 1 5 19.500M9 7h7"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',chart:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',gift:'<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.800 7 3.500 11 3.500 12 9zM12 9c3 0 5-1.500 5-3.200C17 3.500 13 3.500 12 9z"/>',table:'<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M3.500 10h17M3.500 14.500h17M9.500 5v14"/>',medal:'<path d="M8 2l4 7 4-7M12 9"/><circle cx="12" cy="15.500" r="6"/><path d="M12 13v5"/>',
+const ICON={eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M4 4l16 16M9.500 5.300A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3.200 4M6.200 7.500A16.500 16.500 0 0 0 2 12s3.500 7 10 7a10 10 0 0 0 4.300-1M10 10a3 3 0 0 0 4 4"/>',pause:'<path d="M8 5v14M16 5v14"/>',book:'<path d="M5 4.500A2.500 2.500 0 0 1 7.500 2H20v17H7.500A2.500 2.500 0 0 0 5 21.500zM5 21.500V4.500M20 19v3H7.500A2.500 2.500 0 0 1 5 19.500M9 7h7"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',chart:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',gift:'<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.500 7 5.800 7 3.500 11 3.500 12 9zM12 9c3 0 5-1.500 5-3.200C17 3.500 13 3.500 12 9z"/>',table:'<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M3.500 10h17M3.500 14.500h17M9.500 5v14"/>',medal:'<path d="M8 2l4 7 4-7M12 9"/><circle cx="12" cy="15.500" r="6"/><path d="M12 13v5"/>',
   books:'<path d="M4 4h5v16H4zM9 4h5v16H9zM14.500 5l4.500-1 2.500 15-4.500 1z"/>',gear:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>',play:'<path d="M7 4l13 8-13 8z"/>',fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1.500-2 .5-6 2-9.500z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',again:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M4 6h6l2 2h8v11H4z"/>',save:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',check:'<path d="M5 13l5 5L20 6"/>'};
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -927,7 +933,7 @@ const pageOf=v=>v==='subjects'?'home':SUB_VIEWS[v]?'settings':v;
 const groupOf=v=>{ const p=pageOf(v); return GROUPS.find(g=>g[0]===p||g[3].some(x=>x[0]===p)); };
 function openSet(v,tg){ if(tg) scope=tg; if(scope!=='all'&&scope!==currentSubjectId) switchSubject(scope); ioMsg=''; restoreData=null; view=v||'settings'; render(); showEvents(); }
 function setNavLv(n){ navLv=n; GS.set('navLv',n); setNav(); fitPad(); }
-function setNav(){ const show=!['card','sessionend','qslot','edit','editpick','subjedit'].includes(view)&&!(view==='rewards'&&rwForm);
+function setNav(){ const show=!['card','browse','confirm','sessionend','qslot','edit','editpick','subjedit'].includes(view)&&!(view==='rewards'&&rwForm);
   if(view==='subjects') scope='all'; else if(view==='home') scope=currentSubjectId; else if(scope!=='all'&&!subjects.some(x=>x.id===scope)) scope=currentSubjectId;
   if(!show){ $('#crumb').innerHTML=''; $('#nav').innerHTML=''; return; }
   const g=groupOf(view), pg=pageOf(view), leaf=g[3].find(x=>x[0]===pg), sub=SUB_VIEWS[view], nm=view==='goal'?(scope==='all'?'全体':curSubject().title):COMMON.includes(view)?'全科目共通':scope==='all'||view==='data'?'全体':curSubject().title; if(leaf) lastLeaf[g[0]]=pg;
@@ -991,8 +997,8 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.3</p>`;
-  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':picksN(step.picks)+'穴 ・ '+escHtml(step.label)}</small></span></button></div>`);
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 4.5</p>`;
+  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'穴')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
 const menuC=(ic,t,sub,act)=>`<button class="menu tap" onclick="${act}">${icon(ic)}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${icon('right')}</button>`;
@@ -1003,7 +1009,7 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
   return `${segC('1ゲームの穴の数',[[0,S.sizeSel?'自動':`自動<br><small>今は${autoSize()}穴</small>`,'flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st,!S.sizeSel&&v===autoSize()]))}
     <p class="hint" style="margin:8px 0 0">自動は10穴から始め、正答率・速さ・手の止まり方を普段と比べて、10〜30穴の間で増減します。30分あくか日が変わると、最初の数に戻ります。1日の量が多い時は15穴から始めます。</p>
     ${segC('出題レベル',[['自動（単語ごと）',S.mode==='auto',"setC('mode','auto')"],['マニュアル（一律）',S.mode==='manual',"setC('mode','manual')"]])}
-    ${S.mode==='manual'?segC('',[['b','Lv.1 頭文字'],['a','Lv.2 めくる'],['c','Lv.3 入力']].map(([v,l])=>[l,S.manualRank===v,`setC('manualRank','${v}')`])):'<p class="hint" style="margin:8px 0 0">初回はLv.1（頭文字ヒント）。正答でLv.2（めくる）、Lv.3（タイピング）へ上がり、誤答で1つ下がります。</p>'}
+    ${S.mode==='manual'?segC('',[['v','Lv.1<br><small>閲覧</small>'],['b','Lv.2<br><small>頭文字</small>'],['a','Lv.3<br><small>めくる</small>'],['c','Lv.4<br><small>入力</small>']].map(([v,l])=>[l,S.manualRank===v,`setC('manualRank','${v}')`])):'<p class="hint" style="margin:8px 0 0">新規論点はLv.1です。答えが見える閲覧モードで論点を最後まで読んでから、頭文字ありの問題を解きます。2回目からはLv.2（頭文字）で、正答でLv.3（めくる）、Lv.4（入力）へ上がり、誤答で1つ下がります（Lv.2より下には戻りません）。</p>'}${S.mode==='manual'&&S.manualRank==='v'?'<p class="hint" style="margin:8px 0 0">毎回、そのゲームの問題を閲覧モードで読んでから、頭文字ありで解きます。</p>':''}
     ${segC('クリアに必要な正答率（自動は目標日に向けて上がります）',[[0,'自動'],[75,'75'],[80,'80'],[85,'85'],[90,'90'],[95,'95']].map(([v,l])=>[l,(S.clearRate||0)===v,`setC('clearRate',${v})`,'',!S.clearRate&&v===autoClearRate()]))}
     <div class="seg-lbl">おまかせ出題で重く見るもの</div>
     ${[['f','忘却曲線','忘れていそう'],['w','苦手','正答率が低い'],['i','重要度','A→B→C']].map(([k,l,h])=>`<div class="pkr"><div><b>${l}</b><small>${h}</small></div>${segC('',[['a','自動'],[0,'弱め'],[1,'標準'],[2,'強め']].map(([v,t])=>[t,pickRaw(k,S)===v,v==='a'?`setPick('${k}','a')`:`setPick('${k}',${v})`,'',pickRaw(k,S)==='a'&&pickOf(k,S)===v]))}</div>`).join('')}
@@ -1129,8 +1135,48 @@ function setC(k,v){ if(forAll()||!settings.own){ common[k]=v; GS.set('common',co
 function unOwn(id){ const o=rawGet(id,'settings',{}); delete o.own; localStorage.setItem('zhs_'+id+'_settings',JSON.stringify(o)); if(id===currentSubjectId) settings=effSet(o); refresh(); toast('共通の設定に合わせました'); }
 function setOwn(on){ settings.own=on; if(!on) Object.assign(settings,cOf(common)); LS.set('settings',settings); refresh(); }
 
-function beginGame(picks,name,kind){ queue=packGame(picks); if(!queue.length){toast('出題できる穴がありません');return;}
-  qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{},size:gameSize(),auto:!settings.sizeSel,stops:0,kind,laps:[],quests:[]};
+// ===== 確認モード：まちがえた穴がある問題だけを、文章ごと見直す。記録はゲームが終わった時点で保存済み =====
+let cfm=null; // {list:[{id,ng:[まちがえた穴]}],i,hid}
+function renderConfirm(){ const c=cfm.list[cfm.i], it=ITEMS.find(x=>x.id===c.id), n=cfm.list.length, last=cfm.i===n-1;
+  app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ ${cfm.i+1} / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
+    <div class="chead"><b>${escHtml(it.koma)}</b></div><div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>ミス ${c.ng.length}穴</span></div>
+    <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${it.parts.map(p=>p.t==='text'||!c.ng.includes(p.bid)?escHtml(p.v):`<span class="blank brv ng" role="button" tabindex="0" data-bid="${p.bid}" onclick="cfTap('${p.bid}')"></span>`).join('')}</div>
+      <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}穴のうちミス${c.ng.length}穴</span></div></div>
+    <p class="hint" style="text-align:center">紫の所が、まちがえた穴です。タップすると、頭文字だけにできます。</p>`;
+  setDock(`${last?`<div class="drow">${big('結果を見る','cfEnd()','','chart')}</div>`:''}
+    <div class="drow cardrow">${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','cfMove(-1)',!cfm.i,'left')}${slim('次の問','cfMove(1)',last,'right')}</div>`); cfDraw(); }
+function cfDraw(){ const it=ITEMS.find(x=>x.id===cfm.list[cfm.i].id); document.querySelectorAll('.brv').forEach(e=>{ const p=it.parts.find(x=>x.bid===e.dataset.bid), h=cfm.hid.has(p.bid); e.classList.toggle('hint',h); e.textContent=h?p.v.charAt(0)+'…':p.v; }); }
+function cfTap(b){ if(!cfm.hid.delete(b)) cfm.hid.add(b); cfDraw(); }
+function cfMove(d){ cfm.i=Math.max(0,Math.min(cfm.list.length-1,cfm.i+d)); cfm.hid=new Set(); render(); }
+function cfSkip(){ const r=cfm.list.length-1-cfm.i; if(!r) return cfEnd(); askBox('確認モードを終えますか？',`まだ見直していない問題が${r}問あります。`,'終えて結果を見る','確認を続ける',cfEnd); }
+function cfEnd(){ cfm=null; view='sessionend'; render(); if(result&&!result.clear) setTimeout(showEvents,900); }
+// ===== 閲覧モード：新規論点の最初に、答えが見える状態で論点を最後まで読む。終わると頭文字ありの問題が始まる =====
+let brw=null; // {kid,list,i,hid:隠した穴,go:始めるゲーム}
+const brSeen=()=>LS.get('browsed',{}), brPos=()=>LS.get('brpos',{}), freshItems=kid=>kItems(kid).filter(it=>it.blanks.some(b=>!seen(bs(b.bid))));
+function browseList(picks,kind){ if(!picks.length) return []; if(settings.mode==='manual') return settings.manualRank==='v'?[...new Set(picks.map(x=>x[0]))]:[];
+  const kid=picks[0][0].komaId; return kind==='topic'&&!brSeen()[kid]?freshItems(kid):[]; }
+function beginGame(picks,name,kind){ const l=browseList(picks,kind); if(!l.length) return startGame(picks,name,kind);
+  const auto=settings.mode!=='manual', kid=auto?picks[0][0].komaId:null, at=auto?l.findIndex(it=>it.id===brPos()[kid]):0; brw={kid,list:l,i:Math.max(0,at),hid:new Set(),go:[picks,name,kind]}; touchedAt=Date.now(); view='browse'; render(); }
+function renderBrowse(){ const it=brw.list[brw.i], n=brw.list.length, last=brw.i===n-1; if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:it.id});
+  app.innerHTML=`<div class="brb"><span><b>閲覧モード</b><small>答えを見ながら読む ・ ${brw.i+1} / ${n}問</small></span><button onclick="brSkip()">問題へ進む${icon('right')}</button></div>
+    <div class="chead"><b>${escHtml(it.koma)}</b></div><div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>Lv.1</span></div>
+    <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body" id="body">${it.parts.map(p=>p.t==='text'?escHtml(p.v):`<span class="blank brv" role="button" tabindex="0" data-bid="${p.bid}" onclick="brTap('${p.bid}')"></span>`).join('')}</div>
+      <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}穴</span></div></div>
+    <p class="hint" style="text-align:center">緑の所をタップすると、頭文字だけにできます。</p>`;
+  setDock(`<div class="drow bra"><button class="slim" onclick="brAll(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="brAll(true)">${icon('eyeoff')}全てを隠す</button></div>
+    ${last?`<div class="drow">${big('問題を始める','brEnd()','','play')}</div>`:''}
+    <div class="drow cardrow">${slim('終了','brQuit()',false,'close')}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','brMove(-1)',!brw.i,'left')}${slim('次の問','brMove(1)',last,'right')}</div>`); brDraw(); }
+function brDraw(){ const it=brw.list[brw.i]; document.querySelectorAll('.brv').forEach(e=>{ const p=it.parts.find(x=>x.bid===e.dataset.bid), h=brw.hid.has(p.bid); e.classList.toggle('hint',h); e.textContent=h?p.v.charAt(0)+'…':p.v; e.setAttribute('aria-label',h?'頭文字だけ表示中':p.v); }); }
+function brTap(bid){ if(!brw.hid.delete(bid)) brw.hid.add(bid); brDraw(); }
+function brAll(h){ brw.hid=new Set(h?brw.list[brw.i].blanks.map(b=>b.bid):[]); brDraw(); }
+function brMove(d){ brw.i=Math.max(0,Math.min(brw.list.length-1,brw.i+d)); brw.hid=new Set(); render(); }
+function askBox(t,sub,yes,no,fn){ const e=document.createElement('div'); e.className='askb'; e.id='ask'; e.innerHTML=`<div class="mhb" role="alertdialog" aria-modal="true" aria-label="${t}"><p class="mht">${t}</p><p class="hint" style="margin:0 0 18px">${sub}</p><button class="big" data-y="1">${yes}</button><button class="slim" data-n="1">${no}</button></div>`;
+  e.onclick=x=>{ const y=x.target.closest('[data-y]'); if(y||x.target===e||x.target.closest('[data-n]')) e.remove(); if(y) fn(); }; document.body.appendChild(e); e.querySelector('[data-n]').focus(); }
+function brSkip(){ const r=brw.list.length-1-brw.i; if(!r) return brEnd(); askBox('閲覧を終えて、問題を始めますか？',`まだ開いていない問題が${r}問あります。`,'問題を始める','閲覧を続ける',brEnd); }
+function brQuit(){ askBox('閲覧モードを終了しますか？',brw.kid?'今の場所を覚えていて、次はこの問題から続けられます。':'次に始める時は、最初の問題からになります。','終了する','閲覧を続ける',exitToMenu); }
+function brEnd(){ const {kid,go}=brw; if(kid){ LS.set('browsed',{...brSeen(),[kid]:Date.now()}); const p=brPos(); delete p[kid]; LS.set('brpos',p); } brw=null; startGame(...go); }
+function startGame(picks,name,kind){ queue=packGame(picks); if(!queue.length){toast('出題できる穴がありません');return;}
+  qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{},size:gameSize(),auto:!settings.sizeSel,stops:0,kind,laps:[],quests:[],miss:[]};
   touchedAt=Date.now(); view='card'; render(); }
 function startSession(){ const st=nextStep(); lastStart={type:'due'}; if(st.type==='done') return startNextPair(); beginGame(st.picks,st.label,st.type); }
 function startNextPair(){ getPlan(true); const kid=plan.kids.find(k=>!lapOver(k)); lastStart={type:'due'}; if(kid) return beginGame(topicPicks(kid),komaName(kid),'topic'); const rv=rvPicks(9999); beginGame(rv.length?rv:pickItems(ITEMS.filter(inSel)),'復習',rv.length?'review':''); } // 進む論点がなければ、上限を超えた復習か先取り
@@ -1140,7 +1186,7 @@ let szOpen=false; function setGameSize(n){ szOpen=false; setC('sizeSel',n); }
 
 function srcText(it){ const k=KOMA_DATA.find(x=>x.id===it.komaId), b=booksOf(currentSubjectId).find(x=>x.id===bookOf(k)); return b.short+(it.src?' '+it.src:''); }
 function renderCard(){
-  if(qIdx>=queue.length){ finishGame(); view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
+  if(qIdx>=queue.length){ finishGame(); if(sessionLog.miss.length){ cfm={list:sessionLog.miss,i:0,hid:new Set(),seen:0}; view='confirm'; window.scrollTo(0,0); return renderConfirm(); } view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
   const it=curCard();
   // 保存済みの判定状態を復元（小論点を移動しても保持）。無ければ初期化。
   if(cardProgress[it.id]){ curBlankStatus=Object.assign({},cardProgress[it.id]); }
@@ -1151,13 +1197,13 @@ function renderCard(){
   const bodyHtml=it.parts.map(p=>{
     if(p.t==='text')return escHtml(p.v);
     const r=effRank(p.bid), st=bs(p.bid);
-    const lvcls={b:'lv-b',a:'lv-a',c:'lv-c'}[r];
+    const lvcls={b:'lv-b',a:'lv-a',c:'lv-c'}[r], lv=RANK_LV[lvKey(p.bid)];
     const judged=curBlankStatus[p.bid]==='correct'||curBlankStatus[p.bid]==='wrong';
     if(judged){ const ok=curBlankStatus[p.bid]==='correct';
       return `<span class="blank shown judged" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="reopenJudged('${p.bid}')" style="border-color:${ok?'var(--good)':'var(--bad)'};color:${ok?'var(--good)':'var(--bad)'}">${p.v}${ok?' ○':' ×'}</span>`; }
-    if(r==='c'){ return `<input class="typing" data-bid="${p.bid}" placeholder="?" autocapitalize="off" autocomplete="off"><span class="lvtag ${lvcls}" style="margin-left:2px">Lv.3</span>`; }
+    if(r==='c'){ return `<input class="typing" data-bid="${p.bid}" placeholder="?" autocapitalize="off" autocomplete="off"><span class="lvtag ${lvcls}" style="margin-left:2px">${lv}</span>`; }
     const hint = r==='b'? p.v.charAt(0) : '';
-    return `<span class="blank ${r==='b'?'hint':''}" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="tapBlank(this)">${r==='b'?hint+'…':'■■'}<span class="lv">${RANK_LV[r]}</span></span>`;
+    return `<span class="blank ${r==='b'?'hint':''}" data-bid="${p.bid}" data-ans="${encodeURIComponent(p.v)}" onclick="tapBlank(this)">${r==='b'?hint+'…':'■■'}<span class="lv">${lv}</span></span>`;
   }).join('');
   const doneN=Object.keys(committedItems).length;
   app.innerHTML=`<div class="prog"><i style="width:${doneN/queue.length*100}%"></i></div>
@@ -1276,13 +1322,15 @@ function revealAll(){
 }
 // カードの全穴判定を確定し、ランク更新＆次へ
 function exitToMenu(){
+  if(view==='browse'){ brw=null; view='home'; return render(); } // 読んだ所は覚えていて、次はそこから
   // 現在のカードは未確定のまま破棄する。1穴でも解いてからやめた時は、次の穴数を1段減らす
   if(sessionLog.auto&&Object.keys(sessionLog.times).length) setFocus(sessionLog.size,-1);
   view='home'; render();
 }
 function commitCard(){
   const it=curCard(); getQuest();
-  let allOk=true; const wasOpen=!lapOver(it.komaId);
+  let allOk=true; const wasOpen=!lapOver(it.komaId), ng=it.blanks.filter(b=>curBlankStatus[b.bid]!=='correct').map(b=>b.bid);
+  if(ng.length) sessionLog.miss.push({id:it.id,ng});
   it.blanks.forEach(b=>{ const ok=curBlankStatus[b.bid]==='correct'; if(!ok)allOk=false;
     const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style,kid:it.komaId});
     const kk=sessionLog.koma[it.komaId]||(sessionLog.koma[it.komaId]={name:it.koma,ok:0,total:0}); kk.total++; if(ok)kk.ok++;
@@ -1322,7 +1370,7 @@ function clearRate(){ return settings.clearRate||autoClearRate(); }
 // ---- 回答時間：カードを開いた時／直前の判定から、答えを開くまで ----
 let clockAt=0, pausedAt=0;
 // 一時停止：回答時間と学習時間を両方止める。止めている間に考えられないよう、問題は隠す。手の止まりにも数えない
-function pauseGame(){ if(view!=='card'||pausedAt) return; timeTick(); tickAt=0; pausedAt=Date.now(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+function pauseGame(){ if(!['card','browse','confirm'].includes(view)||pausedAt) return; timeTick(); tickAt=0; pausedAt=Date.now(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   const e=document.createElement('div'); e.id='pz'; e.innerHTML=`<div class="pzb" role="dialog" aria-modal="true" aria-label="一時停止中">${icon('pause')}<h2>一時停止中</h2><p>回答時間と学習時間は止まっています。<br>問題は、考える時間に差が出ないよう隠しています。</p></div><div class="drow"><button class="big" id="pzgo" onclick="resumeGame()">${icon('play')}<span>再開する</span></button></div>`;
   document.body.appendChild(e); $('#pzgo').focus(); }
 function resumeGame(){ if(!pausedAt) return; const now=Date.now(); clockAt+=now-pausedAt; pausedAt=0; tickAt=0; touchedAt=now; $('#pz').remove(); }
@@ -1330,7 +1378,7 @@ function clockReset(){ clockAt=Date.now(); }
 function clockLap(bids){ // 1穴60秒で打ち切り（中断した時間を混ぜないため）
   if(!sessionLog||!sessionLog.times) return;
   const t=Math.min(60000,(Date.now()-clockAt)/Math.max(1,bids.length));
-  bids.forEach(b=>{ if(!sessionLog.times[b]) sessionLog.times[b]={t,style:effRank(b)}; });
+  bids.forEach(b=>{ if(!sessionLog.times[b]) sessionLog.times[b]={t,style:lvKey(b)}; });
 }
 document.addEventListener('visibilitychange',()=>{ if(pausedAt) return; if(!document.hidden) clockReset(); else if(view==='card'&&sessionLog.times) sessionLog.stops++; });
 const SPEED_MIN=20; // 平均とみなすのに必要な正解数
@@ -1349,10 +1397,10 @@ function learnSpeed(done){
 }
 
 // ---- 習熟ランク ----
-const TIERS=[{n:'ノービス',r:0,c:'#8a93a6'},{n:'ブロンズ',r:75,c:'#d08a4e'},{n:'シルバー',r:80,c:'#b4b4b0'},{n:'ゴールド',r:85,c:'#ffcf5c'},
+const TIERS=[{n:'ノーランク',r:0,c:'#8a93a6'},{n:'ブロンズ',r:75,c:'#d08a4e'},{n:'シルバー',r:80,c:'#b4b4b0'},{n:'ゴールド',r:85,c:'#ffcf5c'},
   {n:'プラチナ',r:90,c:'#eef4fb'},{n:'ダイヤ',r:95,c:'#a9c8ff'},{n:'マスター',r:100,c:'#ff7f73'}];
-const SUB=['','Ⅰ','Ⅱ','Ⅲ'];
-function rankName(r){ return TIERS[r.t].n+(r.t?SUB[r.s]:''); }
+const tierName=t=>TIERS[t].n+(t?'ランク':'');
+function rankName(r){ return tierName(r.t)+(r.t?' クラス'+r.s:''); }
 function rankVal(r){ return r.t?(r.t-1)*3+r.s:0; }
 function komaRank(kid){ return ranks[kid]||{t:0,s:0,run:[0,0,0,0,0,0,0],played:0}; }
 function rankChip(r){ return `<span class="rankchip" style="color:${TIERS[r.t].c};border-color:${TIERS[r.t].c}">${r.t?INSIG.icon(r.t,14):''}${rankName(r)}</span>`; }
@@ -1362,7 +1410,7 @@ function nextRank(cur,ok,total){
   if(r.t&&!hit(r.t)){ // 未達：1段だけ下げる
     if(r.s>1) r.s--; else { r.t--; r.s=r.t?3:0; }
   } else if(r.t&&r.s<3){ r.s++; }
-  else if(r.t<6&&hit(r.t+1)){ // 大ランク昇格：連続達成の数だけ小ランクを飛び級
+  else if(r.t<6&&hit(r.t+1)){ // ランク昇格：連続達成の数だけクラスを飛び級
     r.t++; r.s=Math.min(3,r.run[r.t]); }
   return r;
 }
@@ -1400,7 +1448,7 @@ const stars=(sub,p)=>[...Array(sub)].map((_,i)=>sakura(72,9+i*12.500,5.600,p,fal
 // 綬（リボン）：全メダル共通の形。bands=[左端からの位置,幅,色]を左右対称に並べる
 function ribbon(id,base,bands,p,back=true){ const u=k=>`url(#${k}${id})`, O='M17 3h30v16L32 29 17 19z';
   return `${back?`<ellipse cx="32" cy="27.300" rx="5.600" ry="3.600" fill="none" stroke="${p[4]}" stroke-width="1.700"/><ellipse cx="32" cy="27.300" rx="5.600" ry="3.600" fill="none" stroke="${p[2]}" stroke-width=".9"/>`:''}<clipPath id="c${id}"><path d="${O}"/></clipPath><g clip-path="url(#c${id})"><path d="${O}" fill="${base}"/>${bands.map(([x,w,c])=>`<rect x="${17+x}" y="3" width="${w}" height="27" fill="${c}"/><rect x="${f1(47-x-w)}" y="3" width="${w}" height="27" fill="${c}"/>`).join('')}<path d="${[...Array(12)].map((_,i)=>`M17 ${4.500+i*2}h30`).join('')}" stroke="#000" stroke-width=".45" opacity=".1"/><path d="${O}" fill="${u('s')}"/></g><rect x="13.500" y=".8" width="37" height="5.200" rx="2.200" fill="${u('b')}" stroke="${p[4]}" stroke-width=".6"/>`; }
-// 縁取り：花びらの先と谷の延長の10か所に、小ランクの数だけ極小の桜星を並べる。間隔は1周を(小ランク+1)×10等分した幅で、どの小ランクでも組と組の間がちょうど星1つ分あく
+// 縁取り：花びらの先と谷の延長の10か所に、クラスの数だけ極小の桜星を並べる。間隔は1周を(クラス+1)×10等分した幅で、どのクラスでも組と組の間がちょうど星1つ分あく
 function rim(id,p,sub){ if(!sub) return ''; const f=[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72})" d="M0 .2C-.6-.3-.95-1-.85-1.500-.75-1.850-.5-2.050-.35-2.100L0-1.700 .35-2.100C.5-2.050 .75-1.850 .85-1.500 .95-1 .6-.3 0 .2z"/>`).join(''); let o=`<defs><g id="q${id}"><g stroke="${p[4]}" stroke-width=".85" stroke-linejoin="round">${f}</g>${f}<circle r=".42" fill="${p[3]}"/></g></defs><g fill="${mix(p[1],p[0],.85)}">`;
   for(let i=0;i<10;i++) for(let k=0;k<sub;k++) o+=`<use href="#q${id}" transform="translate(32 57) rotate(${f1(i*36+(k-(sub-1)/2)*36/(sub+1))}) translate(0 -23.050) scale(.47)"/>`; return o+'</g>'; }
 // メダルの綬：防衛記念章の第13号・第9号・第5号・第39号の配色
@@ -1411,7 +1459,7 @@ function disc(kind,p,id,on,center,sub=0,gl=1,rb=null){ const [w,hi,mid,lo,dk]=p,
    <ellipse cx="32" cy="58.600" rx="25.600" ry="25.300" fill="#000" opacity=".35"/><circle cx="32" cy="57" r="25.600" fill="${u('b')}" stroke="${dk}" stroke-width=".6"/><circle cx="32" cy="57" r="24.850" fill="${u('r')}" stroke="${dk}" stroke-width=".4"/><circle cx="32" cy="57" r="21.300" fill="${u('d')}" stroke="${dk}" stroke-width=".6"/>${on&&gl>.5?`<clipPath id="z${id}"><circle cx="32" cy="57" r="21"/></clipPath><g clip-path="url(#z${id})" fill="#fff" opacity="${f1((gl-.45)*.55)}"><path d="M6 66L38 30h9L6 80z"/><path d="M22 82L58 42v4L27 82z"/></g>`:''}
    ${laurel(32,57,17.600,p,{n:12,a1:158,len:4.900,wd:1.650,berry:false,tp:.66,sw:.4})}${knot(32,74.700,p,.5)}${center}
    <circle cx="32" cy="57" r="25" fill="${u('g')}"/><path d="M12.800 50.500A20.300 20.300 0 0 1 24 38.300" fill="none" stroke="#fff" stroke-width="${f1(.6+.6*gl)}" stroke-linecap="round" opacity="${on?f1(.15+.75*gl):.1}"/>${rim(id,p,sub)}${on&&gl===1?spark(19,46.500,3.200)+spark(50.600,70.500,2):''}`; }
-// 論点ランク：0ノービス 1〜4 金属メダル 5ダイヤ 6マスター
+// 論点ランク：0ノーランク 1〜4 金属メダル 5ダイヤ 6マスター
 function rankMedal(t,sub=0,size=112){ const id='k'+(++N);
   if(t===5) return merit(sub,size); if(t===6) return risingSun(sub,size);
   const on=t>0, p=on?MT[LV[t-1]]:MT.off; return wrap(82,86,size,`<defs>${defs(id,p,on,GLOSS[t])}</defs>${disc('r',p,id,on,sakura(32,57.300,13,p),sub,GLOSS[t],on?DRIB[LV[t-1]]:null)}${stars(sub,p)}`); }
@@ -1507,7 +1555,7 @@ function badge(kind,lv,sub,text,on=true,size=150){ const p=on?MT[LV[lv]]:MT.off,
 const icon=(t,size=16,ach=false)=>wrap(16,16,size,sakura(8,8.300,7.400,t>4&&!ach?(t===6?MT.gold:MT.sv):MT[LV[t-1]],false));
 
 return {rankMedal,auraMedal,badge,icon}; })();
-// ---- 実績バッジ：5段階×小ランク3。大ランクの間に小ランクを置く ----
+// ---- 実績バッジ：5段階×クラス3。ランクの間にクラスを置く ----
 const ACH={p:{n:'累積ポイント',u:'pt',v:()=>wallet.total,at:[1000,2000,3500,5000,6500,8000,10000,15000,22000,30000,50000,75000,100000,150000,200000]},
   d:{n:'連続日数',u:'日連続',v:()=>wallet.bestStreak||0,at:[3,4,5,7,14,21,30,40,50,60,75,90,100,150,200]},
   s:{n:'スピード',u:'回',v:()=>wallet.fast||0,at:[1,2,3,5,7,9,10,15,20,30,35,40,50,75,100]}};
@@ -1528,11 +1576,11 @@ function pushRankEvents(moves,before,after){
   Object.keys(after).forEach(k=>{ if(!before[k])return; const a=valRank(before[k].v), b=valRank(after[k].v); if(rankVal(b)>rankVal(a)) evQ.push({cat:after[k].n,from:a,to:b,old:INSIG.rankMedal(a.t,a.s,104),neu:INSIG.rankMedal(b.t,b.s,172),msg:'論点ごとの積み重ねが、平均を押し上げました。'}); }); }
 // ---- 昇格イベント：（旧ランク）→（新ランク） ----
 let evN=0, evOpen=0;
-function showEvents(){ if($('#ev')||!evQ.length)return; evN=0; const d=document.createElement('div'); d.id='ev'; document.body.appendChild(d); drawEvent(); }
+function showEvents(){ if($('#ev')||!evQ.length||view==='confirm')return; evN=0; const d=document.createElement('div'); d.id='ev'; document.body.appendChild(d); drawEvent(); }
 function drawEvent(){ const e=evQ[evN], up=e.to.t>e.from.t, c=TIERS[e.to.t].c, more=evN<evQ.length-1; evOpen=Date.now();
-  $('#ev').innerHTML=`<div class="evin"><div class="evt" style="color:${c}">${up?'大ランク昇格':'小ランク昇格'}</div><div class="evc">${escHtml(e.cat)}</div>
-    <div class="evrow ${e.wide?'wide':''}"><div class="evo">${e.old}<span>${e.from.t?rankName(e.from):e.wide?'未獲得':'ノービス'}</span></div><div class="eva" style="color:${c}">→</div><div class="evn"><div class="burst" style="--c:${c}"></div>${e.neu}<span style="color:${c}">${rankName(e.to)}</span></div></div>
-    <p class="evm">${escHtml(e.msg)}</p></div><div class="evb">${big(more?`次の昇格を見る（${evN+1}/${evQ.length}）`:'閉じる','nextEvent()',up?'gold':'',more?'right':'check')}</div>`; }
+  $('#ev').innerHTML=`<div class="evin"><div class="evt" style="color:${c}">${up?'ランク昇格':'昇級'}</div><div class="evc">${escHtml(e.cat)}</div>
+    <div class="evrow ${e.wide?'wide':''}"><div class="evo">${e.old}<span>${e.from.t?rankName(e.from):e.wide?'未獲得':'ノーランク'}</span></div><div class="eva" style="color:${c}">→</div><div class="evn"><div class="burst" style="--c:${c}"></div>${e.neu}<span style="color:${c}">${rankName(e.to)}</span></div></div>
+    <p class="evm">${escHtml(e.msg)}</p></div><div class="evb">${big(more?`次を見る（${evN+1}/${evQ.length}）`:'閉じる','nextEvent()',up?'gold':'',more?'right':'check')}</div>`; }
 function nextEvent(){ if(Date.now()-evOpen<500)return; if(++evN<evQ.length) return drawEvent(); evQ=[]; $('#ev').remove(); clockReset(); touchedAt=Date.now(); }
 
 // ---- 声掛け（実際の行動だけを根拠にする）と格言 ----
@@ -1561,7 +1609,7 @@ const QUOTES=[
   ['積小為大','二宮尊徳（『二宮翁夜話』の教え）','小さな積み重ねが、大きな成果になります。'],
 ];
 
-// ===== 履修の記録（科目ごと）：hist={論点id:[1日分, …]}。1日分={d:日付,ok,n,g:[[時刻,正解,穴数]],r:[大ランク,小ランク],f:速く解けた回数} =====
+// ===== 履修の記録（科目ごと）：hist={論点id:[1日分, …]}。1日分={d:日付,ok,n,g:[[時刻,正解,穴数]],r:[ランク,クラス],f:速く解けた回数} =====
 // 論点ごとのバッジ。p=正解した穴の累計が論点の何周分か d=復習した日数（初日を除く） s=普段より速く解けた回数
 const KACH={p:{n:'積み上げ',u:'周',at:[.5,.8,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12]},d:{n:'復習した日数',u:'日',at:[1,2,3,4,5,6,7,8,9,10,11,12,14,16,18]},s:{n:'速く解けた回数',u:'回',at:[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20]}};
 let hist={};
@@ -1576,7 +1624,7 @@ function kVals(kid){ const a=hist[kid]||[], holes=ITEMS.reduce((n,it)=>n+(it.kom
 function kLevels(kid){ const v=kVals(kid), o={}; Object.keys(KACH).forEach(k=>o[k]=KACH[k].at.filter(x=>v[k]>=x-1e-9).length); return o; }
 const kText=(k,i)=>KACH[k].at[i]+KACH[k].u;
 function kBadgeUps(before){ const out=[]; Object.keys(before).forEach(kid=>{ const a=before[kid], b=kLevels(kid), name=(KOMA_DATA.find(x=>x.id===kid)||{name:''}).name; Object.keys(KACH).forEach(k=>{ if(b[k]<=a[k]) return; out.push({name,k,lv:b[k]}); const f=achRank(a[k]), t=achRank(b[k]);
-    if(t.t>f.t&&t.t>=2) evQ.push({cat:name+' ・ '+KACH[k].n,wide:true,from:f,to:t,old:kBadge(k,a[k],120),neu:kBadge(k,b[k],210),msg:`${kText(k,b[k]-1)}に届きました。`}); }); }); return out; } // 論点が多く画面が続きすぎるので、昇格の画面はシルバー以上の大ランクだけ
+    if(t.t>f.t&&t.t>=2) evQ.push({cat:name+' ・ '+KACH[k].n,wide:true,from:f,to:t,old:kBadge(k,a[k],120),neu:kBadge(k,b[k],210),msg:`${kText(k,b[k]-1)}に届きました。`}); }); }); return out; } // 論点が多く画面が続きすぎるので、昇格の画面はシルバー以上のランクだけ
 // 同じ絵を何十個も並べるので、絵柄ごとに1回だけ描いて画像として使い回す
 const PICS={}; function pic(key,make,w,h,alt){ const u=PICS[key]||(PICS[key]=URL.createObjectURL(new Blob([make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}))); return `<img src="${u}" width="${w}" height="${h}" alt="${alt}">`; }
 const medalPic=(r,size)=>pic('m'+r.t+r.s,()=>INSIG.rankMedal(r.t,r.s,164),size,Math.round(size*86/82),rankName(r));
@@ -1652,7 +1700,7 @@ function renderSessionEnd(){
   const need=Math.ceil(r.total*r.need/100);
   const tb=r.tb.ratio===null?'平均を計測中':(r.tb.rate>0?'+':'')+Math.round(r.tb.rate*100)+'%';
   const rows=r.moves.map(m=>{ const d=rankVal(m.after)-rankVal(m.before);
-    return `<div class="rankmove mv"><span>${escHtml(m.name)}<br>${impNm(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?' <b class="up">昇格</b>':d<0?' <b class="down">1段降格</b>':''}</span></div>
+    return `<div class="rankmove mv"><span>${escHtml(m.name)}<br>${impNm(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?` <b class="up">${m.after.t>m.before.t?'昇格':'昇級'}</b>`:d<0?` <b class="down">${m.after.t<m.before.t?'降格':'降級'}</b>`:''}</span></div>
       <p class="hint" style="margin:0 0 8px">${m.wait?`あと${m.wait}穴で判定します。`:`たまった${m.acc.total}穴のうち${m.acc.ok}正解（${Math.floor(m.acc.ok/m.acc.total*100)}%）で判定しました。`}</p>`; }).join('');
   app.innerHTML=`
     <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEARED':'NOT CLEARED'}</div>
@@ -1769,13 +1817,13 @@ function renderBadges(){
   if(bdTab==='a'){ app.innerHTML=`${tab}${Object.keys(ACH).map(k=>{ const l=achLevel(k), r=achRank(l), A=ACH[k], nx=A.at[l], pv=l?A.at[l-1]:0, val=A.v();
       return `<div class="sumbox ach"><div class="chead"><b>${A.n}</b><span style="color:${TIERS[r.t].c};font-weight:700">${l?rankName(r):'未獲得'}</span></div><div class="achb">${achBadge(k,l,280)}</div>
         ${nx?`<div class="bar"><i style="width:${Math.min(100,(val-pv)/(nx-pv)*100)}%"></i></div><p class="hint" style="margin:6px 0 0">次は${rankName(achRank(l+1))}（${achText(k,l)}）。あと${(nx-val).toLocaleString()}${k==='p'?'pt':k==='d'?'日':'回'}</p>`:'<p class="hint" style="margin:6px 0 0">最高ランクに到達しました。</p>'}
-        <div class="ladder">${[1,2,3,4,5].map(t=>{ const on=r.t>=t, mk=()=>INSIG.badge(k,t-1,1,achText(k,t*3-3),true,252); return `<div class="${on?'on':''}">${pic((on?'a':'h')+k+t,on?mk:()=>greyOf(mk()),58,27,TIERS[t].n+(on?'':' 未獲得'))}<span>${A.at[t*3-3].toLocaleString()}</span></div>`; }).join('')}</div></div>`; }).join('')}
+        <div class="ladder">${[1,2,3,4,5].map(t=>{ const on=r.t>=t, mk=()=>INSIG.badge(k,t-1,1,achText(k,t*3-3),true,252); return `<div class="${on?'on':''}">${pic((on?'a':'h')+k+t,on?mk:()=>greyOf(mk()),58,27,tierName(t)+(on?'':' 未獲得'))}<span>${A.at[t*3-3].toLocaleString()}</span></div>`; }).join('')}</div></div>`; }).join('')}
     <p class="note">実績バッジは全科目共通です。一度届くと下がりません。<br>連続日数は、全科目を通した最長の日数です。累積ポイントは、券に交換しても減りません。</p>`; return; }
   const ln=[0,1,2,3,4,5].map(i=>`<i style="left:${220+i*156}px"></i>`).join('');
   const l0=subjects.filter(x=>scope==='all'||x.id===scope).map(x=>({x,rows:medalRows(x.id)})).filter(d=>d.rows.length), real=l0.filter(d=>d.x.id!=='sample'), ds=real.length?real:l0;
   if(!ds.length){ app.innerHTML=tab+'<p class="hint">教材を登録すると、ここに論点ごとのメダルが並びます。</p>'; return; }
   app.innerHTML=`${tab}<p class="hint mtk" style="margin:0 0 10px"><span><i class="now"></i>今のランク</span><span>色つき：獲得済み</span><span>グレー：未獲得</span></p>
-    <div class="mtw" tabindex="0" role="region" aria-label="論点ごとのメダル。縦と横に動かせます"><div class="mtg">${ln}</div><div class="mth">${ln}<div class="mtn">論点</div><div id="mti">${TIERS.map((t,i)=>`<div class="${i?'g':'g g0'}"><b style="color:${t.c}">${t.n}</b><small>${i?'<u>Ⅰ</u><u>Ⅱ</u><u>Ⅲ</u>':'&nbsp;'}</small></div>`).join('')}</div></div>
+    <div class="mtw" tabindex="0" role="region" aria-label="論点ごとのメダル。縦と横に動かせます"><div class="mtg">${ln}</div><div class="mth">${ln}<div class="mtn">論点</div><div id="mti">${TIERS.map((t,i)=>`<div class="${i?'g':'g g0'}"><b style="color:${t.c}">${tierName(i)}</b><small>${i?'<u>クラス1</u><u>クラス2</u><u>クラス3</u>':'&nbsp;'}</small></div>`).join('')}</div></div>
       ${ds.map(({x,rows})=>`${scope==='all'?`<div class="mts"><span>${escHtml(x.title)}</span></div>`:''}${rows.map(d=>{ const v=rankVal(d.r);
       return `<div class="mtr"><div class="mtn"><b>${escHtml(d.k.name)}</b><small>${impTag(d.p)}</small></div><div class="mtb"><button onclick="medalHint('${x.id}','${d.k.id}')" aria-label="${escHtml(d.k.name)}の次の昇格までのヒント">?</button></div>${ALLR.map((r,i)=>`<div class="mc ${d.done&&v===i?'now':''}">${d.done&&i<=d.peak?medalPic(r,44):greyMedal(r,44)}</div>`).join('')}</div>`; }).join('')}`).join('')}
       <div class="mte"><span>ランクが下がっても、一度獲得したメダルは色つきのまま残ります。飛び級で通り過ぎたメダルも獲得済みにします。</span></div></div>`;
@@ -1788,10 +1836,10 @@ window.addEventListener('resize',fitMedal);
 function nextUp(r){ const need=r.t===6&&r.s===3?null:TIERS[r.t&&r.s<3?r.t:r.t+1].r; if(need===null) return null; const a=r.acc||{ok:0,total:0}, left=20-a.total, ok=Math.ceil(need*20/100-1e-9), miss=20-ok-(a.total-a.ok);
   return {need,to:nextRank({...r,run:r.run||[0,0,0,0,0,0,0]},need,100),a,left,miss}; }
 function medalHint(sid,kid){ const d=medalRows(sid).find(x=>x.k.id===kid), u=nextUp(d.r); let big,sub;
-  if(!u){ big='最高ランクに到達しています'; sub='次の判定でも全問正解なら、マスターⅢのままです。'; }
-  else { const to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
-    if(u.miss<0){ big=`まず、あと${u.left}穴で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20穴の判定では${to}に届きません。次の20穴で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と昇格です。`; }
-    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に昇格`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。必要な正答率は${u.need===100?'100%':u.need+'%以上'}です。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
+  if(!u){ big='最高ランクに到達しています'; sub='次の判定でも全問正解なら、マスターランク クラス3のままです。'; }
+  else { const up=u.to.t>d.r.t?'昇格':'昇級', to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
+    if(u.miss<0){ big=`まず、あと${u.left}穴で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20穴の判定では${to}に届きません。次の20穴で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と${up}です。`; }
+    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に${up}`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。必要な正答率は${u.need===100?'100%':u.need+'%以上'}です。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
   const e=document.createElement('div'); e.id='mh'; e.innerHTML=`<div class="mhb" role="dialog" aria-modal="true" aria-label="次の昇格までのヒント"><div class="mhn">${escHtml(d.k.name)} ${impTag(d.p)}</div><div class="mhm">${medalPic(d.r,76)}${u?`<span>→</span>${medalPic(u.to,96)}`:''}</div><p class="mht">${big}</p><p class="hint" style="margin:0 0 16px">${sub}</p><button class="big">閉じる</button></div>`;
   e.onclick=x=>{ if(x.target===e||x.target.closest('button')) e.remove(); }; document.body.appendChild(e); e.querySelector('button').focus(); }
 
@@ -1804,7 +1852,7 @@ function logEntry(){ const day=studyLog[dayKey()]||(studyLog[dayKey()]={}), sj=c
   studyNames[currentSubjectId]={t:sj.title,c:sj.headColor||'#4f9dff'}; // 科目を消してもログの名前は残す
   return day[currentSubjectId]||(day[currentSubjectId]={s:0,a:Date.now(),z:Date.now(),k:[]}); }
 function timeTick(){ const now=Date.now(), from=tickAt; tickAt=0;
-  if(view!=='card'||document.hidden||pausedAt) return timeSave();
+  if(!['card','browse','confirm'].includes(view)||document.hidden||pausedAt) return timeSave();
   tickAt=now; if(!from||now-touchedAt>IDLE) return timeSave();
   const e=logEntry(); e.s+=Math.min(5000,now-from)/1000; e.z=now; timeDirty=true; // 中断中の空白は最大5秒で打ち切る
   if(e.s%5<1) timeSave(); }
@@ -1923,13 +1971,13 @@ function renderMy(){
       <div class="sumbox">${row('最後にプレイした日',last?lastText(last):'まだ')}${row('今日のゲーム',gamesToday()+'ゲーム')}${row('学習時間の累計',minText(tm))}${row('ポイント',wallet.points.toLocaleString()+'pt')}${row('実績バッジ',Object.keys(ACH).map(k=>achLevel(k)?INSIG.icon(achRank(achLevel(k)).t,20,true):'—').join(' '))}</div>
       <div class="seg-lbl">科目ごとの成績</div>${ds.map(d=>`<button class="tp tap" onclick="openMy('${d.s.id}')">${ring((d.rate||0)/100,64,d.s.headColor||'#4f9dff',`<b style="font-size:15px">${pct(d.rate)}</b>`)}<div class="mid"><div class="nm">${escHtml(d.s.title)}</div><div class="pg"><b style="color:${TIERS[valRank(d.val).t].c}">${rankName(valRank(d.val))}</b> ・ 最後 ${lastText(d)}</div></div>${icon('right')}</button>`).join('')}
       <p class="note">各科目の数字を同じ重みで平均しています。${subjects.some(s=>s.id==='sample')&&!ds.find(d=>d.s.id==='sample')?'「お試し」は含みません。':''}</p>`;
-  } else if(cur){ const d=cur, lv=['b','a','c'].map(k=>`<div class="stat"><div class="v">${d.speed[k]?F1(d.speed[k].avg/1000)+'秒':'—'}</div><div class="l">${RANK_LV[k]} ${RANK_LABEL[k]}</div></div>`).join('');
+  } else if(cur){ const d=cur, lv=['v','b','a','c'].map(k=>`<div class="stat"><div class="v">${d.speed[k]?F1(d.speed[k].avg/1000)+'秒':'—'}</div><div class="l">${RANK_LV[k]} ${RANK_LABEL[k]}</div></div>`).join('');
     h=`${myHero(valRank(d.val),d.topics.length+'論点の平均ランク',d.rate,d.streak,d.sec,d.s.headColor||'#4f9dff')}${gameBars(d)}
       ${reviewHtml(reviewSubject(d))}
       <div class="sumbox">${row('最後にプレイした日',lastText(d))}${row('遊んだゲーム',d.n+'ゲーム')}${row('全期間の正答率',pct(d.all))}${row('学習時間の累計',minText(d.time))}${row('復習待ち',d.due+'問')}</div>
       <div class="seg-lbl">出題レベル別の時間（正解した穴の平均）</div><div class="stats" style="margin:6px 0 14px">${lv}</div>
       ${d.weak.length?`<div class="seg-lbl">まちがいが多い単語</div><div class="sumbox" style="margin-top:6px">${d.weak.slice(0,5).map(w=>row(`${escHtml(w.w)}<br><small>${escHtml(w.q)}</small>`,`${w.ok}/${w.n}正解`)).join('')}</div>`:''}
-      <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}<br>${impTag(t.p)}</span><span class="rkr">${rankChip(t.r)}<b>${pct(t.rate)}</b></span></div>`).join('')}</div>
+      <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}<br>${impTag(t.p)}</span><span class="rkr">${rankChip(t.r).replace(" クラス","<br>クラス")}<b>${pct(t.rate)}</b></span></div>`).join('')}</div>
       <p class="note">平均正答率と平均時間は、直近10ゲームの数字です。</p>`; }
   app.innerHTML=list.length&&h?h:'<p class="hint">教材を読み込んで問題を解くと、ここに成績が出ます。</p>';
 }
