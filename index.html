@@ -156,6 +156,7 @@
   .lb{display:flex;gap:3px;margin-top:12px;}.lb div{flex:none;min-width:0;font-size:12px;line-height:1.45;white-space:nowrap;color:var(--sub);}.lb b,.lb strong{display:block;}.lb strong,.zl strong{font-size:14px;color:var(--ink);letter-spacing:-.02em;}.lb strong svg.ic,.zl strong svg.ic{width:14px;height:14px;stroke-width:3;color:#4fd08a;vertical-align:-2px;margin-left:1px;}
   .zr{display:flex;align-items:flex-end;gap:10px;height:42px;}.zx{flex:none;}.zx svg{display:block;}.zb{position:relative;border-radius:0 0 0 6px;overflow:hidden;}.zl{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:12px;color:var(--sub);}.zl strong{font-size:15px;}
   .cr{position:relative;height:0;z-index:1;}.cr span{position:absolute;top:4px;display:flex;align-items:center;gap:3px;font-size:12px;line-height:13px;font-weight:700;color:var(--sub);}.crn{flex:none;}.crn path{fill:none;stroke:#8c96aa;}.on>.crn path{fill:#ffc94d;stroke:#ffc94d;}.cr .on{color:#ffd87a;}.sn{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:13px;color:#ffd87a;white-space:nowrap;letter-spacing:-.02em;}.sn b{color:#ffe7ad;}.sn>span{margin-left:auto;color:var(--sub);}
+  .brv.cur{outline:2px solid #fff;outline-offset:2px;}
   .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0 4px;font-size:14px;}.tot>b{color:var(--sub);}.tn{display:flex;gap:20px;margin:4px 0 8px;}.tn span{color:var(--sub);}.tn b{font-size:22px;color:var(--ink);margin-right:3px;}.tot small{display:block;margin-top:6px;color:var(--sub);font-size:13px;}.tot .bar{height:6px;}
   .td{padding:16px;}.td .chead{margin-bottom:4px;}.td .chead span{font-size:13px;color:var(--sub);}.tdr{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;margin:8px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);text-align:left;font-family:inherit;}.tdr.now{border-color:var(--accent);}.tdr .mid{flex:1;min-width:0;display:block;}.tdr b{display:block;font-size:15px;line-height:1.4;}.tdr small{display:block;font-size:13px;color:var(--sub);margin:2px 0 6px;}.tdr .bar{display:block;height:6px;}.tdr .ck{flex:none;color:var(--sub);}.tdr.now .ck{color:var(--accent);}.nx{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
@@ -661,7 +662,7 @@ function focusAfter(L,ok,total,clear,ratio){ // 終わったゲームを普段�
 function sizeSeg(){ const n=autoSize(); return `<div class="seg szseg">${[[0,`自動<br><small>${settings.sizeSel?'おまかせ':'今は'+n+'語'}</small>`],[10,'10語'],[15,'15語'],[20,'20語'],[30,'30語']].map(([v,l])=>`<button class="${(settings.sizeSel||0)===v?'on':!settings.sizeSel&&v===n?'as':''}" onclick="setGameSize(${v})">${l}</button>`).join('')}</div>`; }
 function curCard(){ const it=ITEMS.find(x=>x.id===queue[qIdx]); const ask=askSet[it.id]; if(!ask)return it;
   return {...it,blanks:it.blanks.filter(b=>ask.includes(b.bid)),
-    parts:it.parts.map(p=>p.t==='blank'&&!ask.includes(p.bid)?{t:'text',v:p.v}:p)}; }
+    parts:it.parts.map(p=>p.t==='blank'&&!ask.includes(p.bid)?{t:'text',v:p.v,was:1}:p)}; } // was=もともと問題の語
 function packGame(picks){ // picks=[[問題,語数,聞く語（省略可）]]。一部の語だけ聞く問題は askSet に入れる
   askSet={}; picks.forEach(([it,n,l])=>{ const a=l||askable(it).slice(0,n); if(a.length<it.blanks.length) askSet[it.id]=a.map(b=>b.bid); }); return picks.map(([it])=>it.id); }
 // ===== 1日2論点：今日の2論点を最後まで解き、そのあと復習を1日の上限まで出す =====
@@ -1113,7 +1114,7 @@ const cutPick=()=>$('#whH').v+$('#whM').v/60;
 function cutBtn(){ const b=$('#whB'), m=$('#whM'); if(!b||$('#whH').v===undefined||m.v===undefined) return; const h=cutPick(), same=hhmm(h)===hhmm(cutH()); b.disabled=same; b.innerHTML=same?`今は<br>${hhmm(h)}`:`${hhmm(h)}<br>に変える`; }
 function saveCut(){ const h=cutPick(); setDayCut(h); refresh(); toast(`1日の境目を${hhmm(h)}にしました`); }
 // ===== バージョン情報：先頭が今の版。ホームの下の番号もここから出す =====
-const VERS=[['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
+const VERS=[['6.3','2027/1/2','閲覧モードと確認モードに「前の語」「次の語」を追加'],['6.2','2027/1/2','苦手克服や復習で、今回は聞かない語を緑の文字で表示'],['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
 const verCard=()=>`${secC('バージョン情報')}<div class="sumbox" style="margin-top:0">${row('今のバージョン',VERS[0][0])}${row('更新日',VERS[0][1])}<details class="vh"><summary>最近の変更を見る</summary>${VERS.map(([v,,t])=>`<p><b>${v}</b><span>${t}</span></p>`).join('')}</details></div>`;
 function drawSettings(){
   if(scope==='all'){
@@ -1232,14 +1233,22 @@ function readAt(){ const r=readSt(), b=$('.brb'); if(!r||!b) return; const y=b.g
 let readT=0; window.addEventListener('scroll',()=>{ if(!readSt()||readT) return; readT=requestAnimationFrame(()=>{ readT=0; readAt(); }); },{passive:true});
 function readDraw(hid){ document.querySelectorAll('.brv').forEach(e=>{ const h=hid.has(e.dataset.bid), v=e.dataset.v; e.classList.toggle('hint',h); e.textContent=h?v.charAt(0)+'…':v; e.setAttribute('aria-label',h?'頭文字だけ表示中':v); }); }
 const readHole=(p,c,f)=>`<span class="blank brv ${c}" role="button" tabindex="0" data-bid="${p.bid}" data-v="${escHtml(p.v).replace(/"/g,'&quot;')}" onclick="${f}('${p.bid}')"></span>`;
-const readDock=(c,f,rest)=>setDock(`<div class="drow bra"><button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div><div class="drow cardrow">${rest}${slim('一時停止','pauseGame()',false,'pause')}</div>`);
+// 前の語・次の語：今の語から順に進む。指で動かして今の語が画面から外れた時は、見えている所から数え直す
+let readCur=null, readMoved=false; ['touchmove','wheel'].forEach(ev=>window.addEventListener(ev,()=>{ readMoved=true; },{passive:true}));
+function readMark(bid){ readCur=bid; readMoved=false; document.querySelectorAll('.brv').forEach(e=>e.classList.toggle('cur',e.dataset.bid===bid)); }
+function readWord(d){ const l=[...document.querySelectorAll('.brv')], top=$('.brb').getBoundingClientRect().bottom, end=$('#bottom').getBoundingClientRect().top; if(!l.length) return; let c=l.findIndex(e=>e.dataset.bid===readCur), n;
+  if(c>=0&&readMoved){ const r=l[c].getBoundingClientRect(); if(r.bottom<=top||r.top>=end) c=-1; }
+  if(c>=0) n=c+d; else { const k=l.findIndex(e=>e.getBoundingClientRect().bottom>top); n=k<0?(d>0?l.length:l.length-1):d>0?k:k-1; }
+  if(n<0) return glideTo(0); if(n>=l.length) return glideTo(1e9); // 端まで来たら、いちばん上か、いちばん下のボタンへ
+  readMark(l[n].dataset.bid); glideTo(window.scrollY+l[n].getBoundingClientRect().top-top-(end-top)*.3); }
+const readDock=(c,f,rest)=>{ readCur=null; readMoved=false; setDock(`<div class="drow bra"><button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div><div class="drow cardrow">${rest}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の語','readWord(-1)',false,'left')}${slim('次の語','readWord(1)',false,'right')}</div>`); };
 function renderConfirm(){ const n=cfm.list.length;
   app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ <i id="rdn">${cfm.i+1}</i> / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
-    <p class="hint" style="margin:0 0 4px">紫はまちがえた語、緑の文字は正解した語です。紫の所をタップすると、頭文字だけにできます。</p>
+    <p class="hint" style="margin:0 0 4px">紫はまちがえた語、緑の文字は正解した語と、今回は出ていない語です。紫の所をタップすると、頭文字だけにできます。</p>
     ${readCards(cfm.list.map(c=>{ const it=ITEMS.find(x=>x.id===c.id); return [it,`ミス ${c.ng.length}語`,it.parts.map(p=>p.t==='text'?escHtml(p.v):!c.ng.includes(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'ng','cfTap')).join(''),`${it.blanks.length}語のうちミス${c.ng.length}語`]; }))}
     ${big('結果を見る','cfEnd()','','chart')}`;
   readDock('cf','cfAll',''); readDraw(cfm.hid); readGo(cfm.i); cfm.max=Math.max(cfm.max||0,cfm.i); }
-function cfTap(b){ if(!cfm.hid.delete(b)) cfm.hid.add(b); readDraw(cfm.hid); }
+function cfTap(b){ readMark(b); if(!cfm.hid.delete(b)) cfm.hid.add(b); readDraw(cfm.hid); }
 function cfAll(h){ cfm.hid=new Set(h?cfm.list.flatMap(x=>x.ng):[]); readDraw(cfm.hid); }
 function cfSkip(){ readAt(); const r=cfm.list.length-1-cfm.max; if(r<=0) return cfEnd(); askBox('確認モードを終えますか？',`まだ見直していない問題が${r}問あります。`,'終えて結果を見る','確認を続ける',cfEnd); }
 function cfEnd(){ cfm=null; view='sessionend'; render(); if(result&&!result.clear) setTimeout(showEvents,900); }
@@ -1254,12 +1263,12 @@ function beginGame(picks,name,kind){ let l=browseList(picks,kind); const hard=l.
 const brOn=b=>!brw.only||brw.only.has(b);
 function renderBrowse(){ const n=brw.list.length, rr=!brw.go;
   app.innerHTML=`<div class="brb"><span><b>${rr?'読み直し':'閲覧モード'}</b><small>${brw.wd&&brw.wd.length?'3日続けてまちがえた問題':rr?'選択した箇所':'答えを見ながら読む'} ・ <i id="rdn">${brw.i+1}</i> / ${n}問</small></span><button onclick="${rr?'brBack()':'brSkip()'}">${rr?'読み直しを終える':'問題へ進む'}${icon('right')}</button></div>
-    <p class="hint" style="margin:0 0 4px">緑の所をタップすると、頭文字だけにできます。</p>
-    ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}語`:brw.only?`続けてミス ${c}語`:'Lv.1',it.parts.map(p=>p.t==='text'||!brOn(p.bid)?escHtml(p.v):readHole(p,'','brTap')).join(''),`${it.blanks.length}語`]; }))}
+    <p class="hint" style="margin:0 0 4px">${brw.only?'枠の付いた語をタップすると、頭文字だけにできます。緑の文字だけの語は、今回の対象ではない語です。':'緑の所をタップすると、頭文字だけにできます。'}</p>
+    ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}語`:brw.only?`続けてミス ${c}語`:'Lv.1',it.parts.map(p=>p.t==='text'?escHtml(p.v):!brOn(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'','brTap')).join(''),`${it.blanks.length}語`]; }))}
     ${rr?big('論点の記録に戻る','brBack()','','left'):big('問題を始める','brEnd()','','play')}`;
   readDock('','brAll',rr?'':slim('終了','brQuit()',false,'close')); readDraw(brw.hid); readGo(brw.i); if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:brw.list[brw.i].id}); }
 function brBack(){ brw=null; view='rec'; render(); window.scrollTo(0,recPos2); }
-function brTap(bid){ if(!brw.hid.delete(bid)) brw.hid.add(bid); readDraw(brw.hid); }
+function brTap(bid){ readMark(bid); if(!brw.hid.delete(bid)) brw.hid.add(bid); readDraw(brw.hid); }
 function brAll(h){ brw.hid=new Set(h?brw.list.flatMap(it=>it.blanks.map(b=>b.bid)).filter(brOn):[]); readDraw(brw.hid); }
 function askBox(t,sub,yes,no,fn){ const e=document.createElement('div'); e.className='askb'; e.id='ask'; e.innerHTML=`<div class="mhb" role="alertdialog" aria-modal="true" aria-label="${t}"><p class="mht">${t}</p><p class="hint" style="margin:0 0 18px">${sub}</p><button class="big" data-y="1">${yes}</button><button class="slim" data-n="1">${no}</button></div>`;
   e.onclick=x=>{ const y=x.target.closest('[data-y]'); if(y||x.target===e||x.target.closest('[data-n]')) e.remove(); if(y) fn(); }; document.body.appendChild(e); e.querySelector('[data-n]').focus(); }
@@ -1291,7 +1300,7 @@ function renderCard(){
   Object.keys(curBlankStatus).forEach(k=>{ if(curBlankStatus[k]==='shown')curBlankStatus[k]='hidden'; });
   sessionLog.komaName=it.koma; sessionLog.groups.add(it.koma);
   const bodyHtml=it.parts.map(p=>{
-    if(p.t==='text')return escHtml(p.v);
+    if(p.t==='text')return p.was?`<span class="okw">${escHtml(p.v)}</span>`:escHtml(p.v);
     const r=effRank(p.bid), st=bs(p.bid);
     const lvcls={b:'lv-b',a:'lv-a',c:'lv-c'}[r], lv=sessionLog.redo.includes(p.bid)?'もう一度':RANK_LV[lvKey(p.bid)], rd=lv==='もう一度'?' rdo':'';
     const judged=curBlankStatus[p.bid]==='correct'||curBlankStatus[p.bid]==='wrong';
