@@ -415,7 +415,7 @@ function rebuildAllItems(){
 }
 function rebuildItem(it){ it.parts=buildParts(it); it.blanks=it.parts.filter(p=>p.t==='blank');
   it.blanks.forEach(b=>bs(b.bid)); }
-// 穴を増減しても、各単語の成績が隣の単語へずれないよう、文中の位置が重なる穴へ引き継ぐ
+// 語を増減しても、各単語の成績が隣の単語へずれないよう、文中の位置が重なる語へ引き継ぐ
 function saveRanges(it,ranges){
   const old=it.blanks.map(b=>({r:b.range,s:blankState[b.bid]}));
   it.blanks.forEach(b=>{ delete blankState[b.bid]; });
@@ -450,7 +450,7 @@ common={...common,...cOf(common)}; // 後から増えた項目は、初期値で
 function effSet(o){ o=o||{}; return o.own?{...o,...cOf(o)}:{...o,...cOf(common)}; }
 let settings=effSet(LS.get('settings',{}));
 rebuildAllItems(); // 全状態の宣言後に項目を構築
-// 穴が「上に前文1行分」見える高さ（画面の約1/3）に来るよう自動スクロール。端末の設定や機種で動きが変わらないよう、自前で少しずつ動かす
+// 語が「上に前文1行分」見える高さ（画面の約1/3）に来るよう自動スクロール。端末の設定や機種で動きが変わらないよう、自前で少しずつ動かす
 let glideId=0;
 function glideTo(y){ cancelAnimationFrame(glideId); const a=window.scrollY, b=Math.max(0,Math.min(y,document.documentElement.scrollHeight-window.innerHeight)); if(Math.abs(b-a)<8) return; let t0=0;
   const f=t=>{ t0=t0||t; const q=Math.min(1,(t-t0)/320); window.scrollTo(0,a+(b-a)*(1-Math.pow(1-q,3))); if(q<1) glideId=requestAnimationFrame(f); }; glideId=requestAnimationFrame(f); }
@@ -472,7 +472,7 @@ function rankDown(r){ const i=RANK_ORDER.indexOf(r); return RANK_ORDER[Math.max(
 
 // effective rank for a blank this session (auto uses stored rank; manual overrides)
 function effRank(bid){ const r=settings.mode==='manual'?settings.manualRank:bs(bid).rank; return r==='v'?'b':r; } // 出し方：Lv.1の問題も頭文字ヒントで聞く
-const lvKey=bid=>settings.mode==='manual'?settings.manualRank:!bs(bid).reps&&bs(bid).rank==='b'?'v':bs(bid).rank; // 表示と計測のレベル：初めて答える穴はLv.1
+const lvKey=bid=>settings.mode==='manual'?settings.manualRank:!bs(bid).reps&&bs(bid).rank==='b'?'v':bs(bid).rank; // 表示と計測のレベル：初めて答える語はLv.1
 
 // ---- importance weight & predicted score (blank mastery based) ----
 const W={A:3,B:2,C:1};
@@ -491,7 +491,7 @@ function predictedScore(){
   return Math.round((num/den)*50);
 }
 
-// ---- 穴ごとの認定：c='g'得意 ''通常 'w'苦手 ----
+// ---- 語ごとの認定：c='g'得意 ''通常 'w'苦手 ----
 // sr=日を変えて続けて正解した回数 rd=最後に数えた正解の日 sw=続けて誤答した回数 wd=続けてまちがえた日数 wl=最後に誤答した日 lp=まちがえた後の繰り返し中（1=正解待ち 2=あと1回）
 const DK=t=>keyOf(dOf(t));
 function guessC(x){ return x.rank==='c'&&x.interval>=3?'g':x.reps>=2&&x.ok===0||x.reps>=3&&x.ok===1&&x.interval>=1?'w':''; } // 5.5までの記録は、今の状態から読み取る
@@ -515,8 +515,8 @@ function gradeBlank(bid,ok,t){
   b.due=Date.now()+dueGap(b.interval,Date.now(),null,b.c)*DAY;
   blankState[bid]=b; LS.set('blanks',blankState);
 }
-// ---- 苦手克服モード：新規論点でまちがえた穴を、次の次のゲームの先頭に1回だけ混ぜる ----
-// redo={day,seq:今日終えたゲームの数,list:[[穴,まちがえた時のseq]]}。日が変わったら空にする（翌日の最初の復習で出るため）
+// ---- 苦手克服モード：新規論点でまちがえた語を、次の次のゲームの先頭に1回だけ混ぜる ----
+// redo={day,seq:今日終えたゲームの数,list:[[語,まちがえた時のseq]]}。日が変わったら空にする（翌日の最初の復習で出るため）
 let redo=LS.get('redo',null);
 const weakOn=()=>settings.weakUp!==false;
 function redoS(){ if(!redo||redo.day!==dayKey()) redo={day:dayKey(),seq:0,list:[]}; return redo; }
@@ -526,7 +526,7 @@ function redoTick(){ redoS().seq++; redoSave(); }
 function redoNow(){ if(!weakOn()) return []; const r=redoS(), l=r.list.filter(x=>x[1]+2<=r.seq&&blankState[x[0]]).map(x=>x[0]); return l.slice(0,Math.floor(gameSize()/2)); }
 function gradeRedo(bid,ok){ const r=redoS(), x=fillC(bs(bid)); r.list=r.list.filter(v=>v[0]!==bid); redoSave(); if(!ok){ x.sw++; if(x.sw>=2) x.c='w'; LS.set('blanks',blankState); } rvAdd(1); } // 正解は認定に数えない。ランク・正答率・レベルにも数えない
 const gameRoom=()=>Math.max(5,gameSize()-redoNow().length);
-function weakPicks(cap){ // 前の日までにまちがえた穴。その日の最初に、重要度A→苦手→続けてまちがえた数の順で出す
+function weakPicks(cap){ // 前の日までにまちがえた語。その日の最初に、重要度A→苦手→続けてまちがえた数の順で出す
   if(!weakOn()) return []; const r=dayRange(), skip=getPlan().kids.filter(k=>(laps[k]||{}).start&&!lapOver(k)), l=[]; ITEMS.forEach((it,i)=>{ if(!inSel(it)||skip.includes(it.komaId)) return; const a=it.blanks.filter(b=>{ const x=blankState[b.bid]; return x&&x.reps&&x.interval<1&&isDue(x,r); }); if(a.length) l.push({it,a,i,v:W[it.importance]*100+(a.some(b=>fillC(bs(b.bid)).c==='w')?50:0)+Math.min(9,Math.max(...a.map(b=>bs(b.bid).sw||0)))}); });
   l.sort((x,y)=>y.v-x.v||x.i-y.i); let left=Math.min(gameRoom(),cap); const out=[]; for(const {it,a} of l){ if(left<=0) break; const q=a.slice(0,left); out.push([it,q.length,q]); left-=q.length; } return out; }
 function gradeItem(id,allOk){
@@ -547,7 +547,7 @@ const COV=.4, RVDIV=1.4, VMAX=240, KQ=.7; // COV=目標日までの日数のう�
 const goalP=()=>goalOf().pct/100, tgtOf=p=>Math.max(.7,Math.min(.96,1-(1-p)*1.5)); // 期日に思い出せる割合。期日までの平均が目標の精度を少し上回るように決める
 let autoMemo=null, rcl=LS.get('rcl',[]), qlog=LS.get('qlog',{}); // rcl=[元の間隔,実際にあいた日数,思い出せたか]
 // 忘れる速さを、答えた記録から推定する。[λ, h, γ]
-// ヒントなしで思い出せる割合R=exp(-λ(間隔/7日)^γ×あいた日数÷元の間隔)。γ=間隔が長い穴ほど、期日までに忘れやすくなる度合い。h=忘れていても、頭文字があれば答えられる割合（頭文字ありの正答率=1-(1-R)(1-h)）
+// ヒントなしで思い出せる割合R=exp(-λ(間隔/7日)^γ×あいた日数÷元の間隔)。γ=間隔が長い語ほど、期日までに忘れやすくなる度合い。h=忘れていても、頭文字があれば答えられる割合（頭文字ありの正答率=1-(1-R)(1-h)）
 // 記録が少ないうちは標準（1週間の間隔どおりで85%、h=40%、γ=0.32）に寄せる。レベルの印がない古い記録は、hの半分が効いたとみなす
 const lamAt=(l,g,i)=>l*Math.pow(Math.max(1,i)/7,g);
 function forgetFit(l=rcl){ let best=[.1625,.4,.32], bv=-1e9; const E=l.map(([i,e,o,r])=>[Math.log(Math.max(1,i)/7),e/i,o,r==='b'?2:r?0:1]);
@@ -556,14 +556,14 @@ function forgetFit(l=rcl){ let best=[.1625,.4,.32], bv=-1e9; const E=l.map(([i,e
 const KM0={g:.85,y:1,w:1.3};
 function classMul(lam,h,gam,l=rcl){ const o={}; ['g','y','w'].forEach(k=>{ const E=l.filter(x=>x[4]!==undefined&&(x[4]||'y')===k).map(([i,e,ok,r])=>[lamAt(lam,gam,i)*e/i,ok,r==='b'?h:0]); let bv=-1e9; for(let t=-14;t<=14;t++){ const m=Math.exp(t*.08); let v=-Math.pow((Math.log(m)-Math.log(KM0[k]))/.3,2)/2; E.forEach(([x,ok,c])=>{ const q=(1-Math.exp(-m*x))*(1-c); v+=Math.log((ok?1-q:q)+1e-9); }); if(v>bv){ bv=v; o[k]=m; } } }); return o; }
 const kmOf=(x,km)=>km?km[(x.c===undefined?guessC(x):x.c)||'y']:1;
-let rlog=LS.get('rlog',null); // まちがえた穴を次に聞いた時の記録 [あいた日数,思い出せたか]
-function seedRl(){ if(rlog) return rlog; const l=[]; Object.values(blankState).forEach(x=>{ if(x.reps===2&&x.rank!=='c'&&(x.ok===0||x.ok===1&&x.rank==='a')) l.push([1,x.ok]); }); return l.slice(-200); } // 5.4までの分は、2回答えた穴の今の状態から読み取る
+let rlog=LS.get('rlog',null); // まちがえた語を次に聞いた時の記録 [あいた日数,思い出せたか]
+function seedRl(){ if(rlog) return rlog; const l=[]; Object.values(blankState).forEach(x=>{ if(x.reps===2&&x.rank!=='c'&&(x.ok===0||x.ok===1&&x.rank==='a')) l.push([1,x.ok]); }); return l.slice(-200); } // 5.4までの分は、2回答えた語の今の状態から読み取る
 function relearnQ(){ const l=seedRl(); return (l.reduce((n,x)=>n+x[1],0)+5)/(l.length+10); } // 記録が少ないうちは50%に寄せる
 function firstP(){ let n=0,o=0; Object.values(blankState).forEach(x=>{ if(!x.reps) return; const f=x.f!==undefined?x.f:x.reps===1?x.ok:x.reps===2?(x.ok===2||x.ok===1&&x.rank!=='a'?1:0):null; if(f!==null){ n++; o+=f; } }); return (o+12)/(n+20); } // 初回の正答率。少ないうちは60%に寄せる
-// まちがえた穴の翌日：一度も正解していなければq。正解した回数が1つ増えるごとに、残りの半分ずつ上がる（80%まで）
+// まちがえた語の翌日：一度も正解していなければq。正解した回数が1つ増えるごとに、残りの半分ずつ上がる（80%まで）
 function recallOf(x,at,l,g,q=.5,km){ if(x.reps&&x.interval<1) return Math.pow(Math.max(q,Math.min(.8,1-(1-q)*Math.pow(.5,x.ok))),Math.max(0,at-x.last)/DAY); return x.reps?Math.exp(-kmOf(x,km)*lamAt(l,g,x.interval)*Math.max(0,at-x.last)/DAY/Math.max(.5,x.interval||.5)):0; } // その時刻に思い出せる見込み
 function skillNow(){ const l=autoNow().lam, g=autoNow().gam, q=autoNow().q, at=Date.now()+DAY; let n=0,r=0; ITEMS.forEach(it=>{ if(inSel(it)) it.blanks.forEach(b=>{ n++; r+=recallOf(bs(b.bid),at,l,g,q,autoNow().km); }); }); return n?r/n:0; }
-// 1日V穴の時、left日後に出題範囲の何割を思い出せるかを、アプリと同じ決まりで先まで動かして見積もる
+// 1日V語の時、left日後に出題範囲の何割を思い出せるかを、アプリと同じ決まりで先まで動かして見積もる
 function project(V,o){ const H=ITEMS.filter(inSel).sort((a,b)=>W[b.importance]-W[a.importance]).flatMap(it=>it.blanks.map(b=>bs(b.bid))), k=Math.max(1,Math.ceil(H.length/600)), L=H.filter((_,i)=>i%k===0), n=L.length, now=Date.now(); if(!n) return 0;
   const I=new Float64Array(n), T=new Float64Array(n), D=new Float64Array(n), E=new Float64Array(n), on=new Uint8Array(n), K=new Float64Array(n), R=new Uint8Array(n), mix=[0,0,0,0], {left,rest,p,lam}=o, h=o.hint??.4, gm=o.gam||0, q1=o.q||.5, N=new Float64Array(n), p1=o.p1||.6, tg=-Math.log(tgtOf(p)), kp=-Math.log(p+(1-p)*KQ), la=new Float64Array(400).map((_,i)=>lamAt(lam,gm,i)), km=o.km||KM0, MU=[km.y,km.g,km.w], C=new Uint8Array(n), SR=new Uint8Array(n), SW=new Uint8Array(n), wu=weakOn(), LA=i=>la[Math.min(399,I[i]|0)]*MU[C[i]]; let un=[], sd=12345, off=.5;
   L.forEach((x,i)=>{ E[i]=x.ease; if(x.reps){ on[i]=1; I[i]=Math.max(.5,x.interval); T[i]=(x.last-now)/DAY; D[i]=(x.due-now)/DAY; K[i]=x.keep||0; } else un.push(i); N[i]=x.ok; R[i]=RANK_ORDER.indexOf(x.rank); if(x.reps){ const z=fillC(x); C[i]=z.c==='g'?1:z.c==='w'?2:0; SR[i]=Math.min(9,z.sr); SW[i]=Math.min(9,z.sw); } });
@@ -591,33 +591,33 @@ function autoNow(){ const G=goalOf(), gid=[G.exam,G.before,G.pct,G.rest,'L7',wea
   const fin=r[0]+Math.ceil(T/Math.max(1,nk)*7/(7-rest))*DAY, gd=mdAt(horizon(G));
   autoMemo={id,gid,rv,nk,vol,fin:T?mdAt(fin):'',gd,ok:nv.ok,pred:nv.pred,avg:nv.avg,mix:nv.mix,f,w,i,v,lam,hint,gam,q,p1,km,why:{
     nk:T?`1周していない論点が${T}あります。${gd}までの${left}日のうち、はじめの${cd}日ほどで1周し、残りを復習にあてる計算です（予定：${mdAt(fin)}ごろ）`:'すべての論点を1周したので、復習だけに集中します',
-    f:due>rv?`復習待ちが${due}穴あり、1日では終わらないので、忘れかけの穴を優先します`:'復習待ちは、1日で終わる量です',
-    w:sn<40?'まだ記録が少ないので、標準にしています':`2回以上解いて正答率70%未満の穴が、解いた穴の${Math.round(weak*100)}%です`,
+    f:due>rv?`復習待ちが${due}語あり、1日では終わらないので、忘れかけの語を優先します`:'復習待ちは、1日で終わる量です',
+    w:sn<40?'まだ記録が少ないので、標準にしています':`2回以上解いて正答率70%未満の語が、解いた語の${Math.round(weak*100)}%です`,
     i:!nv.ok?'1日の上限まで解いても目標に届かない見込みなので、配点の高い重要度Aを優先します':i===2?`${gd}まで30日以内で、重要度Aにまだ不安があるので、Aを固めます`:`全体で${G.pct}%が目標なので、重要度Aを先にしつつ、B・Cも後回しにしすぎない強さにしています`,
-    rv:`${gd}に${G.pct}%へ届くには、1日平均${nv.avg}穴ほど必要な計算です（多い日は${vol}穴まで）。今は復習待ち${due}穴、今後1週間の予定${soon}穴です${rest>goalC().rest+.5?'。休みが予定より多いので、その分を上乗せしています':''}`,
+    rv:`${gd}に${G.pct}%へ届くには、1日平均${nv.avg}語ほど必要な計算です（多い日は${vol}語まで）。今は復習待ち${due}語、今後1週間の予定${soon}語です${rest>goalC().rest+.5?'。休みが予定より多いので、その分を上乗せしています':''}`,
     v:`期日に${Math.round(TGT*100)}%思い出せる長さにすると、全体で${G.pct}%を保てる計算です${rcl.length<20?'。覚え具合の記録がたまると、あなたに合わせて変わります':`。あなたの忘れる速さに合わせ、ヒントなしで思い出せる力で見ています${rcl.filter(x=>x[3]==='b').length>=20?`（忘れた語の約${Math.round(hint*100)}%は、頭文字があると思い出せています）`:''}`}`}};
   LS.set('autoSet',autoMemo); return autoMemo; }
-// 目標が変わったら、もう解いた穴の次の復習日も、最後に答えた日から計算し直す（科目を開いた時に一度）
+// 目標が変わったら、もう解いた語の次の復習日も、最後に答えた日から計算し直す（科目を開いた時に一度）
 function redue(F,km){ if(pickRaw('v')!=='a') return; ITEMS.forEach(it=>it.blanks.forEach(b=>{ const x=blankState[b.bid]; if(x&&x.reps&&x.interval>=1) x.due=x.last+dueGap(x.interval,x.last,[...F,kmOf(x,km)])*DAY; })); LS.set('blanks',blankState); }
 function dueGap(days,from=Date.now(),F,c){ const GOAL=goalP(), TGT=tgtOf(GOAL), left=(horizon()-from)/DAY;
   if(pickRaw('v')!=='a') return Math.min(days*GAPX[pickOf('v')],Math.max(1,left*.4)); // 手動の時の上限は、本番までの日数の4割
   if(days<1) return days; const a=F||[autoNow().lam,autoNow().gam,autoNow().km[c||'y']], l=lamAt(a[0],a[1],days)*a[2], g=Math.max(1,days*-Math.log(TGT)/l), keep=days*-Math.log(GOAL+(1-GOAL)*KQ)/l; // keep=95%を保てる日数
   if(g<left) return left-g<keep*.5?Math.max(1,Math.min(g,left-keep)):g; // 普通は、思い出せる割合がTGTまで下がる日
-  return keep>=left?left+1:Math.max(1,left-keep*1.5); } // 本番をまたぐ時は、本番で95%を保てる時期にもう1回。もう足りている穴は出さない
+  return keep>=left?left+1:Math.max(1,left-keep*1.5); } // 本番をまたぐ時は、本番で95%を保てる時期にもう1回。もう足りている語は出さない
 const seen=b=>b.reps>0;
-// 復習の期日は日単位で見る。その日のうちに期日が来る穴は朝から出し、今日答えた穴は明日以降に回す（今日の目標の量を朝に決めるため）
+// 復習の期日は日単位で見る。その日のうちに期日が来る語は朝から出し、今日答えた語は明日以降に回す（今日の目標の量を朝に決めるため）
 let drMemo=[];
 function dayRange(){ const now=Date.now(), h=cutAt(now), k=dayKey(), id=k+h+dayCut.length; if(drMemo[0]===id) return drMemo[1];
   const d=dOf(now); d.setHours(0,Math.round(h*60),0,0); let a=+d; while(keyOf(dOf(a-1))===k) a-=60000; d.setDate(d.getDate()+1); drMemo=[id,[a,+d]]; return drMemo[1]; }
 function isDue(x,r=dayRange()){ return (x.due||0)<r[1]&&(x.last||0)<r[0]; }
-function itemState(it,get=bs,r=dayRange()){ // 新規=まだ答えていない穴がある（途中で区切った残りも含む）／復習待ち=全部に答えていて、期日が来た穴がある
+function itemState(it,get=bs,r=dayRange()){ // 新規=まだ答えていない語がある（途中で区切った残りも含む）／復習待ち=全部に答えていて、期日が来た語がある
   let fresh=false,due=false; it.blanks.forEach(b=>{ const x=get(b.bid); if(!x||!x.reps)fresh=true; else if(isDue(x,r))due=true; }); return fresh?'new':due?'due':'ok'; }
 const begun=it=>it.blanks.some(b=>seen(bs(b.bid)));
 function impSel(set=settings,komas=KOMA_DATA){ // 絞り込み。最初はAだけ。教材にない重要度しか選ばれていない時は、すべてを対象にする
   const have=['A','B','C'].filter(x=>(komas||[]).some(k=>impOf(k,set)===x)), on=have.filter(x=>(set.impSel||['A','B','C']).includes(x)); return on.length?on:have; }
 function inSel(it){ return impSel().includes(it.importance); }
-function dueItems(){ const on=impSel(); return ITEMS.filter(it=>on.includes(it.importance)&&itemState(it)==='due'); }
-function dueCount(){ return dueItems().length; }
+const dueN=(l,get=bs,r=dayRange())=>l.filter(b=>{ const x=get(b.bid); return x&&x.reps&&isDue(x,r); }).length; // 期日が来た語の数
+const rvRest=()=>{ const q=getQuest(); return Math.max(0,q.r-q.rd); }; // 今日の復習の残り。今日の目標と同じ数
 function komaRate(kid){ let ok=0,n=0; ITEMS.forEach(it=>{ if(it.komaId===kid)it.blanks.forEach(b=>{ const x=bs(b.bid); ok+=x.ok; n+=x.reps; }); }); return {ok,n,rate:n?ok/n:null}; }
 function scorer(){ const now=Date.now(), kr={}, pf=POW[pickOf('f')], pw=POW[pickOf('w')], pi=POW[pickOf('i')];
   return it=>{ const k=kr[it.komaId]||(kr[it.komaId]=komaRate(it.komaId)), base=(k.ok+3)/(k.n+5); // 記録が少ないうちは正答率6割とみなす
@@ -631,17 +631,17 @@ function pickItems(pool){ // 復習と新規を決めた割合で混ぜ、足り
   const nNew=Math.round(size*NEWR[pickOf('n')]); take(g.due,size-nNew); const at=out.length; take(g.new,left);
   if(left>0){ const extra=out.splice(at); take(g.due,left); out.push(...extra); } if(left>0) take(g.ok,left);
   return out; }
-function askable(it){ // その問題で聞く穴：期日が来た穴。1〜2穴だけの時は、期日の近い穴を足して3穴まで聞く
+function askable(it){ // その問題で聞く語：期日が来た語。1〜2語だけの時は、期日の近い語を足して3語まで聞く
   const r=dayRange(), by=it.blanks.slice().sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=by.filter(b=>isDue(bs(b.bid),r)).length;
   return n?by.slice(0,Math.max(n,Math.min(3,by.length))):by; }
-// ===== 1ゲームの穴数 =====
-let askSet={}; // itemId -> 今回出題する穴のbid配列（小論点を途中で区切った時だけ入る）
-// 穴数は sizeSel（0=自動）。自動の段は集中の代わりに「正答率・速さ・手の止まり」で動かす
+// ===== 1ゲームの語数 =====
+let askSet={}; // itemId -> 今回出題する語のbid配列（小論点を途中で区切った時だけ入る）
+// 語数は sizeSel（0=自動）。自動の段は集中の代わりに「正答率・速さ・手の止まり」で動かす
 const SIZES=[10,15,20,25,30], FOCUS_GAP=30*60000;
 function autoSize(){ const f=GS.get('focus',null); return f&&f.day===dayKey()&&Date.now()-f.at<FOCUS_GAP&&SIZES.includes(f.size)?f.size:settings.rvMax==='a'&&ITEMS.length&&autoNow().vol>180?15:10; }
 function gameSize(){ return settings.sizeSel||autoSize(); }
 function setFocus(from,step){ const size=SIZES[Math.max(0,Math.min(SIZES.length-1,SIZES.indexOf(from)+step))]; GS.set('focus',{size,at:Date.now(),day:dayKey()}); return size; }
-function focusAfter(L,ok,total,clear,ratio){ // 終わったゲームを普段の自分と比べ、次の穴数を決める
+function focusAfter(L,ok,total,clear,ratio){ // 終わったゲームを普段の自分と比べ、次の語数を決める
   const from=L.size, hist=gameLog.slice(-10), one=100/total, stops=L.stops+Object.values(L.times).filter(x=>x.t>=60000).length;
   const h=hist.reduce((a,g)=>[a[0]+g.ok,a[1]+g.total],[0,0]), diff=hist.length>=3?ok/total*100-h[0]/h[1]*100:null;
   const E=1e-9, rBad=diff!==null&&diff<-Math.max(15,one*2.5)-E, rGood=diff===null?clear:diff>=-one-E;
@@ -654,24 +654,24 @@ function focusAfter(L,ok,total,clear,ratio){ // 終わったゲームを普段�
   else { step=0; why=rGood?'普段より少し時間がかかりました':diff===null?'まずは同じ量でもう一度です':'正答率が普段より少し下がりました'; }
   const next=setFocus(from,step); return {from,next,why};
 }
-function sizeSeg(){ const n=autoSize(); return `<div class="seg szseg">${[[0,`自動<br><small>${settings.sizeSel?'おまかせ':'今は'+n+'穴'}</small>`],[10,'10穴'],[15,'15穴'],[20,'20穴'],[30,'30穴']].map(([v,l])=>`<button class="${(settings.sizeSel||0)===v?'on':!settings.sizeSel&&v===n?'as':''}" onclick="setGameSize(${v})">${l}</button>`).join('')}</div>`; }
+function sizeSeg(){ const n=autoSize(); return `<div class="seg szseg">${[[0,`自動<br><small>${settings.sizeSel?'おまかせ':'今は'+n+'語'}</small>`],[10,'10語'],[15,'15語'],[20,'20語'],[30,'30語']].map(([v,l])=>`<button class="${(settings.sizeSel||0)===v?'on':!settings.sizeSel&&v===n?'as':''}" onclick="setGameSize(${v})">${l}</button>`).join('')}</div>`; }
 function curCard(){ const it=ITEMS.find(x=>x.id===queue[qIdx]); const ask=askSet[it.id]; if(!ask)return it;
   return {...it,blanks:it.blanks.filter(b=>ask.includes(b.bid)),
     parts:it.parts.map(p=>p.t==='blank'&&!ask.includes(p.bid)?{t:'text',v:p.v}:p)}; }
-function packGame(picks){ // picks=[[問題,穴数,聞く穴（省略可）]]。一部の穴だけ聞く問題は askSet に入れる
+function packGame(picks){ // picks=[[問題,語数,聞く語（省略可）]]。一部の語だけ聞く問題は askSet に入れる
   askSet={}; picks.forEach(([it,n,l])=>{ const a=l||askable(it).slice(0,n); if(a.length<it.blanks.length) askSet[it.id]=a.map(b=>b.bid); }); return picks.map(([it])=>it.id); }
 // ===== 1日2論点：今日の2論点を最後まで解き、そのあと復習を1日の上限まで出す =====
-// laps={論点id:{start:この周を始めた時刻,done:解き終えた時刻}}、plan={day,kids:[今日の論点],rv:{day,n:今日の復習の穴数}}
+// laps={論点id:{start:この周を始めた時刻,done:解き終えた時刻}}、plan={day,kids:[今日の論点],rv:{day,n:今日の復習の語数}}
 const LAP_DAYS=30;
 let laps=LS.get('laps',{}), plan=LS.get('plan',null);
 const kItems=kid=>ITEMS.filter(it=>it.komaId===kid&&it.blanks.length), kHoles=kid=>kItems(kid).reduce((n,it)=>n+it.blanks.length,0);
-function openBlanks(it){ const st=(laps[it.komaId]||{}).start||0; return it.blanks.filter(b=>{ const x=bs(b.bid); return !x.reps||x.last<st; }); } // この周でまだ答えていない穴
-function lapLeft(kid){ // この周の残りの穴数。解き終えた論点は0。教材や穴が増えて未回答ができた時は、その分だけ残りに戻す
+function openBlanks(it){ const st=(laps[it.komaId]||{}).start||0; return it.blanks.filter(b=>{ const x=bs(b.bid); return !x.reps||x.last<st; }); } // この周でまだ答えていない語
+function lapLeft(kid){ // この周の残りの語数。解き終えた論点は0。教材や語が増えて未回答ができた時は、その分だけ残りに戻す
   const L=laps[kid]||{start:0,done:0}, its=kItems(kid), fresh=its.some(it=>it.blanks.some(b=>!bs(b.bid).reps)); if(L.done&&!fresh) return 0;
   const n=its.reduce((x,it)=>x+openBlanks(it).length,0); if(!n&&its.length){ laps[kid]={...L,done:Math.max(...its.flatMap(it=>it.blanks.map(b=>bs(b.bid).last||0)))||Date.now()}; LS.set('laps',laps); } return n; }
 const lapOver=kid=>!lapLeft(kid), lapAge=kid=>daysAgo(keyOf(dOf(laps[kid].done)));
 const komasIn=()=>{ const on=impSel(); return KOMA_DATA.filter(k=>on.includes(impOf(k))&&kHoles(k.id)); };
-function pairUp(l,mean){ // 穴の多い論点と少ない論点を組み、どの組も平均×2に近づくまで入れ替える。奇数なら平均にいちばん近い1つを残す
+function pairUp(l,mean){ // 語の多い論点と少ない論点を組み、どの組も平均×2に近づくまで入れ替える。奇数なら平均にいちばん近い1つを残す
   l=l.slice().sort((a,b)=>a.h-b.h||a.i-b.i); let rest=null; if(l.length%2){ rest=l.reduce((m,x)=>Math.abs(x.h-mean)<Math.abs(m.h-mean)?x:m); l=l.filter(x=>x!==rest); }
   const P=[]; for(let i=0;i<l.length/2;i++) P.push([l[i],l[l.length-1-i]]); const f=(x,y)=>(x.h+y.h-2*mean)**2;
   for(let go=true,t=0;go&&t<200;t++){ go=false; for(let a=0;a<P.length;a++)for(let b=0;b<a;b++)for(const x of [0,1])for(const y of [0,1]){ const p=P[a],q=P[b]; if(f(q[y],p[1-x])+f(p[x],q[1-y])<f(p[0],p[1])+f(q[0],q[1])-1e-9){ const z=p[x]; p[x]=q[y]; q[y]=z; go=true; } } }
@@ -693,7 +693,7 @@ function getPlan(next){ // 今日の論点。解き切れなかった論点は�
   if(p.day!==today||ks.join()!==p.kids.join()){ plan={...p,day:today,kids:ks}; LS.set('plan',plan); } return plan||p; }
 const rvCap=()=>settings.rvMax==='a'?autoNow().rv:settings.rvMax||9999, rvToday=()=>plan&&plan.rv&&plan.rv.day===dayKey()?plan.rv.n:0;
 function rvAdd(n){ plan={...getPlan(),rv:{day:dayKey(),n:rvToday()+n}}; LS.set('plan',plan); }
-function rvPool(){ // 復習：一度答えた穴のうち期日が来たもの。1〜2穴だけの問題は、期日の近い穴を足して3穴まで。2周目以降の今日の論点は、どうせ全部解くので除く
+function rvPool(){ // 復習：一度答えた語のうち期日が来たもの。1〜2語だけの問題は、期日の近い語を足して3語まで。2周目以降の今日の論点は、どうせ全部解くので除く
   const r=dayRange(), skip=getPlan().kids.filter(k=>(laps[k]||{}).start&&!lapOver(k)), sc=scorer(), out=[];
   ITEMS.forEach(it=>{ if(!inSel(it)||skip.includes(it.komaId)) return; const l=it.blanks.filter(b=>seen(bs(b.bid))).sort((a,b)=>(bs(a.bid).due||0)-(bs(b.bid).due||0)), n=l.filter(b=>isDue(bs(b.bid),r)).length; if(!n) return;
     l.sort((a,b)=>isDue(bs(b.bid),r)-isDue(bs(a.bid),r)); const a=l.slice(0,Math.max(n,Math.min(3,l.length))); out.push({it,a,n,v:sc({...it,blanks:a})}); });
@@ -701,18 +701,18 @@ function rvPool(){ // 復習：一度答えた穴のうち期日が来たもの�
   const old=out.slice().sort((x,y)=>Math.min(...x.a.map(b=>bs(b.bid).last))-Math.min(...y.a.map(b=>bs(b.bid).last))), used=new Set(), res=[]; let a=0,b=0,i=0;
   while(res.length<out.length){ const o=(++i%3===0), L=o?old:out; let k=o?b:a; while(used.has(L[k])) k++; if(o) b=k+1; else a=k+1; if(L[k]){ used.add(L[k]); res.push(L[k]); } } return res; }
 function rvPicks(cap){ let left=Math.min(gameRoom(),cap); const out=[]; for(const {it,a} of rvPool()){ if(left<=0) break; const l=a.slice(0,left); out.push([it,l.length,l]); left-=l.length; } return out; }
-function topicPicks(kid){ // 教材の順に、残りの穴を続きから。あと少しで問題や論点が終わる時は、30穴までの範囲で最後まで入れる
+function topicPicks(kid){ // 教材の順に、残りの語を続きから。あと少しで問題や論点が終わる時は、30語までの範囲で最後まで入れる
   const size=gameRoom(), out=[]; let got=0, rest=lapLeft(kid); for(const it of kItems(kid)){ const o=openBlanks(it); if(!o.length) continue; if(got>=size&&!(rest<=4&&got+rest<=30)) break;
     const n=got+o.length<=Math.min(30,size+2)||rest<=4&&got+rest<=30?o.length:Math.max(1,size-got), l=o.slice(0,n); out.push([it,l.length,l]); got+=l.length; rest-=l.length; } return out; }
 const picksN=p=>p.reduce((n,x)=>n+x[1],0), komaName=kid=>(KOMA_DATA.find(k=>k.id===kid)||{name:''}).name;
-function nextStep(){ // 前の日にまちがえた穴 → 今日の論点 → 復習 → 次の2論点（自分で進む時だけ） → 先取り
+function nextStep(){ // 前の日にまちがえた語 → 今日の論点 → 復習 → 次の2論点（自分で進む時だけ） → 先取り
   const c0=rvCap()-rvToday(), wk=c0>0?weakPicks(c0):[]; if(wk.length) return {type:'review',weak:1,picks:wk,label:'苦手克服'};
   const p=getPlan(), kid=p.kids.find(k=>!lapOver(k)); if(kid) return {type:'topic',kid,picks:topicPicks(kid),label:komaName(kid)};
   const cap=rvCap()-rvToday(), rv=cap>0?rvPicks(cap):[]; if(rv.length) return {type:'review',picks:rv,label:'復習'};
   return {type:'done',label:''}; }
 
-// ===== 今日の目標：最低ノルマ10穴・今日の2論点・復習 =====
-// quest={day,n:今日解いた穴数,kids,t:2論点の穴数,r:復習の穴数,key:出題の範囲,ok:{t,r}}。量はその日の最初に決め、達成したら動かさない
+// ===== 今日の目標：最低ノルマ10語・今日の2論点・復習 =====
+// quest={day,n:今日解いた語数,kids,t:2論点の語数,r:復習の語数,key:出題の範囲,ok:{t,r}}。量はその日の最初に決め、達成したら動かさない
 const Q_MIN=10, Q_BASE=200, Q_NAME={t:'新規論点',r:'復習'};
 let quest=LS.get('quest',null);
 const doneToday=l=>{ const d=dayRange()[0]; return l.filter(b=>(bs(b.bid).last||0)>=d).length; };
@@ -730,9 +730,9 @@ function goalLine(q){ const a=autoNow(), g=goalOf(), sec=secReal(a), rest=Math.m
   return `<button class="gl" onclick="openSet('goal','${currentSubjectId}')" aria-label="目標を見る"><span>${a.gd}までに<b>${g.pct}%</b></span><span>今の実力<b>${Math.floor(skillNow()*100)}%</b></span>${a.fin?`<span>1周の予定<b>${a.fin}</b></span>`:''}${rest&&sec?`<span>残り<b>約${Math.max(1,Math.round(rest*sec/60))}分</b></span>`:''}${g.rest?`<span>今週の休み<b>あと${rl}日</b></span>`:''}</button>`; }
 function questCard(){ if(!ITEMS.length) return ''; const q=getQuest(), wait=qSlots().length, left=Math.max(Math.max(0,Q_MIN-q.n),q.t-q.td+q.r-q.rd);
   const S=[[24,'最低ノルマ',Math.min(q.n,Q_MIN),Q_MIN],[43,quest.kids.length?`新規${quest.kids.length}論点`:'新規論点',q.td,q.t],[33,'復習',q.rd,q.r]];
-  return `<div class="quest ${q.all?'all':''}"><div class="qh"><b>${q.all?'今日の目標達成！':'今日の目標'}</b><span>${q.all?`今日 ${q.n}穴`:`あと${left}穴で全達成`}</span></div>
-    <div class="qb" role="img" aria-label="${S.map(x=>x[1]+(x[3]?x[2]+'/'+x[3]+'穴':'今日はなし')).join('、')}">${S.map(([w,,v,n])=>`<div style="flex:${w}"><i style="left:${n?Math.min(100,v/n*100):0}%" class="${n?'':'non'}"></i></div>`).join('')}</div>
-    <div class="ql">${S.map(([w,l,v,n])=>`<div style="flex:${w}"><b>${l}</b><strong>${n?`${v}/${n}穴${v>=n?icon('check'):''}`:'今日はなし'}</strong></div>`).join('')}</div>
+  return `<div class="quest ${q.all?'all':''}"><div class="qh"><b>${q.all?'今日の目標達成！':'今日の目標'}</b><span>${q.all?`今日 ${q.n}語`:`あと${left}語で全達成`}</span></div>
+    <div class="qb" role="img" aria-label="${S.map(x=>x[1]+(x[3]?x[2]+'/'+x[3]+'語':'今日はなし')).join('、')}">${S.map(([w,,v,n])=>`<div style="flex:${w}"><i style="left:${n?Math.min(100,v/n*100):0}%" class="${n?'':'non'}"></i></div>`).join('')}</div>
+    <div class="ql">${S.map(([w,l,v,n])=>`<div style="flex:${w}"><b>${l}</b><strong>${n?`${v}/${n}語${v>=n?icon('check'):''}`:'今日はなし'}</strong></div>`).join('')}</div>
     ${goalLine(q)}
     ${wait?`<button class="big gold" onclick="goQSlot()"><span>ごほうびスロットを回す（${wait}回）</span></button>`:''}</div>`; }
 function goQSlot(){ if(!qSlots().length) return; settlePending(); view='qslot'; render(); }
@@ -772,7 +772,7 @@ let committedItems={}; // itemId -> true（この回で確定済み）
 function render(){ timeTick(); window.scrollTo(0,0); setNav(); setDock('');
   if(view==='subjects')renderSubjects(); else if(view==='subjedit')renderSubjEdit();
   else if(view==='home')renderHome(); else if(view==='card')renderCard(); else if(view==='browse')renderBrowse(); else if(view==='confirm')renderConfirm();
-  else if(view==='sessionend')renderSessionEnd(); else if(view==='qslot')renderQSlot(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='goal')renderGoal(); else if(view==='mypage')renderMy(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
+  else if(view==='sessionend')renderSessionEnd(); else if(view==='qslot')renderQSlot(); else if(view==='settings')renderSettings(); else if(view==='data')renderData(); else if(view==='imps')renderImps(); else if(view==='goal')renderGoal(); else if(view==='mypage')renderMy(); else if(view==='graph')renderGraph(); else if(view==='rec')renderRec(); else if(view==='topics')renderTopics(); else if(view==='shelf')renderShelf(); else if(view==='log')renderLog();
   else if(view==='rewards')renderRewards(); else if(view==='badges')renderBadges();
   else if(view==='editpick')renderEditPicker(); else if(view==='edit')renderEdit(); }
 
@@ -830,7 +830,7 @@ function reloadSubjectState(){
 }
 
 // ================= 編集モード =================
-let editKomaId=null, editIdx=0, editItem=null, editingRange=null; // editingRange: 現在長さ変更中の穴 range参照
+let editKomaId=null, editIdx=0, editItem=null, editingRange=null; // editingRange: 現在長さ変更中の語 range参照
 function openEditPicker(){ view='editpick'; render(); }
 function renderEditPicker(){
   app.innerHTML=`${subHead('穴埋め箇所の編集')}<p class="hint">編集する論点を選んでください。</p>
@@ -844,17 +844,17 @@ function renderEdit(){
   const plain=editItem._plain; const ranges=rangesFor(editItem).slice().sort((a,b)=>a[0]-b[0]);
   app.innerHTML=`<div class="chead" style="margin-top:18px"><b>${escHtml(editItem.koma)}</b><span>${editIdx+1} / ${items.length} 小論点</span></div>
     <div class="qcard"><div class="q">${escHtml(editItem.q)}</div><div class="editbody" id="editbody">${renderEditBody(plain,ranges)}</div></div>
-    <p class="ehint">穴を1回タップ：長さ変更<br>穴を2回タップ：削除　／　穴以外を2回タップ：新しい穴</p>`;
+    <p class="ehint">空欄を1回タップ：長さ変更<br>空欄を2回タップ：削除　／　空欄以外を2回タップ：新しい空欄</p>`;
   setDock(`<div id="edittools"></div><div class="drow">${sq('left','前',"editMove(-1)").replace('<button',editIdx===0?'<button disabled':'<button')}${big('編集を終える','finishEdit()','','check')}${sq('right','次',"editMove(1)").replace('<button',editIdx===items.length-1?'<button disabled':'<button')}</div>`);
   bindEditTaps();
 }
 function renderEditBody(plain,ranges){
-  // 文字を1つずつspan化。穴の範囲はeblankでくるむ（ハンドル付きは編集中のみ）
+  // 文字を1つずつspan化。語の範囲はeblankでくるむ（ハンドル付きは編集中のみ）
   let html='', i=0;
   const inRange=(idx)=>ranges.find(r=>idx>=r[0]&&idx<r[1]);
   while(i<plain.length){
     const r=inRange(i);
-    if(r){ // 穴の塊
+    if(r){ // 語の塊
       const editing=editingRange&&r[0]===editingRange[0]&&r[1]===editingRange[1];
       let inner='';
       for(let j=r[0];j<r[1];j++) inner+=`<span class="etok" data-i="${j}">${esc(plain[j])}</span>`;
@@ -879,7 +879,7 @@ function bindEditTaps(){
         onDblTapChar(idx);
       } else {
         lastTap=now; lastTapI=idx;
-        if(inBlank){ // 既存穴：シングルタップ候補 → 350ms後に長さ変更モードへ
+        if(inBlank){ // 既存語：シングルタップ候補 → 350ms後に長さ変更モードへ
           clearTimeout(singleTapTimer);
           singleTapTimer=setTimeout(()=>{ onSingleTapBlank(idx); singleTapTimer=null; },360);
         }
@@ -889,21 +889,21 @@ function bindEditTaps(){
   renderEditTools();
 }
 function curRanges(){ return rangesFor(editItem).slice().sort((a,b)=>a[0]-b[0]); }
-// 既存穴のシングルタップ → 長さ変更モードに入る（既に編集中の別穴があれば切替）
+// 既存語のシングルタップ → 長さ変更モードに入る（既に編集中の別語があれば切替）
 function onSingleTapBlank(idx){
   const hit=curRanges().find(r=>idx>=r[0]&&idx<r[1]); if(!hit)return;
   editingRange=hit.slice(); refreshEditBody();
   scrollToBlank(null);
 }
-// ダブルタップ：既存穴の上なら削除／空白部なら新規作成
+// ダブルタップ：既存語の上なら削除／空白部なら新規作成
 function onDblTapChar(idx){
   const ranges=curRanges();
   const hit=ranges.find(r=>idx>=r[0]&&idx<r[1]);
-  if(hit){ // 既存穴をダブルタップ → 削除
+  if(hit){ // 既存語をダブルタップ → 削除
     const nr=ranges.filter(r=>!(r[0]===hit[0]&&r[1]===hit[1]));
     if(editingRange&&editingRange[0]===hit[0]&&editingRange[1]===hit[1])editingRange=null;
     saveRanges(editItem,nr);
-  } else { // 新規穴：その付近2文字 → 長さ変更モードへ
+  } else { // 新規語：その付近2文字 → 長さ変更モードへ
     if(editingRange)editingRange=null;
     let s=idx, e=Math.min(editItem._plain.length, idx+2); if(e-s<1)e=s+1;
     const nr=curRanges(); nr.push([s,e]); saveRanges(editItem,nr);
@@ -940,7 +940,7 @@ function renderEditTools(){
         </div>
       </div>
       <div style="display:flex;gap:8px;margin:10px 0 12px">
-        <button class="btn bad" style="margin:0" onclick="removeEditingBlank()">この穴を解除</button>
+        <button class="btn bad" style="margin:0" onclick="removeEditingBlank()">この空欄を解除</button>
         <button class="btn good" style="margin:0" onclick="commitEditing()">決定</button>
       </div>`;
   } else { t.innerHTML=''; }
@@ -980,7 +980,7 @@ const sq=(ic,label,act)=>`<button class="sq" onclick="${act}">${icon(ic)}${label
 const slim=(label,act,dis,ic='')=>`<button class="slim" ${dis?'disabled':''} onclick="${act}">${ic?icon(ic):''}${label}</button>`;
 function setDock(html){ $('#dock').innerHTML=html; fitPad(); }
 // 場所は「科目(scope)」×「ページ(view)」。下から 科目 → 中分類 → 小分類 の3段。並びはどの科目でも同じで、どの科目からでも全部のページに入れる
-const GROUPS=[['learn','books','学習',[['home','今日'],['topics','論点一覧']]],['record','chart','記録',[['rec','記録表'],['mypage','成績'],['log','ログ'],['badges','メダル']]],['shelf','book','教材',[]],['rewards','gift','リワード',[]],['settings','gear','設定',[]]];
+const GROUPS=[['learn','books','学習',[['home','今日'],['topics','論点一覧']]],['record','chart','記録',[['rec','記録表'],['mypage','成績'],['graph','グラフ'],['log','ログ'],['badges','メダル']]],['shelf','book','教材',[]],['rewards','gift','リワード',[]],['settings','gear','設定',[]]];
 const COMMON=['rewards'], SUB_VIEWS={imps:'論点ごとの重要度',data:'バックアップ',goal:'目標'};
 let scope=currentSubjectId, lastLeaf={learn:'home',record:'rec'}, navLv=GS.get('navLv',3); // navLv=下から何段見せるか（3=全部、0=すべて隠す）
 const pageOf=v=>v==='subjects'?'home':SUB_VIEWS[v]?'settings':v;
@@ -1027,7 +1027,7 @@ function filterBar(noSort){ const have=['A','B','C'].filter(v=>KOMA_DATA.some(k=
     ${noSort?'':`<div class="seg-lbl">論点の並び</div><div class="seg">${SORTS.map(([v,l])=>`<button class="${st===v?'on':''}" aria-pressed="${st===v}" onclick="setSort('${v}')">${l}</button>`).join('')}</div>`}</div>`; }
 function sumLine(){ // 選んでいる重要度の合計。論点の一覧のすぐ上に出す
   const its=ITEMS.filter(inSel), n=new Set(its.map(it=>it.komaId)).size, holes=its.reduce((x,it)=>x+it.blanks.length,0), done=its.reduce((x,it)=>x+it.blanks.filter(b=>seen(bs(b.bid))).length,0);
-  return `<div class="tot"><b>${selText()}の合計</b><div class="tn"><span><b>${n}</b>論点</span><span><b>${its.length.toLocaleString()}</b>問</span><span><b>${holes.toLocaleString()}</b>穴</span></div><div class="bar"><i style="width:${holes?done/holes*100:0}%"></i></div><small>学習した穴 ${done.toLocaleString()}／${holes.toLocaleString()}（${holes?Math.floor(done/holes*100):0}%）</small></div>`; }
+  return `<div class="tot"><b>${selText()}の合計</b><div class="tn"><span><b>${n}</b>論点</span><span><b>${its.length.toLocaleString()}</b>問</span><span><b>${holes.toLocaleString()}</b>語</span></div><div class="bar"><i style="width:${holes?done/holes*100:0}%"></i></div><small>学習した語 ${done.toLocaleString()}／${holes.toLocaleString()}（${holes?Math.floor(done/holes*100):0}%）</small></div>`; }
 function selText(){ const on=impSel(), have=['A','B','C'].filter(v=>KOMA_DATA.some(k=>impOf(k)===v)); return on.length===have.length?'すべての重要度':'重要度'+on.join('・'); }
 function sortedKomas(){ const on=impSel(), sc=scorer(), st=settings.sort||'rec';
   const l=KOMA_DATA.filter(k=>on.includes(impOf(k))).map((k,i)=>{ const its=ITEMS.filter(it=>it.komaId===k.id), live=its.filter(it=>itemState(it)!=='ok'), top=live.map(sc).sort((a,b)=>b-a).slice(0,3), kr=komaRate(k.id);
@@ -1037,31 +1037,31 @@ function todayCard(){ const p=getPlan(), all=komasIn(), over=all.filter(k=>lapOv
   const line=(on,done,t,sub,v,act)=>`<button class="tdr ${on?'now':''}" onclick="${act}"><span class="ck">${icon(done?'check':'play')}</span><span class="mid"><b>${t}</b><small>${sub}</small><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span></span></button>`;
   const re=all.filter(k=>lapOver(k.id)).map(k=>LAP_DAYS-lapAge(k.id)).sort((a,b)=>a-b)[0];
   const bk=booksOf(currentSubjectId), rng=`<button class="rng" onclick="go('topics')"><span>出題の範囲</span><b>${selText()}${bk.length>1?` ・ 書籍${bk.filter(b=>b.on).length}/${bk.length}冊`:''}</b>${icon('right')}</button>`;
-  return `<div class="sumbox td">${rng}<div class="chead"><b>${p.kids.length?`今日の${p.kids.length}論点`:'今日の新規論点'}</b><span>${over}/${all.length}論点を1周</span></div>${p.kids.length?p.kids.map(k=>{ const l=lapLeft(k), h=kHoles(k); return line(step.kid===k,!l,escHtml(komaName(k)),`${impTag(impOf(KOMA_DATA.find(x=>x.id===k)))} ${l?`残り${l}穴／${h}穴`:`${h}穴を解き終えました`}`,(h-l)/h,`startKoma('${k}')`); }).join(''):`<p class="hint">今日進む論点はありません。${re>0&&pickRaw('v')!=='a'?`あと${re}日で、最初の論点の2周目が始まります。`:''}</p>`}
-    <div class="chead" style="margin-top:14px"><b>復習</b><span>忘れていそう・苦手・重要度の順</span></div>${line(step.type==='review',!left,left?`残り${left}穴`:n?'今日の復習は終わりました':'今日の復習はありません',`今日 ${n}穴${cap<9999?`／1日の上限${cap}穴`:''}`,left?n/(n+left):n?1:0,'startReview()')}</div>`; }
+  return `<div class="sumbox td">${rng}<div class="chead"><b>${p.kids.length?`今日の${p.kids.length}論点`:'今日の新規論点'}</b><span>${over}/${all.length}論点を1周</span></div>${p.kids.length?p.kids.map(k=>{ const l=lapLeft(k), h=kHoles(k); return line(step.kid===k,!l,escHtml(komaName(k)),`${impTag(impOf(KOMA_DATA.find(x=>x.id===k)))} ${l?`残り${l}語／${h}語`:`${h}語を解き終えました`}`,(h-l)/h,`startKoma('${k}')`); }).join(''):`<p class="hint">今日進む論点はありません。${re>0&&pickRaw('v')!=='a'?`あと${re}日で、最初の論点の2周目が始まります。`:''}</p>`}
+    <div class="chead" style="margin-top:14px"><b>復習</b><span>忘れていそう・苦手・重要度の順</span></div>${line(step.type==='review',!left,left?`残り${left}語`:n?'今日の復習は終わりました':'今日の復習はありません',`今日 ${n}語${cap<9999?`／1日の上限${cap}語`:''}`,left?n/(n+left):n?1:0,'startReview()')}</div>`; }
 function renderTopics(){ if(scope==='all') return chooseSubject('論点一覧'); if(!ITEMS.length){ app.innerHTML=noBook(); return; } const bs2=booksOf(currentSubjectId).filter(b=>b.on);
-  app.innerHTML=`${filterBar()}${sumLine()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=sts.filter(x=>x==='due').length, done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
-      return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ ${nb}穴 ${impTag(impOf(k))}</div>${bs2.length>1?`<div class="pg">${escHtml(bs2.find(b=>b.id===bookOf(k)).short)}</div>`:''}<div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}問</b> ・ `:''}${kr.n?`正答率 ${rateSp(Math.floor(kr.ok/kr.n*100))}`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`; }
+  app.innerHTML=`${filterBar()}${sumLine()}${sortedKomas().map(k=>{ const its=ITEMS.filter(it=>it.komaId===k.id), sts=its.map(it=>itemState(it)), nDue=dueN(its.flatMap(it=>it.blanks)), done=its.filter(begun).length, kr=komaRate(k.id), nb=its.reduce((n,it)=>n+it.blanks.length,0), r=komaRank(k.id);
+      return `<button class="tp tap" onclick="startKoma('${k.id}')">${rankMedal(r,62)}<div class="mid"><div class="nm">${escHtml(k.name)}</div><div class="pg"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ・ ${nb}語 ${impTag(impOf(k))}</div>${bs2.length>1?`<div class="pg">${escHtml(bs2.find(b=>b.id===bookOf(k)).short)}</div>`:''}<div class="pg">${nDue?`<b style="color:#8fc3ff">復習待ち ${nDue}語</b> ・ `:''}${kr.n?`正答率 ${rateSp(Math.floor(kr.ok/kr.n*100))}`:'未学習'}</div><div class="bar"><i style="width:${Math.round(done/its.length*100)}%"></i></div></div><span class="go">${icon('play')}</span></button>`; }).join('')}`; }
 const noBook=()=>`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、ここに論点が並びます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`;
 function renderHome(){
-  const s=curSubject(), c=s.headColor||'#4f9dff', ps=predictedScore(), due=dueCount(), step=ITEMS.length?nextStep():null;
+  const s=curSubject(), c=s.headColor||'#4f9dff', ps=predictedScore(), due=ITEMS.length?rvRest():0, step=ITEMS.length?nextStep():null;
   app.innerHTML=`${questCard()}<div class="hero" style="${heroBg(c)}"><h2>${escHtml(s.title)}</h2>
       <div class="chips"><span>本番まで ${daysToExam()}日</span><span>${wallet.points.toLocaleString()}pt</span><span>${clearRate()}%でクリア</span></div>
       <div class="hrow">${ring(ps/50,124,c,`<small>予想点</small><b>${ps}</b><small>/ 50</small>`)}
-        <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'穴','#7be0a6')}${tile('again','復習待ち',due+'問','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
+        <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'語','#7be0a6')}${tile('again','復習の残り',due+'語','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 5.7.1</p>`;
-  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの穴の数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}穴</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'穴')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 5.9</p>`;
+  setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの語数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}語</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'語')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
 const menuC=(ic,t,sub,act)=>`<button class="menu tap" onclick="${act}">${icon(ic)}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${icon('right')}</button>`;
 const secC=(t,h)=>`<h2 class="sec">${t}</h2>${h?`<p class="hint" style="margin:0 0 6px">${h}</p>`:''}`;
-function whyBox(S){ const a=autoNow(), L=['弱め','標準','強め'], G=['短め','標準','長め'], l=[['nk','1日の新規論点',a.nk?a.nk+'論点':'なし'],['f','忘却曲線',L[a.f]],['w','苦手',L[a.w]],['i','重要度',L[a.i]],['rv','復習の上限',a.rv+'穴'],['v','復習の間隔',G[a.v]]].filter(([k])=>k==='nk'?(S.newK??'a')==='a':k==='rv'?S.rvMax==='a':pickRaw(k,S)==='a');
+function whyBox(S){ const a=autoNow(), L=['弱め','標準','強め'], G=['短め','標準','長め'], l=[['nk','1日の新規論点',a.nk?a.nk+'論点':'なし'],['f','忘却曲線',L[a.f]],['w','苦手',L[a.w]],['i','重要度',L[a.i]],['rv','復習の上限',a.rv+'語'],['v','復習の間隔',G[a.v]]].filter(([k])=>k==='nk'?(S.newK??'a')==='a':k==='rv'?S.rvMax==='a':pickRaw(k,S)==='a');
   return l.length?`<details class="why"><summary>今日の自動の判断</summary>${l.map(([k,n,v])=>`<p><b>${n}：${v}</b><br>${a.why[k]}</p>`).join('')}</details>`:''; }
 function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけの設定の画面で使い回す
-  return `${segC('1ゲームの穴の数',[[0,S.sizeSel?'自動':`自動<br><small>今は${autoSize()}穴</small>`,'flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st,!S.sizeSel&&v===autoSize()]))}
-    <p class="hint" style="margin:8px 0 0">自動は10穴から始め、正答率・速さ・手の止まり方を普段と比べて、10〜30穴の間で増減します。30分あくか日が変わると、最初の数に戻ります。1日の量が多い時は15穴から始めます。</p>
+  return `${segC('1ゲームの語数',[[0,S.sizeSel?'自動':`自動<br><small>今は${autoSize()}語</small>`,'flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st,!S.sizeSel&&v===autoSize()]))}
+    <p class="hint" style="margin:8px 0 0">空欄1つを「1語」と数えます。自動は10語から始め、正答率・速さ・手の止まり方を普段と比べて、10〜30語の間で増減します。30分あくか日が変わると、最初の数に戻ります。1日の量が多い時は15語から始めます。</p>
     ${segC('出題レベル',[['自動（単語ごと）',S.mode==='auto',"setC('mode','auto')"],['マニュアル（一律）',S.mode==='manual',"setC('mode','manual')"]])}
     ${S.mode==='manual'?segC('',[['v','Lv.1<br><small>閲覧</small>'],['b','Lv.2<br><small>頭文字</small>'],['a','Lv.3<br><small>めくる</small>'],['c','Lv.4<br><small>入力</small>']].map(([v,l])=>[l,S.manualRank===v,`setC('manualRank','${v}')`])):'<p class="hint" style="margin:8px 0 0">新規論点はLv.1です。答えが見える閲覧モードで論点を最後まで読んでから、頭文字ありの問題を解きます。2回目からはLv.2（頭文字）で、正答でLv.3（めくる）、Lv.4（入力）へ上がり、誤答で1つ下がります（Lv.2より下には戻りません）。</p>'}${S.mode==='manual'&&S.manualRank==='v'?'<p class="hint" style="margin:8px 0 0">毎回、そのゲームの問題を閲覧モードで読んでから、頭文字ありで解きます。</p>':''}
     ${segC('クリアに必要な正答率（自動は目標日に向けて上がります）',[[0,'自動'],[75,'75'],[80,'80'],[85,'85'],[90,'90'],[95,'95']].map(([v,l])=>[l,(S.clearRate||0)===v,`setC('clearRate',${v})`,'',!S.clearRate&&v===autoClearRate()]))}
@@ -1070,19 +1070,19 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <p class="hint" style="margin:8px 0 0">「自動」は、<b>${mdAt(horizon())}に出題範囲の${goalOf().pct}%を思い出せる</b>ことを目標に、残りの日数とあなたの記録から逆算します。1日の最初に決めて、その日は変えません。薄く光っているのが、今日の${escHtml(curSubject().title)}の設定です。</p>${whyBox(S)}
     ${segC('1日の新規論点',[['a','自動'],[1,'1論点'],[2,'2論点'],[3,'3論点']].map(([v,l])=>[l,(S.newK??'a')===v,v==='a'?"setC('newK','a')":`setC('newK',${v})`,'',(S.newK??'a')==='a'&&autoNow().nk===v]))}
     <p class="hint" style="margin:8px 0 0">変えた数は、次に新しい論点へ進む時から使います。</p>
-    ${segC('1日の復習の上限（科目ごと）',[['a',S.rvMax==='a'?`自動<br><small>今日は${autoNow().rv}穴</small>`:'自動','flex:1.5'],[30,'30穴'],[60,'60穴'],[90,'90穴'],[0,'なし']].map(([v,l,st])=>[l,(S.rvMax??'a')===v,v==='a'?"setC('rvMax','a')":`setC('rvMax',${v})`,st,S.rvMax==='a'&&autoNow().rv===v]))}
-    <p class="hint" style="margin:8px 0 0">今日の新規論点を解き終えると、この穴数まで復習が出ます。</p>
+    ${segC('1日の復習の上限（科目ごと）',[['a',S.rvMax==='a'?`自動<br><small>今日は${autoNow().rv}語</small>`:'自動','flex:1.5'],[30,'30語'],[60,'60語'],[90,'90語'],[0,'なし']].map(([v,l,st])=>[l,(S.rvMax??'a')===v,v==='a'?"setC('rvMax','a')":`setC('rvMax',${v})`,st,S.rvMax==='a'&&autoNow().rv===v]))}
+    <p class="hint" style="margin:8px 0 0">今日の新規論点を解き終えると、この語数まで復習が出ます。</p>
     ${segC('復習の間隔（次に答えた時から変わります）',[['a','自動'],[0,'短め'],[1,'標準'],[2,'長め']].map(([v,t])=>[t,pickRaw('v',S)===v,v==='a'?"setPick('v','a')":`setPick('v',${v})`,'',pickRaw('v',S)==='a'&&pickOf('v',S)===v]))}
     <p class="hint" style="margin:8px 0 0">続けて正解すると 1日→3日→約1週間→約2週間と延び、間違えると翌日に戻ります。「自動」は、あなたの忘れる速さ（得意・通常・苦手ごと）に合わせて伸び縮みさせ、目標日に目標の精度を保てる時期に復習が来るようにします。</p>
     ${segC('苦手克服モード',[['オン',S.weakUp!==false,"setC('weakUp',true)"],['オフ',S.weakUp===false,"setC('weakUp',false)"]])}
-    <p class="hint" style="margin:8px 0 0">新規論点でまちがえた穴を、次の次のゲームの先頭でもう一度聞きます。翌日は、まちがえた穴から始まります。2回以上続けてまちがえた穴は「苦手」とし、日を変えて2回続けて正解するまで、短めの間隔で出します。3日続けてまちがえた問題は、先に答えを読み直します。1日の量は増えません。</p>
+    <p class="hint" style="margin:8px 0 0">新規論点でまちがえた語を、次の次のゲームの先頭でもう一度聞きます。翌日は、まちがえた語から始まります。2回以上続けてまちがえた語は「苦手」とし、日を変えて2回続けて正解するまで、短めの間隔で出します。3日続けてまちがえた問題は、先に答えを読み直します。1日の量は増えません。</p>
     <div class="seg-lbl">回答抽出で最初に出すもの（複数選べます）</div>${ckRow(k=>(S.ansShow??'w').includes(k),'ansTap')}
     <p class="hint" style="margin:8px 0 0">記録表で論点を開いた時に、最初からチェックが付いているものです。</p>
     ${segC('確認モード',[['あり',S.confirm!==false,"setC('confirm',true)"],['なし',S.confirm===false,"setC('confirm',false)"]])}
     <p class="hint" style="margin:8px 0 0">「あり」は、1ゲームを最後まで解いた後に、まちがえた問題だけを文章ごと見直します。「なし」は、すぐに結果の画面へ進みます。</p>
     ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}
     <p class="hint" style="margin:8px 0 0">答えた後、次の空欄が見やすい高さに来るように画面を動かします。1画面に収まる短い問題では動きません。</p>`; }
-function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'穴':'穴数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}穴まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}穴まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点'),'苦手克服は'+(S.weakUp===false?'オフ':'オン'),'確認モードは'+(S.confirm===false?'なし':'あり')].join(' ・ '); }
+function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'語':'語数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}語まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}語まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点'),'苦手克服は'+(S.weakUp===false?'オフ':'オン'),'確認モードは'+(S.confirm===false?'なし':'あり')].join(' ・ '); }
 function tgBar(){ return `<div class="tgb"><div class="seg-lbl">設定する対象</div><div class="tgs" role="group" aria-label="設定する対象">${[['all','全体'],...subjects.map(x=>[x.id,x.title])].map(([id,t])=>`<button class="${scope===id?'on':''}" aria-pressed="${scope===id}" onclick="openSet('settings','${id}')">${escHtml(t)}</button>`).join('')}</div></div>`; }
 function renderSettings(){ drawSettings(); wheels(); const on=document.querySelector('.tgs .on'); if(on){ const p=on.parentElement; p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2; } }
 // 周回できるダイヤル：同じ数字の列をくり返し並べ、止まるたびに真ん中の列へ戻す
@@ -1105,7 +1105,7 @@ function drawSettings(){
     return; }
   const x=curSubject(), own=!!settings.own;
   app.innerHTML=`${tgBar()}${secC(escHtml(x.title)+'の目標')}${goalMenu()}${secC(escHtml(x.title)+'の問題')}
-    ${ITEMS.length?menuC('target','論点ごとの重要度','A・B・Cを自分で変える',"view='imps';render()")+menuC('pen','穴埋め箇所を編集','穴を増やす・減らす・長さを変える','openEditPicker()'):''}
+    ${ITEMS.length?menuC('target','論点ごとの重要度','A・B・Cを自分で変える',"view='imps';render()")+menuC('pen','穴埋め箇所を編集','空欄を増やす・減らす・長さを変える','openEditPicker()'):''}
     ${menuC('books','科目名と見出し色','名前の変更、科目の削除',`editSubject(event,'${x.id}')`)}
     ${menuC('save','バックアップ','全科目の教材と記録の保存、元に戻す',"view='data';render()")}
     ${secC(escHtml(x.title)+'の学習設定')}${segC('',[['全科目の共通に合わせる',!own,'setOwn(false)'],['この科目だけ変える',own,'setOwn(true)']])}
@@ -1129,21 +1129,21 @@ function renderGoal(){ const all=scope==='all', own=!all&&!!goalOwn(scope), g=al
     ${edit?`<div class="seg-lbl">試験日</div><input type="date" class="subjinput" id="gexam" aria-label="試験日" value="${g.exam}" onchange="setGoal('exam',this.value)">
     <div class="seg-lbl">いつまでに（どちらでも入れられます）</div><div class="g2"><label><span>カレンダー</span><input type="date" class="subjinput" id="gdate" value="${ymd(targetAt(g))}" min="${ymd(Date.now()+DAY)}" max="${g.exam}" onchange="setBefore(Math.round((examAt(g0())-dateAt(this.value))/DAY))"></label><label><span>試験の何日前</span><span class="gn"><input type="number" inputmode="numeric" class="subjinput" id="gbefore" min="0" step="1" value="${g.before}" onchange="setBefore(this.value.trim()===''?NaN:+this.value)"><b>日前</b></span></label></div>
     <div class="gh"><span>どのくらいの精度に</span><b id="gv_pct">${g.pct}%</b></div>${sl('pct',80,98,1,g.pct)}
-    <p class="hint" style="margin:8px 0 0">精度は、出題範囲の穴のうち思い出せる割合です。目標日を過ぎたら、試験日まで同じ精度を保ちます。</p>`:`<div class="sumbox" style="margin-top:12px"><b>今の目標（共通）</b><p class="hint" style="margin:6px 0 0">${goalSum(g)}</p></div>`}
+    <p class="hint" style="margin:8px 0 0">精度は、出題範囲の語のうち思い出せる割合です。目標日を過ぎたら、試験日まで同じ精度を保ちます。</p>`:`<div class="sumbox" style="margin-top:12px"><b>今の目標（共通）</b><p class="hint" style="margin:6px 0 0">${goalSum(g)}</p></div>`}
     ${all?`${segC('週の休み',[0,1,2,3].map(v=>[v?v+'日':'なし',g.rest===v,`setGoal('rest',${v})`]))}
     <p class="hint" style="margin:8px 0 0">曜日は決めません。この日数までなら、休んでも連続日数は途切れません（休んだ日は数えません）。</p>
     ${segC('1週間の始まり',[1,2,3,4,5,6,0].map(v=>[WD[v],g.ws===v,`setGoal('ws',${v})`]))}`:`<p class="hint" style="margin-top:14px">週の休みと1週間の始まりは全科目共通です。「全体」で変えられます。</p>`}`;
   window.scrollTo(0,y); const e=$('#cast'); e.innerHTML='<p class="hint" style="margin:0">見通しを計算しています…</p>'; clearTimeout(castT); castT=setTimeout(()=>{ if(view==='goal'&&$('#cast')) $('#cast').innerHTML=castHtml(); },60); }
 const secAvg=()=>{ const g=gameLog.filter(x=>x.avg).slice(-20), h=g.reduce((n,x)=>n+x.total,0); return h?g.reduce((n,x)=>n+x.avg*x.total,0)/h:null; };
-const secPlan=a=>{ const all=secAvg(); return all&&a.mix?['v','b','a','c'].reduce((n,k,i)=>n+a.mix[i]*(speed[k]&&speed[k].n>=SPEED_MIN?speed[k].avg/1000:all),0):all; }; // レベルで1穴の時間が違うので、これから出るレベルの割合で平均する
+const secPlan=a=>{ const all=secAvg(); return all&&a.mix?['v','b','a','c'].reduce((n,k,i)=>n+a.mix[i]*(speed[k]&&speed[k].n>=SPEED_MIN?speed[k].avg/1000:all),0):all; }; // レベルで1語の時間が違うので、これから出るレベルの割合で平均する
 function secReal(a){ const d={}, lg=(GS.get('studyLog',{})); Object.values(hist).forEach(l=>l.forEach(x=>d[x.d]=(d[x.d]||0)+x.n)); let t=0,n=0; // 直近7日分
   Object.keys(d).filter(k=>daysAgo(k)<30&&d[k]>=10).sort((x,y)=>daysAgo(x)-daysAgo(y)).slice(0,7).forEach(k=>{ const e=(lg[k]||{})[currentSubjectId]; if(e&&e.s>0){ t+=e.s; n+=d[k]; } });
   const b=secPlan(a), all=secAvg(); return n>=50?t/n*(b&&all?b/all:1):b; }
 function castHtml(){ const g=goalOf(), c=curSubject(); if(!ITEMS.length) return '<p class="hint" style="margin:0">教材を登録すると、1日に必要な量の見通しが出ます。</p>'; if(examAt(g)+DAY<Date.now()) return '<b>試験日を過ぎています</b><p class="hint" style="margin:6px 0 0">次の試験日を入れると、計算し直します。</p>';
-  const a=autoNow(), sec=secReal(a), t=sec?Math.round(a.avg*sec/60):null; let h=`<small>${escHtml(c.title)}の見通し</small><div class="cs"><span>1日に解く量<b>平均${a.avg}穴</b>${t?`<i>約${t}分</i>`:''}</span><span>${a.gd}の見込み<b>${Math.round(Math.min(a.pred,1)*100)}%</b><i>目標${g.pct}%</i></span><span>今の実力<b>${Math.floor(skillNow()*100)}%</b><i>${a.fin?'1周 '+a.fin:'1周済み'}</i></span></div>`;
+  const a=autoNow(), sec=secReal(a), t=sec?Math.round(a.avg*sec/60):null; let h=`<small>${escHtml(c.title)}の見通し</small><div class="cs"><span>1日に解く量<b>平均${a.avg}語</b>${t?`<i>約${t}分</i>`:''}</span><span>${a.gd}の見込み<b>${Math.round(Math.min(a.pred,1)*100)}%</b><i>目標${g.pct}%</i></span><span>今の実力<b>${Math.floor(skillNow()*100)}%</b><i>${a.fin?'1周 '+a.fin:'1周済み'}</i></span></div>`;
   if(rcl.length<200) h+=`<p class="cw"><b>まだ記録が少ないので、見込みは目安です。</b><br>${a.ok?'':'今の記録だけで計算すると目標に届きませんが、数日で大きく動きます。'}2週間ほど続けると、あなたの覚え方に合ってきます。それまでは、1日の目標を進めるだけで大丈夫です。</p>`;
   else if(!a.ok){ const o={left:planLeft(),rest:restNow(),p:g.pct/100,lam:a.lam,hint:a.hint,gam:a.gam,q:a.q,p1:a.p1}, tips=[]; if(o.rest>0&&needVol({...o,rest:0}).ok) tips.push('週の休みをなしにする'); if(Date.now()<targetAt(g)&&g.before>0){ const can=b=>needVol({...o,left:daysTo(examAt(g)-b*DAY)}).ok; if(can(0)){ let lo=0, hi=g.before-1; while(lo<hi){ const m=lo+hi+1>>1; if(can(m)) lo=m; else hi=m-1; } tips.push(`目標日を${mdAt(examAt(g)-lo*DAY)}（試験の${beforeT(lo)}）にする`); } } for(let q=g.pct-1;q>=80;q--) if(needVol({...o,p:q/100}).ok){ tips.push(`精度を${q}%にする`); break; }
-    h+=`<p class="cw"><b>1日${VMAX}穴でも届かない見込みです。</b><br>${tips.length?'次のどれかで届きます：'+tips.join('／'):'試験日までの日数が足りないので、重要度Aにしぼるのも1つの方法です'}</p>`; }
+    h+=`<p class="cw"><b>1日${VMAX}語でも届かない見込みです。</b><br>${tips.length?'次のどれかで届きます：'+tips.join('／'):'試験日までの日数が足りないので、重要度Aにしぼるのも1つの方法です'}</p>`; }
   else if(a.avg>=190) h+='<p class="cw">1日の量がかなり多めです。続けられる量か、数日試してから決めるのがおすすめです。</p>';
   return h+'<p class="hint" style="margin:8px 0 0">見込みと今の実力は、頭文字のヒントなしで思い出せる割合です。</p>'; }
 function setPick(k,v){ const S=forAll()?common:settings; setC('pick',{...(S.pick||{}),[k]:v}); }
@@ -1165,12 +1165,12 @@ let bkEdit=null, bkDel=null; // {sid,id}
 const isBk=(x,sid,id)=>x&&x.sid===sid&&x.id===id;
 function renderShelf(){ const one=scope!=='all', ids=one?[scope]:subjects.map(x=>x.id);
   app.innerHTML=`${ioMsg?`<div class="newbadge">${escHtml(ioMsg)}</div>`:''}${ids.map(sid=>{ const sj=subjects.find(x=>x.id===sid), l=booksOf(sid), on=l.filter(b=>b.on), ks=on.flatMap(b=>b.ks);
-    return `${one?'':`<h2 class="sec">${escHtml(sj.title)}</h2>`}${l.length?`<div class="tot"><b>出題する書籍 ${on.length}/${l.length}冊</b><div class="tn" style="margin-bottom:0"><span><b>${ks.length}</b>論点</span><span><b>${ks.reduce((n,k)=>n+k.items.length,0).toLocaleString()}</b>問</span><span><b>${bookHoles(ks).toLocaleString()}</b>穴</span></div></div>${l.map(b=>bookCard(sid,b)).join('')}`:`<div class="sumbox"><b>書籍はまだありません</b><p class="hint" style="margin-bottom:0">教材ファイルを登録すると、ここに本が並びます。</p></div>`}`; }).join('')}
+    return `${one?'':`<h2 class="sec">${escHtml(sj.title)}</h2>`}${l.length?`<div class="tot"><b>出題する書籍 ${on.length}/${l.length}冊</b><div class="tn" style="margin-bottom:0"><span><b>${ks.length}</b>論点</span><span><b>${ks.reduce((n,k)=>n+k.items.length,0).toLocaleString()}</b>問</span><span><b>${bookHoles(ks).toLocaleString()}</b>語</span></div></div>${l.map(b=>bookCard(sid,b)).join('')}`:`<div class="sumbox"><b>書籍はまだありません</b><p class="hint" style="margin-bottom:0">教材ファイルを登録すると、ここに本が並びます。</p></div>`}`; }).join('')}
     <p class="note" style="text-align:left">「出題」を外した書籍は、今日の論点・復習・合計・一覧から外れます。学習記録は残り、戻すと続きから使えます。<br>教材はこの端末の中だけに保存されます。</p>`;
   setDock(`<div class="drow"><label class="big">${icon('plus')}<span>書籍を登録する</span><input type="file" id="bkfile" accept=".json,application/json" onchange="readFile(this)" style="display:none"></label></div>`); }
 const bookHoles=ks=>ks.reduce((n,k)=>n+k.items.reduce((m,it)=>m+(it.text.match(/\[\[/g)||[]).length,0),0);
 function bookCard(sid,b){ const a=`'${sid}','${b.id}'`, ed=isBk(bkEdit,sid,b.id), del=isBk(bkDel,sid,b.id);
-  return `<div class="sumbox bk ${b.on?'':'off'}"><div class="bkh"><span class="bki">${icon('book')}</span><div class="mid"><b>${escHtml(b.title)}</b><small>${b.ks.length}論点 ・ ${b.ks.reduce((n,k)=>n+k.items.length,0)}問 ・ ${bookHoles(b.ks).toLocaleString()}穴${b.at?`<br>${new Date(b.at).toLocaleDateString('ja-JP')} 更新`:''}</small></div><button class="bko ${b.on?'on':''}" role="checkbox" aria-checked="${b.on}" aria-label="${escHtml(b.title).replace(/"/g,"")}を出題する" onclick="toggleBook(${a})"><i>${b.on?icon('check'):''}</i>出題</button></div>
+  return `<div class="sumbox bk ${b.on?'':'off'}"><div class="bkh"><span class="bki">${icon('book')}</span><div class="mid"><b>${escHtml(b.title)}</b><small>${b.ks.length}論点 ・ ${b.ks.reduce((n,k)=>n+k.items.length,0)}問 ・ ${bookHoles(b.ks).toLocaleString()}語${b.at?`<br>${new Date(b.at).toLocaleDateString('ja-JP')} 更新`:''}</small></div><button class="bko ${b.on?'on':''}" role="checkbox" aria-checked="${b.on}" aria-label="${escHtml(b.title).replace(/"/g,"")}を出題する" onclick="toggleBook(${a})"><i>${b.on?icon('check'):''}</i>出題</button></div>
     ${ed?`<div class="seg-lbl">書籍の名前</div><input id="bkt" class="subjinput" maxlength="60"><div class="seg-lbl">問題に出す短い名前（出典）</div><input id="bks" class="subjinput" maxlength="24"><div class="drow">${slim('やめる','bkEdit=null;render()')}${slim('保存する',`saveBook(${a})`,false,'check')}</div>`
     :del?`<p class="hint" style="margin:12px 0 0">「${escHtml(b.title)}」を削除します。どちらにしますか？</p><button class="btn sub" onclick="delBook(${a},false)">問題だけ消す（記録は残す）</button><button class="btn bad" onclick="delBook(${a},true)">学習記録も一緒に消す</button><button class="btn sub" onclick="bkDel=null;keepY()">やめる</button>`
     :`<div class="drow"><label class="slim">${icon('again')}更新<input type="file" accept=".json,application/json" onchange="readFile(this,{sid:'${sid}',id:'${b.id}'})" style="display:none"></label>${slim('名前',`bkEdit={sid:'${sid}',id:'${b.id}'};bkDel=null;keepY();fillBook(${a})`,false,'pen')}${slim('削除',`bkDel={sid:'${sid}',id:'${b.id}'};bkEdit=null;keepY()`,false,'trash')}</div>`}</div>`; }
@@ -1189,10 +1189,10 @@ function delBook(sid,id,all){ // 問題を消す。allなら、その本の論�
   put('books',rawGet(sid,'books',[]).filter(x=>x.id!==id||!all).map(x=>x.id===id?{...x,on:true}:x)); const l=booksOf(sid); if(l.length&&!l.some(x=>x.on)) setBook(sid,l[0].id,{on:true});
   bkDel=null; reloadIf(sid); ioMsg=`「${b.title}」を削除しました。${all?'':'同じ書籍を登録し直すと、記録の続きから使えます。'}`; render(); }
 // ----- 学習（全科目の一覧） -----
-function todayText(sid){ const p=sget(sid,'plan',null), L=sget(sid,'laps',{}); if(!p||p.day!==dayKey()||!p.kids.length) return '今日はまだ始めていません'; return `今日の論点 ${p.kids.filter(k=>(L[k]||{}).done).length}/${p.kids.length} ・ 復習 ${p.rv&&p.rv.day===dayKey()?p.rv.n:0}穴`; }
+function todayOf(sid){ const p=sget(sid,'plan',null), L=sget(sid,'laps',{}); if(!p||p.day!==dayKey()||!p.kids.length) return '今日はまだ始めていません'; return `今日の論点 ${p.kids.filter(k=>(L[k]||{}).done).length}/${p.kids.length} ・ 復習 ${p.rv&&p.rv.day===dayKey()?p.rv.n:0}語`; }
 function renderSubjects(){
   app.innerHTML=`${subjects.map(s=>{ const d=subjData(s), c=s.headColor||'#4f9dff', n=subjectItemCount(s.id);
-    return `<div class="tp tap" style="${heroBg(c)};min-height:96px" onclick="openSubject('${s.id}')">${rankMedal(valRank(d.val),66)}<div class="mid"><div class="nm" style="font-size:20px">${escHtml(s.title)}</div><div class="pg">${n?`${todayText(s.id)}<br>${d.last?'最後 '+lastText(d):'未プレイ'}`:'教材は未登録'}</div></div><button class="penb" aria-label="編集" onclick="editSubject(event,'${s.id}')">${icon('pen')}</button></div>`; }).join('')}`;
+    return `<div class="tp tap" style="${heroBg(c)};min-height:96px" onclick="openSubject('${s.id}')">${rankMedal(valRank(d.val),66)}<div class="mid"><div class="nm" style="font-size:20px">${escHtml(s.title)}</div><div class="pg">${n?`${todayOf(s.id)}<br>${d.last?'最後 '+lastText(d):'未プレイ'}`:'教材は未登録'}</div></div><button class="penb" aria-label="編集" onclick="editSubject(event,'${s.id}')">${icon('pen')}</button></div>`; }).join('')}`;
   setDock(`<div class="drow">${big('新しい科目','createSubject()','ghost','plus')}</div>`);
 }
 // 共通の項目を変える。全科目の画面、または「共通に合わせる」科目で変えた時は、共通設定を書き換える
@@ -1201,8 +1201,8 @@ function setC(k,v){ if(forAll()||!settings.own){ common[k]=v; GS.set('common',co
 function unOwn(id){ const o=rawGet(id,'settings',{}); delete o.own; localStorage.setItem('zhs_'+id+'_settings',JSON.stringify(o)); if(id===currentSubjectId) settings=effSet(o); refresh(); toast('共通の設定に合わせました'); }
 function setOwn(on){ settings.own=on; if(!on) Object.assign(settings,cOf(common)); LS.set('settings',settings); refresh(); }
 
-// ===== 確認モード：まちがえた穴がある問題だけを、文章ごと見直す。記録はゲームが終わった時点で保存済み =====
-let cfm=null; // {list:[{id,ng:[まちがえた穴]}],i,hid}
+// ===== 確認モード：まちがえた語がある問題だけを、文章ごと見直す。記録はゲームが終わった時点で保存済み =====
+let cfm=null; // {list:[{id,ng:[まちがえた語]}],i,hid}
 // 閲覧と確認は、全部の問題を縦につなげて読む。上の帯の番号は、読んでいる問題に合わせて変わる
 function readCards(l,view){ let kn=''; return l.map(([it,right,parts,foot],i)=>{ const h=it.koma!==kn?`<div class="chead"><b>${escHtml(kn=it.koma)}</b></div>`:''; return `<section data-ci="${i}">${h}<div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${right}</span></div>
     <div class="qcard"><div class="q">${escHtml(it.q)}</div><div class="body">${parts}</div><div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${foot}</span></div></div></section>`; }).join(''); }
@@ -1216,8 +1216,8 @@ const readHole=(p,c,f)=>`<span class="blank brv ${c}" role="button" tabindex="0"
 const readDock=(c,f,rest)=>setDock(`<div class="drow bra"><button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div><div class="drow cardrow">${rest}${slim('一時停止','pauseGame()',false,'pause')}</div>`);
 function renderConfirm(){ const n=cfm.list.length;
   app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ <i id="rdn">${cfm.i+1}</i> / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
-    <p class="hint" style="margin:0 0 4px">紫はまちがえた穴、緑の文字は正解した穴です。紫の所をタップすると、頭文字だけにできます。</p>
-    ${readCards(cfm.list.map(c=>{ const it=ITEMS.find(x=>x.id===c.id); return [it,`ミス ${c.ng.length}穴`,it.parts.map(p=>p.t==='text'?escHtml(p.v):!c.ng.includes(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'ng','cfTap')).join(''),`${it.blanks.length}穴のうちミス${c.ng.length}穴`]; }))}
+    <p class="hint" style="margin:0 0 4px">紫はまちがえた語、緑の文字は正解した語です。紫の所をタップすると、頭文字だけにできます。</p>
+    ${readCards(cfm.list.map(c=>{ const it=ITEMS.find(x=>x.id===c.id); return [it,`ミス ${c.ng.length}語`,it.parts.map(p=>p.t==='text'?escHtml(p.v):!c.ng.includes(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'ng','cfTap')).join(''),`${it.blanks.length}語のうちミス${c.ng.length}語`]; }))}
     ${big('結果を見る','cfEnd()','','chart')}`;
   readDock('cf','cfAll',''); readDraw(cfm.hid); readGo(cfm.i); cfm.max=Math.max(cfm.max||0,cfm.i); }
 function cfTap(b){ if(!cfm.hid.delete(b)) cfm.hid.add(b); readDraw(cfm.hid); }
@@ -1225,7 +1225,7 @@ function cfAll(h){ cfm.hid=new Set(h?cfm.list.flatMap(x=>x.ng):[]); readDraw(cfm
 function cfSkip(){ readAt(); const r=cfm.list.length-1-cfm.max; if(r<=0) return cfEnd(); askBox('確認モードを終えますか？',`まだ見直していない問題が${r}問あります。`,'終えて結果を見る','確認を続ける',cfEnd); }
 function cfEnd(){ cfm=null; view='sessionend'; render(); if(result&&!result.clear) setTimeout(showEvents,900); }
 // ===== 閲覧モード：新規論点の最初に、答えが見える状態で論点を最後まで読む。終わると頭文字ありの問題が始まる =====
-let brw=null; // {kid,list,i,max:読んだいちばん先,hid:隠した穴,only:色を付ける穴（なければ全部）,wd:3日続けてまちがえた穴,go:始めるゲーム（読み直しだけの時はnull）}
+let brw=null; // {kid,list,i,max:読んだいちばん先,hid:隠した語,only:色を付ける語（なければ全部）,wd:3日続けてまちがえた語,go:始めるゲーム（読み直しだけの時はnull）}
 const brSeen=()=>LS.get('browsed',{}), brPos=()=>LS.get('brpos',{}), freshItems=kid=>kItems(kid).filter(it=>it.blanks.some(b=>!seen(bs(b.bid))));
 function browseList(picks,kind){ if(!picks.length) return []; if(settings.mode==='manual') return settings.manualRank==='v'?[...new Set(picks.map(x=>x[0]))]:[];
   const kid=picks[0][0].komaId; return kind==='topic'&&!brSeen()[kid]?freshItems(kid):[]; }
@@ -1236,7 +1236,7 @@ const brOn=b=>!brw.only||brw.only.has(b);
 function renderBrowse(){ const n=brw.list.length, rr=!brw.go;
   app.innerHTML=`<div class="brb"><span><b>${rr?'読み直し':'閲覧モード'}</b><small>${brw.wd&&brw.wd.length?'3日続けてまちがえた問題':rr?'選択した箇所':'答えを見ながら読む'} ・ <i id="rdn">${brw.i+1}</i> / ${n}問</small></span><button onclick="${rr?'brBack()':'brSkip()'}">${rr?'読み直しを終える':'問題へ進む'}${icon('right')}</button></div>
     <p class="hint" style="margin:0 0 4px">緑の所をタップすると、頭文字だけにできます。</p>
-    ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}穴`:brw.only?`続けてミス ${c}穴`:'Lv.1',it.parts.map(p=>p.t==='text'||!brOn(p.bid)?escHtml(p.v):readHole(p,'','brTap')).join(''),`${it.blanks.length}穴`]; }))}
+    ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}語`:brw.only?`続けてミス ${c}語`:'Lv.1',it.parts.map(p=>p.t==='text'||!brOn(p.bid)?escHtml(p.v):readHole(p,'','brTap')).join(''),`${it.blanks.length}語`]; }))}
     ${rr?big('論点の記録に戻る','brBack()','','left'):big('問題を始める','brEnd()','','play')}`;
   readDock('','brAll',rr?'':slim('終了','brQuit()',false,'close')); readDraw(brw.hid); readGo(brw.i); if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:brw.list[brw.i].id}); }
 function brBack(){ brw=null; view='rec'; render(); window.scrollTo(0,recPos2); }
@@ -1252,7 +1252,7 @@ function mixRedo(picks,kind){ if(!['topic','review'].includes(kind)) return [pic
   ids.forEach(b=>{ const it=ITEMS.find(x=>x.blanks.some(y=>y.bid===b)); if(!it) return; if(!at.has(it)) at.set(it,[]); at.get(it).push(b); });
   at.forEach((l,it)=>{ const p=picks.find(x=>x[0]===it), a=p?askedOf(p).map(b=>b.bid):[], q=it.blanks.filter(b=>l.includes(b.bid)||a.includes(b.bid)); out.push([it,q.length,q]); });
   const dup=new Set(picks.filter(p=>at.has(p[0])).flatMap(p=>askedOf(p).map(b=>b.bid))); return [[...out,...picks.filter(p=>!at.has(p[0]))],ids.filter(b=>!dup.has(b))]; }
-function startGame(picks,name,kind){ const [pk,rd]=mixRedo(picks,kind); queue=packGame(pk); if(!queue.length){toast('出題できる穴がありません');return;}
+function startGame(picks,name,kind){ const [pk,rd]=mixRedo(picks,kind); queue=packGame(pk); if(!queue.length){toast('出題できる語がありません');return;}
   qIdx=0; cardProgress={}; committedItems={}; sessionLog={items:0,blanksOk:0,blanksTotal:0,groups:new Set(),komaName:name||'',times:{},done:[],koma:{},size:gameSize(),auto:!settings.sizeSel,stops:0,kind,laps:[],quests:[],miss:[],redo:rd,title:name};
   touchedAt=Date.now(); view='card'; render(); }
 function startSession(){ const st=nextStep(); lastStart={type:'due'}; if(st.type==='done') return startNextPair(); beginGame(st.picks,st.label,st.type); }
@@ -1286,8 +1286,8 @@ function renderCard(){
   app.innerHTML=`<div class="prog"><i style="width:${doneN/queue.length*100}%"></i></div>
     <div class="chead"><b>${escHtml(it.koma)}</b><span>${qIdx+1} / ${queue.length}</span></div>
     <div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${sessionLog.title==='苦手克服'?'苦手克服':settings.mode==='auto'?'自動':RANK_LV[settings.manualRank]+' 一律'}</span></div>
-    <div class="qcard"><div class="q">${escHtml(it.q)}</div>${it.blanks.some(b=>sessionLog.redo.includes(b.bid))?'<p class="rdt"><b>もう一度</b>さっきのゲームでまちがえた穴です</p>':''}<div class="body" id="body">${bodyHtml}</div>
-      <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}穴 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
+    <div class="qcard"><div class="q">${escHtml(it.q)}</div>${it.blanks.some(b=>sessionLog.redo.includes(b.bid))?'<p class="rdt"><b>もう一度</b>さっきのゲームでまちがえた語です</p>':''}<div class="body" id="body">${bodyHtml}</div>
+      <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}語 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
   setDock(`<div class="act"><div id="judgerow"></div><div id="controls"></div></div>
     <div class="drow cardrow">${slim('終了','exitTap(this)',false,'close')}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','cardMove(-1)',navTarget(-1)<0,'left')}${slim('次の問','cardMove(1)',navTarget(1)<0,'right')}</div>`);
   clockReset(); renderJudgeRow(); updateControls();
@@ -1299,12 +1299,12 @@ function cardMove(d){
   const n=navTarget(d); if(n>=0){ qIdx=n; render(); }
 }
 function navTarget(d){ for(let k=qIdx+d;k>=0&&k<queue.length;k+=d) if(!committedItems[queue[k]]) return k; return -1; }
-// 穴を開く：答えを表示し、その穴専用の ○/× 判定ボタンを直下に出す
+// 語を開く：答えを表示し、その語専用の ○/× 判定ボタンを直下に出す
 function tapBlank(el){
   const bid=el.dataset.bid; const ans=decodeURIComponent(el.dataset.ans);
   if(curBlankStatus[bid]==='correct'||curBlankStatus[bid]==='wrong')return;
   if(curBlankStatus[bid]==='shown')return; // 既に開いている＝判定待ち本人
-  // 別の穴が判定待ちなら、先にそれを申告させる（開かせない）
+  // 別の語が判定待ちなら、先にそれを申告させる（開かせない）
   const it=curCard();
   const pendingOther=it.blanks.find(b=>curBlankStatus[b.bid]==='shown');
   if(pendingOther){
@@ -1320,7 +1320,7 @@ function tapBlank(el){
   curBlankStatus[bid]='shown';
   renderJudgeRow(); updateControls(); scrollToBlank(bid);
 }
-// 判定済みの穴をシングルタップ → もう一度○×を選び直す（誤申告の修正）
+// 判定済みの語をシングルタップ → もう一度○×を選び直す（誤申告の修正）
 function reopenJudged(bid){
   const it=curCard();
   const pendingOther=it.blanks.find(b=>curBlankStatus[b.bid]==='shown');
@@ -1336,7 +1336,7 @@ function reopenJudged(bid){
     el.textContent=b?b.v:el.textContent; el.classList.add('shown'); }
   renderJudgeRow(); updateControls(); scrollToBlank(bid);
 }
-// タイピング穴の答え合わせ（自動採点して個別判定を確定）
+// タイピング語の答え合わせ（自動採点して個別判定を確定）
 function checkTyping(){
   const it=curCard();
   clockLap(it.blanks.filter(b=>{ const i=document.querySelector(`input[data-bid="${b.bid}"]`); return i&&i.value.trim()!==''; }).map(b=>b.bid)); clockReset();
@@ -1351,12 +1351,12 @@ function checkTyping(){
   });
   renderJudgeRow(); updateControls();
 }
-// 開いたがまだ○×未判定の穴に、判定ボタン行を出す
+// 開いたがまだ○×未判定の語に、判定ボタン行を出す
 function renderJudgeRow(){
   const it=curCard();
   const pending=it.blanks.filter(b=>curBlankStatus[b.bid]==='shown');
   const jr=$('#judgerow');
-  // 判定待ちの穴を本文側でもマーク（他はマーク解除）
+  // 判定待ちの語を本文側でもマーク（他はマーク解除）
   document.querySelectorAll('.blank').forEach(e=>e.classList.remove('awaiting'));
   if(pending.length===0){ if(jr){jr.innerHTML='';jr.classList.remove('active');} return; }
   const b=pending[0];
@@ -1381,10 +1381,10 @@ function nextTap(){ if(Date.now()-judgedAt>350) commitCard(); }
 function exitTap(el){ if(el.dataset.sure) return exitToMenu(); const h=el.innerHTML; el.dataset.sure=1; el.textContent='押すと終了'; setTimeout(()=>{ if(el.isConnected){ delete el.dataset.sure; el.innerHTML=h; } },2500); }
 function updateControls(){
   const c=$('#controls'), it=curCard(), st=v=>it.blanks.filter(b=>curBlankStatus[b.bid]===v), left=st('hidden').length;
-  if(allJudged()){ c.innerHTML=`<div class="ask">${it.blanks.length}穴中 ${st('correct').length}正解</div><div class="drow">${big('次へ','nextTap()','','right')}</div>`; return; }
+  if(allJudged()){ c.innerHTML=`<div class="ask">${it.blanks.length}語中 ${st('correct').length}正解</div><div class="drow">${big('次へ','nextTap()','','right')}</div>`; return; }
   if(st('shown').length){ c.innerHTML=''; return; } // 判定待ち：判定ボタンのみ表示
   const typing=st('hidden').some(b=>effRank(b.bid)==='c');
-  c.innerHTML=typing?`<div class="ask">残り${left}穴</div><div class="drow">${big('入力した答えを採点','checkTyping()','','check')}</div>`:`<div class="idle"><b>残り${left}穴</b>青い空欄をタップすると、答えが出ます</div>`;
+  c.innerHTML=typing?`<div class="ask">残り${left}語</div><div class="drow">${big('入力した答えを採点','checkTyping()','','check')}</div>`:`<div class="idle"><b>残り${left}語</b>青い空欄をタップすると、答えが出ます</div>`;
 }
 function revealAll(){
   const it=curCard();
@@ -1397,10 +1397,10 @@ function revealAll(){
   });
   renderJudgeRow(); updateControls();
 }
-// カードの全穴判定を確定し、ランク更新＆次へ
+// カードの全語判定を確定し、ランク更新＆次へ
 function exitToMenu(){
   if(view==='browse'){ brw=null; view='home'; return render(); } // 読んだ所は覚えていて、次はそこから
-  // 現在のカードは未確定のまま破棄する。1穴でも解いてからやめた時は、次の穴数を1段減らす
+  // 現在のカードは未確定のまま破棄する。1語でも解いてからやめた時は、次の語数を1段減らす
   if(sessionLog.auto&&Object.keys(sessionLog.times).length) setFocus(sessionLog.size,-1);
   view='home'; render();
 }
@@ -1413,7 +1413,7 @@ function commitCard(){
     const tm=sessionLog.times[b.bid]||{}; sessionLog.done.push({ok,t:tm.t,style:tm.style,kid:it.komaId});
     const kk=sessionLog.koma[it.komaId]||(sessionLog.koma[it.komaId]={name:it.koma,ok:0,total:0}); kk.total++; if(ok)kk.ok++;
     gradeBlank(b.bid,ok,tm.t); sessionLog.blanksTotal++; if(ok)sessionLog.blanksOk++; });
-  if(main.length&&ITEMS.find(x=>x.id===it.id).blanks.every(b=>seen(bs(b.bid)))) gradeItem(it.id,allOk); // 全部の穴に一度は答えた問題を、1回分と数える
+  if(main.length&&ITEMS.find(x=>x.id===it.id).blanks.every(b=>seen(bs(b.bid)))) gradeItem(it.id,allOk); // 全部の語に一度は答えた問題を、1回分と数える
   if(wasOpen&&lapOver(it.komaId)) sessionLog.laps.push(it.koma); if(sessionLog.kind==='review') rvAdd(main.length);
   { const a=quest.n; quest.n+=it.blanks.length; LS.set('quest',quest); if(a<Q_MIN&&quest.n>=Q_MIN){ sessionLog.quests.push('m'); markStudiedToday(); } sessionLog.quests.push(...getQuest().got); }
   sessionLog.items++; committedItems[it.id]=true; delete cardProgress[it.id];
@@ -1453,7 +1453,7 @@ function pauseGame(){ if(!['card','browse','confirm'].includes(view)||pausedAt) 
   document.body.appendChild(e); $('#pzgo').focus(); }
 function resumeGame(){ if(!pausedAt) return; const now=Date.now(); clockAt+=now-pausedAt; pausedAt=0; tickAt=0; touchedAt=now; $('#pz').remove(); }
 function clockReset(){ clockAt=Date.now(); }
-function clockLap(bids){ // 1穴60秒で打ち切り（中断した時間を混ぜないため）
+function clockLap(bids){ // 1語60秒で打ち切り（中断した時間を混ぜないため）
   if(!sessionLog||!sessionLog.times) return;
   const t=Math.min(60000,(Date.now()-clockAt)/Math.max(1,bids.length));
   bids.forEach(b=>{ if(!sessionLog.times[b]) sessionLog.times[b]={t,style:lvKey(b)}; });
@@ -1652,7 +1652,7 @@ function avgVals(){ const ds=mySubjects(), o={}; ds.forEach(d=>{ if(d.topics.len
 // 判定に使った正答率と、越えた基準を言葉にする。同じランクの中では同じ基準を続けて越えるとクラスが上がる
 const nb=t=>`<span style="white-space:nowrap">${t}</span>`;
 function rankWhy(m){ const a=m.acc, n=TIERS[m.after.t], up=m.after.t>m.before.t, all=n.r===100;
-  return [`${a.total}穴の判定で、正答率${n.r}%${all?'':'以上'}<br><small>${tierName(m.after.t)}の基準${up?m.after.s>1?`を${m.after.s}回以上続けて達成したので、クラス${m.after.s}から始まります`:'':`をもう一度達成したので、クラスが1つ上がりました`}</small>`,`${a.total}穴のうち${a.ok}穴正解（${rateSp(Math.floor(a.ok/a.total*100))}）`]; }
+  return [`${a.total}語の判定で、正答率${n.r}%${all?'':'以上'}<br><small>${tierName(m.after.t)}の基準${up?m.after.s>1?`を${m.after.s}回以上続けて達成したので、クラス${m.after.s}から始まります`:'':`をもう一度達成したので、クラスが1つ上がりました`}</small>`,`${a.total}語のうち${a.ok}語正解（${rateSp(Math.floor(a.ok/a.total*100))}）`]; }
 function pushRankEvents(moves,before,after){ const ups=moves.filter(m=>rankVal(m.after)>rankVal(m.before));
   moves.forEach(m=>{ if(rankVal(m.after)>rankVal(m.before)) evQ.push({cat:m.name,from:m.before,to:m.after,old:INSIG.rankMedal(m.before.t,m.before.s,104),neu:INSIG.rankMedal(m.after.t,m.after.s,172),why:rankWhy(m)}); });
   Object.keys(after).forEach(k=>{ if(!before[k])return; const a=valRank(before[k].v), b=valRank(after[k].v); if(rankVal(b)>rankVal(a)) evQ.push({cat:after[k].n,from:a,to:b,old:INSIG.rankMedal(a.t,a.s,104),neu:INSIG.rankMedal(b.t,b.s,172),why:[`${k==='*'?'全科目':'全論点'}のランクの平均が、${nb(rankName(b))}以上`,ups.length?ups.map(m=>`「${escHtml(m.name)}」が${nb(rankName(m.after))}に${m.after.t>m.before.t?'昇格':'昇級'}`).join('、')+'し、平均が届きました':'平均が届きました']}); }); }
@@ -1691,8 +1691,8 @@ const QUOTES=[
   ['積小為大','二宮尊徳（『二宮翁夜話』の教え）','小さな積み重ねが、大きな成果になります。'],
 ];
 
-// ===== 履修の記録（科目ごと）：hist={論点id:[1日分, …]}。1日分={d:日付,ok,n,g:[[時刻,正解,穴数]],r:[ランク,クラス],f:速く解けた回数} =====
-// 論点ごとのバッジ。p=正解した穴の累計が論点の何周分か d=復習した日数（初日を除く） s=普段より速く解けた回数
+// ===== 履修の記録（科目ごと）：hist={論点id:[1日分, …]}。1日分={d:日付,ok,n,g:[[時刻,正解,語数]],r:[ランク,クラス],f:速く解けた回数} =====
+// 論点ごとのバッジ。p=正解した語の累計が論点の何周分か d=復習した日数（初日を除く） s=普段より速く解けた回数
 const KACH={p:{n:'積み上げ',u:'周',at:[.5,.8,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12]},d:{n:'復習した日数',u:'日',at:[1,2,3,4,5,6,7,8,9,10,11,12,14,16,18]},s:{n:'速く解けた回数',u:'回',at:[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20]}};
 let hist={};
 function histAdd(kid,k,at,r,fast,h=hist){ const a=h[kid]||(h[kid]=[]), d=keyOf(dOf(at)); let x=a[a.length-1]; if(!x||x.d!==d){ x={d,ok:0,n:0,g:[],r:[0,0],f:0}; a.push(x); }
@@ -1720,20 +1720,21 @@ const rcLegend=()=>`正答率の色：${rateSp(95,'95%以上')} ／ ${rateSp(85,
 const mdOf=d=>{ const x=keyDate(d); return (x.getMonth()+1)+'/'+x.getDate(); }, dayNo=(a,x)=>{ const n=Math.round((keyDate(x.d)-keyDate(a[0].d))/DAY); return n?n+'日目':'初日'; };
 let myK=null, recPos=[0,0], recPos2=0, kFrom=0;
 function openK(id,from=0){ kFrom=from; if(from) view='rec'; recPos=[window.scrollY,($('.recw')||{}).scrollLeft||0]; myK=id; aw=new Set(settings.ansShow??'w'); render(); }
-function closeK(){ myK=null; if(kFrom) view='mypage'; kFrom=0; render(); window.scrollTo(0,recPos[0]); const w=$('.recw'); if(w) w.scrollLeft=recPos[1]; }
-function kNext(its){ const rg=dayRange(), go=its.filter(it=>it.blanks.length&&itemState(it)!=='new'), l=go.map(it=>itemState(it)==='due'?0:Math.min(...it.blanks.map(b=>{ const x=bs(b.bid); return Math.max(x.due||0,(x.last||0)>=rg[0]?rg[1]:0); }))); if(!l.length) return null;
+function closeK(){ myK=null; if(kFrom) view='graph'; kFrom=0; render(); window.scrollTo(0,recPos[0]); const w=$('.recw'); if(w) w.scrollLeft=recPos[1]; }
+function kNext(its){ const rg=dayRange(), l=its.flatMap(it=>it.blanks).map(b=>bs(b.bid)).filter(seen).map(x=>isDue(x,rg)?0:Math.max(x.due||0,(x.last||0)>=rg[0]?rg[1]:0)); if(!l.length) return null;
   const due=l.filter(x=>!x).length, m=Math.min(...l), d=keyOf(dOf(m)); return due?{due}:{d,n:l.filter(x=>keyOf(dOf(x))===d).length}; }
 function kProg(its){ let n=0,done=0; its.forEach(it=>it.blanks.forEach(b=>{ n++; if(seen(bs(b.bid)))done++; })); return {n,done}; }
 function recCell(a,x){ if(!x) return '<td class="mu">—</td>'; return `<td><b class="pc" style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b>${medalPic({t:x.r[0],s:x.r[1]},54)}<small>${a.indexOf(x)+1}回目 ${mdOf(x.d)}<br>${dayNo(a,x)}</small></td>`; }
+function renderGraph(){ if(scope==='all') return chooseSubject('グラフ'); app.innerHTML=!KOMA_DATA.length?noBook():KP.html()||'<p class="hint" style="margin-top:0">まだ解いた論点がありません。問題を解くと、論点ごとの点が並びます。</p>'; }
 function renderRec(){
   if(scope==='all') return chooseSubject('記録表');
   if(!KOMA_DATA.length){ app.innerHTML=noBook(); return; }
   if(myK&&!KOMA_DATA.some(k=>k.id===myK)) myK=null; app.innerHTML=myK?recDetail():questCard()+recTable();
-  if(myK) setDock(`<div class="drow">${sq('left',kFrom?'成績':'記録表','closeK()')}${big('この論点を解く',`startKoma('${myK}')`,'','play')}</div>`); }
+  if(myK) setDock(`<div class="drow">${sq('left',kFrom?'グラフ':'記録表','closeK()')}${big('この論点を解く',`startKoma('${myK}')`,'','play')}</div>`); }
 function recTable(){ const on=impSel(), l=KOMA_DATA.map((k,i)=>({k,i})).filter(x=>on.includes(impOf(x.k))).sort((a,b)=>W[impOf(b.k)]-W[impOf(a.k)]||(hist[b.k.id]?1:0)-(hist[a.k.id]?1:0)||a.i-b.i); // 重要度→学習済み→教材の順
   return `${filterBar(true)}${sumLine()}<div class="recw" tabindex="0" role="region" aria-label="記録表。横に動かせます"><table class="rec"><tr><th class="n">論点</th><th>前回</th><th>最新</th><th>次の復習</th><th>バッジ</th></tr>${l.map(({k})=>{ const a=hist[k.id]||[], its=ITEMS.filter(it=>it.komaId===k.id), p=kProg(its), nx=kNext(its), lv=a.length?kLevels(k.id):null;
-    return `<tr onclick="openK('${k.id}')"><td class="n"><button>${escHtml(k.name)}</button><small>${impTag(impOf(k))} ${p.done}/${p.n}穴${a.length?`・${a.length}回`:''}</small>${(m=>m.t?sBar(m,sRate(m),154):'')(stMix(its.flatMap(i=>i.blanks)))}</td>${a.length?[2,1].map(i=>recCell(a,a[a.length-i])).join(''):'<td class="mu" colspan="2">未学習</td>'}<td>${nx?nx.due?`<b class="now">復習待ち</b><br>${nx.due}問`:`${mdOf(nx.d)}<br>${nx.n}問`:a.length?'<span class="mu">途中</span>':'<span class="mu">—</span>'}</td><td>${lv?Object.keys(KACH).map(b=>kBadge(b,lv[b],84)).join(''):'<span class="mu">—</span>'}</td></tr>`; }).join('')}</table></div>
-    <p class="note" style="text-align:left">${rcLegend()}<br>1回は、その論点を解いた1日分です。メダルは、その日の終わりのランクです。論点名の下の棒は、緑が得意、黄が通常、赤が苦手の穴の数、▼がこれまでの正答率、緑の小さい数字が得意の割合です。論点名を押すと、習熟度、回答抽出、全部の回が見られます。</p>`; }
+    return `<tr onclick="openK('${k.id}')"><td class="n"><button>${escHtml(k.name)}</button><small>${impTag(impOf(k))} ${p.done}/${p.n}語${a.length?`・${a.length}回`:''}</small>${(m=>m.t?sBar(m,sRate(m),154):'')(stMix(its.flatMap(i=>i.blanks)))}</td>${a.length?[2,1].map(i=>recCell(a,a[a.length-i])).join(''):'<td class="mu" colspan="2">未学習</td>'}<td>${nx?nx.due?`<b class="now">復習待ち</b><br>${nx.due}語`:`${mdOf(nx.d)}<br>${nx.n}語`:a.length?'<span class="mu">途中</span>':'<span class="mu">—</span>'}</td><td>${lv?Object.keys(KACH).map(b=>kBadge(b,lv[b],84)).join(''):'<span class="mu">—</span>'}</td></tr>`; }).join('')}</table></div>
+    <p class="note" style="text-align:left">${rcLegend()}<br>1回は、その論点を解いた1日分です。メダルは、その日の終わりのランクです。論点名の下の棒は、緑が得意、黄が通常、赤が苦手の語の数、▼がこれまでの正答率、緑の小さい数字が得意の割合です。論点名を押すと、習熟度、回答抽出、全部の回が見られます。</p>`; }
 // ===== 出題レベル別の記録 =====
 const LVS=['v','b','a','c'], lvNo=x=>!x||!x.reps?1:{b:2,a:3,c:4}[x.rank];
 const lvAvg=l=>l.length?l.reduce((n,b)=>n+lvNo(blankState[b.bid]),0)/l.length:1;
@@ -1742,20 +1743,20 @@ function lvSum(its){ const o={}; LVS.forEach(k=>o[k]=[0,0,0,0]); its.forEach(it=
 const CT={g:'#4fd08a',y:'#ffcf5c',w:'#ff8f8f'}, colW=()=>Math.min(innerWidth,560)-66;
 const stOf=x=>!x||!x.reps?'u':(x.c===undefined?guessC(x):x.c)||'y';
 function stMix(bl){ const m={g:0,y:0,w:0,u:0,ok:0,n:0}; bl.forEach(b=>{ const x=blankState[b.bid]; m[stOf(x)]++; if(x){ m.ok+=x.ok; m.n+=x.reps; } }); m.t=m.g+m.y+m.w; return m; }
-function sBar(m,rt,W,yl){ if(!m.t) return `<div class="sb"><div class="b" style="background:#2b3240"></div><span class="s mu" style="left:0;transform:none">穴なし</span></div>`; const {g,y,w}=m,n=m.t,mn=Math.min,mx=Math.max,A=g/n*100,Y=y/n*100,B=A+Y,a=g?A:5,b=w?B:95,st=[];
+function sBar(m,rt,W,yl){ if(!m.t) return `<div class="sb"><div class="b" style="background:#2b3240"></div><span class="s mu" style="left:0;transform:none">なし</span></div>`; const {g,y,w}=m,n=m.t,mn=Math.min,mx=Math.max,A=g/n*100,Y=y/n*100,B=A+Y,a=g?A:5,b=w?B:95,st=[];
   if(y||!g&&!w){ if(g)st.push(`#39c07a ${A-mn(13,A*.45)}%`); st.push(`#ffcf5c ${A+(g?mn(13,Y*.4):0)}%`,`#ffcf5c ${B-(w?mn(13,Y*.4):0)}%`); if(w)st.push(`#ff6b6b ${B+mn(13,w/n*45)}%`); } else { if(g)st.push(`#39c07a ${w?A-5:0}%`); if(w)st.push(`#ff6b6b ${g?A+5:0}%`); if(st.length<2)st.push(st[0].split(' ')[0]+' 100%'); }
   let h=`<div class="b" style="background:linear-gradient(90deg,${st.join(',')})">${g?'':'<i style="left:0;background:#1f4a38"></i>'}${w?'':'<i style="right:0;background:#553038"></i>'}</div><i class="d" style="left:${a}%"></i><i class="d" style="left:${b}%"></i>`;
   [[g,0,a],[y,a,b],[w,b,100]].forEach(([c,p,q])=>{ let x=(p+q)/2; if(rt!==null&&c){ const v=7.5/W*100,u=String(c).length*4.5/W*100; if(Math.abs(x-rt)<v+u){ const l=rt-v-p,r=q-rt-v; if(Math.max(l,r)<u*1.7) return; x=l>r?p+l/2:q-r/2; } } if((q-p)*W/100<String(c).length*8+1) return; h+=`<span class="k" style="left:${x}%${c?'':';color:#aeb7c6'}">${c}</span>`; });
   const P=rt===null?-99:mx(17/W*100,mn(100-(rt>99?21:17)/W*100,rt)), z=(rt>99?36:31)/W*100; let S=mx(10/W*100,mn(100-13/W*100,A)); if(Math.abs(S-P)<z) S=P-z<9/W*100?P+z:P-z-2;
   if(rt!==null) h+=`<i class="v" style="left:${mx(7.5/W*100,mn(100-7.5/W*100,rt))}%"></i><span class="p" style="left:${P}%;color:${rateCol(rt,100)}">${rt}%</span>`; h+=`<span class="s" style="left:${S}%">${Math.round(A)}%</span>`;
   if(yl&&w&&y&&Math.abs(B-P)>=z&&B-S>=27/W*100) h+=`<span class="s" style="left:${mn(B,100-13/W*100)}%;color:#ffcf5c">${Math.round(B)}%</span>`;
-  return `<div class="sb" role="img" aria-label="得意${g}穴、通常${y}穴、苦手${w}穴${rt===null?'':`、正答率${rt}%`}">${h}</div>`; }
+  return `<div class="sb" role="img" aria-label="得意${g}語、通常${y}語、苦手${w}語${rt===null?'':`、正答率${rt}%`}">${h}</div>`; }
 const sRate=m=>m.n?Math.floor(m.ok/m.n*100):null, sLeg=x=>`<div class="sl"><span><i style="background:#39c07a"></i>得意</span><span><i style="background:#ffcf5c"></i>通常</span><span><i style="background:#ff6b6b"></i>苦手</span>${x||''}</div>`;
 function grad(m){ const mn=Math.min,n=m.t,A=m.g/n*100,Y=m.y/n*100,B=A+Y,st=[]; if(m.y){ if(m.g)st.push(`#39c07a ${A-mn(13,A*.45)}%`); st.push(`#ffcf5c ${A+(m.g?mn(13,Y*.4):0)}%`,`#ffcf5c ${B-(m.w?mn(13,Y*.4):0)}%`); if(m.w)st.push(`#ff6b6b ${B+mn(13,m.w/n*45)}%`); } else { if(m.g)st.push(`#39c07a ${m.w?A-5:0}%`); if(m.w)st.push(`#ff6b6b ${m.g?A+5:0}%`); } if(st.length<2)st.push(st[0].split(' ')[0]+' 100%'); return `linear-gradient(90deg,${st.join(',')})`; }
-function mosaic(its,sp){ // 出題レベル別：棒の高さ＝そのレベルの穴の割合。40px以上は数字を中に、細い棒は数字を下に出す
+function mosaic(its,sp){ // 出題レベル別：棒の高さ＝そのレベルの語の割合。40px以上は数字を中に、細い棒は数字を下に出す
   const bl=its.flatMap(it=>it.blanks).filter(b=>seen(bs(b.bid))), o=lvSum(its), n=bl.length, W=colW()-92, T=170, mn=Math.min, mx=Math.max; if(!n) return '';
   return `<div class="mz">${[['c','Lv.4'],['a','Lv.3'],['b','Lv.2']].map(([k,t])=>{ const l=bl.filter(b=>bs(b.bid).rank===k), c=l.length; if(!c) return ''; const m=stMix(l), e=o[k], h=mx(1,Math.round(T*c/n)), wide=h>=40, A=m.g/c*100, B=A+m.y/c*100, rt=e[0]?Math.floor(e[1]/e[0]*100):null, R=rt>99?29:25, V=mx(9,mn(W-9,rt/100*W)), sec=sp&&sp[k]?sp[k].avg/1000:e[3]?e[2]/e[3]/1000:0;
-    const lab=`<div class="ml"><div><b>${t}</b><strong>${Math.round(c/n*100)||'1未満'}%</strong></div><small>${sec?F1(sec)+'秒・':''}${c}穴</small></div>`, bar=`<i class="bg" style="background:${grad(m)}"></i>${m.g&&A<100?`<i class="d" style="left:${A}%"></i>`:''}${m.w&&B>0&&B!==A?`<i class="d" style="left:${B}%"></i>`:''}`, S=[['g',m.g,0,A],['y',m.y,A,B],['w',m.w,B,100]].filter(x=>x[1]);
+    const lab=`<div class="ml"><div><b>${t}</b><strong>${Math.round(c/n*100)||'1未満'}%</strong></div><small>${sec?F1(sec)+'秒・':''}${c}語</small></div>`, bar=`<i class="bg" style="background:${grad(m)}"></i>${m.g&&A<100?`<i class="d" style="left:${A}%"></i>`:''}${m.w&&B>0&&B!==A?`<i class="d" style="left:${B}%"></i>`:''}`, S=[['g',m.g,0,A],['y',m.y,A,B],['w',m.w,B,100]].filter(x=>x[1]);
     if(wide){ const cy=mx(h/2,30), P=mx(R,mn(W-R,rt/100*W));
       const num=S.map(([,c,a,b])=>{ a*=W/100; b*=W/100; const w=String(c).length*9; if(b-a<w+4) return ''; let q=(a+b)/2, y=cy; if(rt!==null&&Math.abs(q-P)<38){ const l=P-21-a, r=b-P-21; if(mx(l,r)>=w+2) q=l>r?a+l/2:b-r/2; else if(h>=cy+32){ y=cy+21; q=mn(q,W-w/2-4); } else return ''; } return `<span class="k" style="left:${q}px;top:${y}px">${c}</span>`; }).join('');
       return `<div class="mr">${lab}<div class="mb" style="height:${h}px">${bar}${num}${rt===null?'':`<i class="tri" style="left:${V}px;top:${cy-28}px"></i><span class="pl" style="left:${P}px;color:${rateCol(rt,100)};top:${cy-10}px">${rt}%</span>`}</div></div>`; }
@@ -1763,8 +1764,8 @@ function mosaic(its,sp){ // 出題レベル別：棒の高さ＝そのレベル�
     S.forEach(([k,c,a,b])=>{ const w=String(c).length*9+4, q=mx(w/2,mn(W-w/2,(a+b)/200*W)); if(rt!==null&&q<P) left.push([k,c,q,w]); else { const x=mx(q,hi+w/2); if(x+w/2>W+1) left.push([k,c,P,w]); else { put.push([k,c,x]); hi=x+w/2; } } });
     left.reverse().forEach(([k,c,q,w])=>{ const x=mn(q,lo-w/2); if(x>=w/2-1){ put.push([k,c,x]); lo=x-w/2; } });
     return `<div class="mr">${lab}<div class="mt" style="padding-top:${pt}px"><div class="mb" style="height:${h}px;border-radius:${mn(6,h/2)}px">${bar}</div>${rt===null?'':`<i class="tri" style="left:${V}px;top:${pt+h-16}px"></i>`}<div class="mn">${put.map(([k,c,x])=>`<span style="left:${x}px;color:${CT[k]}">${c}</span>`).join('')}${rt===null?'':`<span style="left:${P}px;color:${rateCol(rt,100)}">${rt}%</span>`}</div></div></div>`; }).join('')}</div>`; }
-function finCard(its,fold,sp){ const bl=its.flatMap(it=>it.blanks), m=stMix(bl), g=mosaic(its,sp); if(!m.t) return `<div class="sumbox" style="margin-top:6px"><p class="hint" style="margin:0">まだ解いた穴がありません。</p></div>`;
-  return `<div class="sumbox fin" style="margin-top:6px"><div class="fh"><span>学習した${m.t.toLocaleString()}穴</span><span>未学習 ${m.u.toLocaleString()}穴</span></div>${sBar(m,sRate(m),colW(),true)}${fold?`<details><summary>出題レベル別を見る</summary>${g}</details>`:g}${sLeg(`<span>平均レベル ${lvAvg(bl.filter(b=>seen(bs(b.bid)))).toFixed(2)}</span>`)}</div>`; }
+function finCard(its,fold,sp){ const bl=its.flatMap(it=>it.blanks), m=stMix(bl), g=mosaic(its,sp); if(!m.t) return `<div class="sumbox" style="margin-top:6px"><p class="hint" style="margin:0">まだ解いた語がありません。</p></div>`;
+  return `<div class="sumbox fin" style="margin-top:6px"><div class="fh"><span>学習した${m.t.toLocaleString()}語</span><span>未学習 ${m.u.toLocaleString()}語</span></div>${sBar(m,sRate(m),colW(),true)}${fold?`<details><summary>出題レベル別を見る</summary>${g}</details>`:g}${sLeg(`<span>平均レベル ${lvAvg(bl.filter(b=>seen(bs(b.bid)))).toFixed(2)}</span>`)}</div>`; }
 let aw=new Set(['w']); // 回答抽出で今チェックしている認定。論点を開くたびに、設定の初期値へ戻す
 const ckRow=(on,act,num)=>`<div class="ck">${[['g','得意'],['y','通常'],['w','苦手']].map(([k,t])=>`<button class="${k} ${on(k)?'on':''}" role="checkbox" aria-checked="${on(k)}" onclick="${act}('${k}')"><i>${on(k)?icon('check'):''}</i>${t}${num?`<b>${num[k]}</b>`:''}</button>`).join('')}</div>`;
 function awTap(k){ if(!aw.delete(k)) aw.add(k); keepY(); }
@@ -1773,17 +1774,17 @@ const awIts=its=>its.map(it=>[it,it.blanks.filter(b=>aw.has(stOf(blankState[b.bi
 function reRead(id){ const l=awIts(ITEMS.filter(it=>it.komaId===myK&&(!id||it.id===id))); if(!l.length) return; recPos2=window.scrollY; brw={kid:null,list:l.map(x=>x[0]),i:0,max:0,hid:new Set(),only:new Set(l.flatMap(x=>x[1].map(b=>b.bid))),go:null}; touchedAt=Date.now(); view='browse'; render(); }
 function ansBox(its){ const st=b=>stOf(blankState[b.bid]), l=its.map(it=>({it,w:it.blanks.filter(b=>st(b)==='w'),s:it.blanks.filter(b=>aw.has(st(b))),n:it.blanks.length})), m=stMix(its.flatMap(i=>i.blanks)); if(!m.t) return '';
   const top=aw.has('w')?l.filter(x=>x.w.length>=3||x.w.length>=2&&x.w.length/x.n>=.4).sort((a,b)=>b.w.length-a.w.length||b.w.length/b.n-a.w.length/a.n).slice(0,5):[], tn=top.reduce((n,x)=>n+x.w.length,0), ot=l.filter(x=>x.s.length&&!top.includes(x)), only=aw.size===1&&aw.has('w'), sel=l.filter(x=>x.s.length);
-  const chip=b=>{ const x=blankState[b.bid]; return `<span class="wd ${st(b)}">${escHtml(b.v)} <small>${x.ok}/${x.reps}</small></span>`; }, q=(x,r)=>`<div class="an"><div class="at"><button onclick="reRead('${x.it.id}')">${escHtml(x.it.q)}</button>${r?`<span>${x.n}穴中 <b>${x.w.length}</b></span>`:''}</div><div class="aw">${x.s.map(chip).join('')}</div></div>`;
-  return `<div class="seg-lbl">回答抽出</div><div class="sumbox" style="margin-top:6px">${ckRow(k=>aw.has(k),'awTap',m)}<button class="rd" onclick="reRead()" ${sel.length?'':'disabled'}>${icon('eye')}選択した箇所を読み直す${sel.length?`<small>${sel.length}問・${sel.reduce((n,x)=>n+x.s.length,0)}穴</small>`:''}</button>${top.length?`<div class="ah"><b>読み直し</b>${top.length}問に苦手${tn}穴が固まっています</div>${top.map(x=>q(x,1)).join('')}`:''}${ot.length?only?`<div class="ah"><b>単語だけ</b>${m.w-tn}穴が、ばらばらの問題にあります</div><div class="aw">${ot.flatMap(x=>x.s).map(chip).join('')}</div>`:`<div class="ah"><b>そのほか</b>${ot.length}問</div>${ot.map(x=>q(x)).join('')}`:''}${sel.length?'':`<p class="hint" style="margin:12px 0 0">${aw.size?'当てはまる穴はありません。':'見たいものにチェックを入れてください。'}</p>`}</div>`; }
+  const chip=b=>{ const x=blankState[b.bid]; return `<span class="wd ${st(b)}">${escHtml(b.v)} <small>${x.ok}/${x.reps}</small></span>`; }, q=(x,r)=>`<div class="an"><div class="at"><button onclick="reRead('${x.it.id}')">${escHtml(x.it.q)}</button>${r?`<span>${x.n}語中 <b>${x.w.length}</b></span>`:''}</div><div class="aw">${x.s.map(chip).join('')}</div></div>`;
+  return `<div class="seg-lbl">回答抽出</div><div class="sumbox" style="margin-top:6px">${ckRow(k=>aw.has(k),'awTap',m)}<button class="rd" onclick="reRead()" ${sel.length?'':'disabled'}>${icon('eye')}選択した箇所を読み直す${sel.length?`<small>${sel.length}問・${sel.reduce((n,x)=>n+x.s.length,0)}語</small>`:''}</button>${top.length?`<div class="ah"><b>読み直し</b>${top.length}問に苦手${tn}語が固まっています</div>${top.map(x=>q(x,1)).join('')}`:''}${ot.length?only?`<div class="ah"><b>単語だけ</b>${m.w-tn}語が、ばらばらの問題にあります</div><div class="aw">${ot.flatMap(x=>x.s).map(chip).join('')}</div>`:`<div class="ah"><b>そのほか</b>${ot.length}問</div>${ot.map(x=>q(x)).join('')}`:''}${sel.length?'':`<p class="hint" style="margin:12px 0 0">${aw.size?'当てはまる語はありません。':'見たいものにチェックを入れてください。'}</p>`}</div>`; }
 // ===== 論点の図：1論点＝1つの点。右上ほど良い状態になるように軸の向きをそろえる =====
 const KP=(()=>{
   const C3={g:'#39c07a',y:'#ffcf5c',w:'#ff6b6b'}, IC={A:'#ff8080',B:'#f2c14e',C:'#6fb1ff'}, mx=Math.max, mn=Math.min, don=k=>k.g+k.y+k.w, rest=k=>k.h-k.g;
   // 軸：g=値、lo→hi=悪い側→良い側（苦手・日数・時間は少ない方が良いので逆向き）。重要度は良し悪しではないので段に分ける
-  const AX={r:{n:'正答率',g:k=>k.r,lo:40,hi:100,t:[40,60,75,85,95],f:v=>v+'%'},l:{n:'出題レベル',g:k=>k.l,lo:2,hi:4,t:[2,3,4],f:v=>'Lv.'+v},w:{n:'苦手の割合（少ないほど良い）',s:'苦手の割合',g:k=>k.w/don(k)*100,lo:60,hi:0,t:[60,40,20,0],f:v=>v+'%'},g:{n:'得意の割合',g:k=>k.g/don(k)*100,lo:0,hi:100,t:[0,25,50,75,100],f:v=>v+'%'},d:{n:'最後に解いてからの日数（短いほど良い）',s:'最後に解いてからの日数',g:k=>k.d,lo:30,hi:0,t:[28,21,14,7,0],f:v=>v?v+'日':'今日'},m:{n:'思い出せる見込み',g:k=>k.m,lo:30,hi:100,t:[40,60,80,100],f:v=>v+'%'},c:{n:'1穴あたりの解いた回数',g:k=>k.c,lo:1,hi:9,t:[1,3,5,7,9],f:v=>v+'回'},t:{n:'1穴の時間（短いほど良い）',s:'1穴の時間',g:k=>k.t,lo:24,hi:4,t:[20,15,10,5],f:v=>v+'秒'},i:{n:'重要度',lane:1}};
+  const AX={r:{n:'正答率',g:k=>k.r,lo:40,hi:100,t:[40,60,75,85,95],f:v=>v+'%'},l:{n:'出題レベル',g:k=>k.l,lo:2,hi:4,t:[2,3,4],f:v=>'Lv.'+v},w:{n:'苦手の割合（少ないほど良い）',s:'苦手の割合',g:k=>k.w/don(k)*100,lo:60,hi:0,t:[60,40,20,0],f:v=>v+'%'},g:{n:'得意の割合',g:k=>k.g/don(k)*100,lo:0,hi:100,t:[0,25,50,75,100],f:v=>v+'%'},d:{n:'最後に解いてからの日数（短いほど良い）',s:'最後に解いてからの日数',g:k=>k.d,lo:30,hi:0,t:[28,21,14,7,0],f:v=>v?v+'日':'今日'},m:{n:'思い出せる見込み',g:k=>k.m,lo:30,hi:100,t:[40,60,80,100],f:v=>v+'%'},c:{n:'1語あたりの解いた回数',g:k=>k.c,lo:1,hi:9,t:[1,3,5,7,9],f:v=>v+'回'},t:{n:'1語の時間（短いほど良い）',s:'1語の時間',g:k=>k.t,lo:24,hi:4,t:[20,15,10,5],f:v=>v+'秒'},i:{n:'重要度',lane:1}};
   const CO={mix:'得意・通常・苦手',i:'重要度',r:'正答率',l:'出題レベル',m:'思い出せる見込み'};
-  const PS=[['pri','優先度','r','i','mix','<b>重要度Aの段で、左にある大きな点</b>から手を入れます。縦は良し悪しではなく、重要度の段です。',k=>rest(k)*W[k.i],'重要度が高く、まだ得意でない穴が多い論点'],
+  const PS=[['pri','優先度','r','i','mix','<b>重要度Aの段で、左にある大きな点</b>から手を入れます。縦は良し悪しではなく、重要度の段です。',k=>rest(k)*W[k.i],'重要度が高く、まだ得意でない語が多い論点'],
     ['prog','習熟度','r','l','mix','<b>右上ほど習熟度が高い</b>論点です。右下は、正解できるけれど頭文字のヒントに頼っている論点です。',k=>200-k.r-(k.l-2)*50,'正答率もレベルも低い論点','r','ヒント頼み'],
-    ['weak','苦手分布','r','w','i','<b>左下ほど苦手が多い</b>論点です。その中の「A」から手を入れます。',k=>k.w*W[k.i],'重要度が高く、苦手の穴が多い論点','l','苦手が固まる'],
+    ['weak','苦手分布','r','w','i','<b>左下ほど苦手が多い</b>論点です。その中の「A」から手を入れます。',k=>k.w*W[k.i],'重要度が高く、苦手な語が多い論点','l','苦手が固まる'],
     ['forg','忘れかけ','r','d','m','<b>右下は「できていたのに、しばらく解いていない」</b>論点です。<b>緑や赤の点から復習</b>します。白と青は、まだ覚えている見込みです。',k=>k.r<70?0:(k.r-50)*(100-k.m),'正答率は高いのに、忘れかけている論点','r','忘れかけ'],
     ['stal','伸び悩み','c','r','i','<b>右下は「何度も解いたのに正解できない」</b>論点です。解き直しより、本文の読み直しが効きます。',k=>k.c<2?0:k.c*(100-k.r),'回数のわりに正答率が低い論点','r','読み直す'],
     ['fast','速さ','r','t','i','<b>右下は「正解できるが時間がかかる」</b>論点です。出題レベルが上がると、時間も長くなります。',k=>k.r<70||k.t===null?0:k.r*k.t,'正解できるが、時間がかかる論点','r','時間がかかる']];
@@ -1814,24 +1815,24 @@ const KP=(()=>{
       ${own?`<div class="kpo">${[['x','横',Object.keys(AX).filter(k=>k!=='i').map(k=>[k,AX[k].s||AX[k].n])],['y','縦',Object.keys(AX).map(k=>[k,AX[k].s||AX[k].n])],['c','色',Object.entries(CO)]].map(([w,t,l])=>`<label><span>${t}</span><select onchange="KP.ax('${w}',this.value)">${l.map(([v,n])=>`<option value="${v}" ${st[w]===v?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')}</div>`:''}
       <p class="kpw">${o.p?o.p[5]:AX[st.y].lane?'縦は重要度の段です。<b>右ほど良い状態</b>です。':'<b>右上ほど良い状態、左下ほど悪い状態</b>です。'}</p>
       <div class="seg">${[['all','すべて'],['A','A'],['B','B'],['C','C']].map(([v,t])=>bt(imp===v,`KP.imp('${v}')`,t)).join('')}</div>
-      <div class="sumbox kpb">${o.svg}<div class="sl">${o.c==='mix'?sq(C3.g,'得意')+sq(C3.y,'通常')+sq(C3.w,'苦手')+sq('#566079','未学習'):o.c==='i'?['A','B','C'].map(w=>sq(IC[w],'重要度'+w)).join(''):o.c==='l'?sq('#3f5f9c','Lv.2〜2.4')+sq('#6489cc','2.5以上')+sq('#9dbcf2','3以上')+sq('#dbe8ff','3.5以上'):(o.c==='m'?'<span>思い出せる見込み</span>':'<span>正答率</span>')+R4}<span>大きさ＝穴の数</span></div>
-      ${k?`<div class="kps"><b>${escHtml(k.n)}</b> ${impTag(k.i)}${(m=>sBar(m,k.r,colW(),true))({g:k.g,y:k.y,w:k.w,t:don(k)})}<p>平均レベル ${k.l.toFixed(1)} ・ 思い出せる見込み ${k.m}%<br>最後に解いてから ${k.d<1?'1日未満':Math.round(k.d)+'日'} ・ 1穴 ${F1(k.c)}回${k.t===null?'':' ・ '+F1(k.t)+'秒'}${k.h>don(k)?` ・ 未学習 ${k.h-don(k)}穴`:''}</p><button class="rd" onclick="KP.open('${k.id}')">${icon('right')}この論点を開く</button></div>`:''}</div>
+      <div class="sumbox kpb">${o.svg}<div class="sl">${o.c==='mix'?sq(C3.g,'得意')+sq(C3.y,'通常')+sq(C3.w,'苦手')+sq('#566079','未学習'):o.c==='i'?['A','B','C'].map(w=>sq(IC[w],'重要度'+w)).join(''):o.c==='l'?sq('#3f5f9c','Lv.2〜2.4')+sq('#6489cc','2.5以上')+sq('#9dbcf2','3以上')+sq('#dbe8ff','3.5以上'):(o.c==='m'?'<span>思い出せる見込み</span>':'<span>正答率</span>')+R4}<span>大きさ＝語の数</span></div>
+      ${k?`<div class="kps"><b>${escHtml(k.n)}</b> ${impTag(k.i)}${(m=>sBar(m,k.r,colW(),true))({g:k.g,y:k.y,w:k.w,t:don(k)})}<p>平均レベル ${k.l.toFixed(1)} ・ 思い出せる見込み ${k.m}%<br>最後に解いてから ${k.d<1?'1日未満':Math.round(k.d)+'日'} ・ 1語 ${F1(k.c)}回${k.t===null?'':' ・ '+F1(k.t)+'秒'}${k.h>don(k)?` ・ 未学習 ${k.h-don(k)}語`:''}</p><button class="rd" onclick="KP.open('${k.id}')">${icon('right')}この論点を開く</button></div>`:''}</div>
       ${o.top3.length?`<p class="kpw">${o.p[7]}（グラフの番号と同じです）</p><div class="sumbox kpt">${o.top3.map((t,i)=>`<button onclick="KP.sel('${t.id}')"><b>${i+1}</b><span>${escHtml(t.n)}</span>${impTag(t.i)}</button>`).join('')}</div>`:''}
       <p class="hint" style="margin:8px 0 0">1つの点が1つの論点です。点を押すと内訳が出ます。点は、解いた論点だけです（${vis().length}／${D.filter(k=>imp==='all'||k.i===imp).length}論点）。このグラフは見るためのもので、自動出題の順番は変わりません。</p>`; }
   const draw=()=>{ const e=$('#kp'); if(e) e.innerHTML=body(); }, keep=()=>{ LS.set('kplot',st); sel=null; draw(); };
-  return { html(){ load(); D=read(); return D.some(k=>k.r!==null)?`<div class="seg-lbl">グラフ</div><div id="kp">${body()}</div>`:''; },
+  return { html(){ load(); D=read(); return D.some(k=>k.r!==null)?`<div id="kp">${body()}</div>`:''; },
     set(p){ if(p==='own'&&st.p!=='own') Object.assign(st,cfg()); st.p=p; keep(); }, imp(v){ imp=v; sel=null; draw(); }, sel(id){ sel=id; draw(); $('#kpg').scrollIntoView({block:'center',behavior:'smooth'}); },
     ax(w,v){ const o=st[w], q=w==='x'?'y':'x'; st[w]=v; if(w!=='c'&&st[q]===v) st[q]=o==='i'?'r':o; if(st.x===st.y) st.y=st.x==='l'?'r':'l'; keep(); }, // 横と縦で同じものを選んだら入れ替える
     open(id){ openK(id,1); },
     tap(e){ const r=$('#kpg').getBoundingClientRect(), s=340/r.width, x=(e.clientX-r.left)*s, y=(e.clientY-r.top)*s; let b=null, m=26; pts.forEach(p=>{ const d=mx(0,Math.hypot(p.x-x,p.y-y)-p.r*.5); if(d<m){ m=d; b=p; } }); if(b){ sel=b.k.id; draw(); } } }; })();
 function recDetail(){ const k=KOMA_DATA.find(x=>x.id===myK), a=hist[k.id]||[], its=ITEMS.filter(it=>it.komaId===k.id), p=kProg(its), r=komaRank(k.id), v=kVals(k.id), lv=kLevels(k.id);
   const cur={p:Math.floor(v.p*10)/10,d:v.d,s:v.s};
-  return `<div class="sumbox kd">${rankMedal(r,92)}<div><b class="kn">${escHtml(k.name)}</b><p class="hint" style="margin:6px 0 0"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ${impTag(impOf(k))}<br>${p.n}穴のうち${p.done}穴を学習 ・ これまで${a.length}回</p></div></div>
+  return `<div class="sumbox kd">${rankMedal(r,92)}<div><b class="kn">${escHtml(k.name)}</b><p class="hint" style="margin:6px 0 0"><b style="color:${TIERS[r.t].c}">${rankName(r)}</b> ${impTag(impOf(k))}<br>${p.n}語のうち${p.done}語を学習 ・ これまで${a.length}回</p></div></div>
     <div class="seg-lbl">習熟度</div>${finCard(its)}
     ${ansBox(its)}
-    <div class="seg-lbl">これまでの記録</div><div class="sumbox" style="margin-top:6px">${a.length?a.map((x,i)=>`<div class="hrw">${medalPic({t:x.r[0],s:x.r[1]},40)}<div class="mid"><b>${i+1}回目</b> ${mdOf(x.d)}（${dayNo(a,x)}）${x.g.length>1?x.g.map(g=>{ const t=new Date(g[0]); return `<small>${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} ・ ${g[1]}/${g[2]}（${rateSp(Math.floor(g[1]/g[2]*100))}）</small>`; }).join(''):''}</div><div class="rt"><b style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b><small>${x.ok}/${x.n}穴</small></div></div>`).reverse().join(''):'<p class="hint" style="margin:0">まだ記録がありません。</p>'}</div>
+    <div class="seg-lbl">これまでの記録</div><div class="sumbox" style="margin-top:6px">${a.length?a.map((x,i)=>`<div class="hrw">${medalPic({t:x.r[0],s:x.r[1]},40)}<div class="mid"><b>${i+1}回目</b> ${mdOf(x.d)}（${dayNo(a,x)}）${x.g.length>1?x.g.map(g=>{ const t=new Date(g[0]); return `<small>${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} ・ ${g[1]}/${g[2]}（${rateSp(Math.floor(g[1]/g[2]*100))}）</small>`; }).join(''):''}</div><div class="rt"><b style="color:${rateCol(x.ok,x.n)}">${Math.floor(x.ok/x.n*100)}%</b><small>${x.ok}/${x.n}語</small></div></div>`).reverse().join(''):'<p class="hint" style="margin:0">まだ記録がありません。</p>'}</div>
     <div class="seg-lbl">この論点のバッジ</div><div class="sumbox" style="margin-top:6px">${Object.keys(KACH).map(b=>`<div class="rankmove"><span>${KACH[b].n}<br><small>今 ${cur[b]}${KACH[b].u}${lv[b]<15?` ・ 次は${rankName(achRank(lv[b]+1))}（${kText(b,lv[b])}）`:' ・ 最高ランク'}</small></span>${kBadge(b,lv[b],112)}</div>`).join('')}</div>
-    <p class="note" style="text-align:left">得意：日を変えて2回続けて正解し、最後の1回が頭文字なし（Lv.3以上）の穴。苦手：2回以上続けてまちがえた穴。通常：それ以外。<br>▼と大きい数字が正答率です。出題レベル別は、棒の高さが穴の割合、秒数は正解した穴の平均です。正答率と秒数は、バージョン5.1に入れ替えた後の記録です。回答抽出の「1/3」は、3回答えて1回正解です。</p>`; }
+    <p class="note" style="text-align:left">得意：日を変えて2回続けて正解し、最後の1回が頭文字なし（Lv.3以上）の語。苦手：2回以上続けてまちがえた語。通常：それ以外。<br>▼と大きい数字が正答率です。出題レベル別は、棒の高さが語の割合、秒数は正解した語の平均です。正答率と秒数は、バージョン5.1に入れ替えた後の記録です。回答抽出の「1/3」は、3回答えて1回正解です。</p>`; }
 
 // ---- 1ゲームの精算 ----
 const PT=10, OVER_PT=30;
@@ -1856,7 +1857,7 @@ function finishGame(){
   if(clear){ GS.set('pendingSlot',{base,out:drawOut()}); if(tb.rate>0){ wallet.fast=(wallet.fast||0)+1; saveWallet(); } }
   const moves=[], avgB=avgVals();
   Object.entries(L.koma).forEach(([kid,k])=>{ const before=komaRank(kid);
-    // 同じ論点の合計が20穴たまるごとに1回判定する（少ない穴数のゲームでも昇格できるように）
+    // 同じ論点の合計が20語たまるごとに1回判定する（少ない語数のゲームでも昇格できるように）
     const p=before.acc||{ok:0,total:0}, a={ok:p.ok+k.ok,total:p.total+k.total};
     if(a.total>=20){ const after=nextRank(before,a.ok,a.total); after.best=Math.max(before.best||0,rankVal(before),rankVal(after)); ranks[kid]=after; moves.push({name:k.name,before,after,acc:a}); }
     else { const after={...before,acc:a}; ranks[kid]=after; moves.push({name:k.name,before,after,wait:20-a.total}); } });
@@ -1878,21 +1879,21 @@ function renderSessionEnd(){
   const tb=r.tb.ratio===null?'平均を計測中':(r.tb.rate>0?'+':'')+Math.round(r.tb.rate*100)+'%';
   const rows=r.moves.map(m=>{ const d=rankVal(m.after)-rankVal(m.before);
     return `<div class="rankmove mv"><span>${escHtml(m.name)}<br>${impNm(m.name)}</span><span>${d?rankChip(m.before)+' → ':''}${rankChip(m.after)}${d>0?` <b class="up">${m.after.t>m.before.t?'昇格':'昇級'}</b>`:d<0?` <b class="down">${m.after.t<m.before.t?'降格':'降級'}</b>`:''}</span></div>
-      <p class="hint" style="margin:0 0 8px">${m.wait?`あと${m.wait}穴で判定します。`:`たまった${m.acc.total}穴のうち${m.acc.ok}正解（${rateSp(Math.floor(m.acc.ok/m.acc.total*100))}）で判定しました。`}</p>`; }).join('');
+      <p class="hint" style="margin:0 0 8px">${m.wait?`あと${m.wait}語で判定します。`:`たまった${m.acc.total}語のうち${m.acc.ok}正解（${rateSp(Math.floor(m.acc.ok/m.acc.total*100))}）で判定しました。`}</p>`; }).join('');
   app.innerHTML=`
     <div class="verdict ${r.clear?'ok':'ng'}"><div class="vt">${r.clear?'CLEARED':'NOT CLEARED'}</div>
       <div class="vr" style="color:${rateCol(rate,100)}">${rate}<span>%</span></div>
-      <div class="vs">${r.total}穴中 ${r.ok}正解（クリアは${need}正解から）</div></div>
+      <div class="vs">${r.total}語中 ${r.ok}正解（クリアは${need}正解から）</div></div>
     ${r.clear?slotHtml():`<div class="sumbox quote"><div class="qt">${r.quote[0]}</div><div class="qs">${r.quote[1]}</div><div class="qm">${r.quote[2]}</div></div>`}
     ${r.laps.map(n=>`<div class="newbadge">「${escHtml(n)}」を最後まで解きました</div>`).join('')}<p class="voice">${r.voice}</p>
-    ${r.focus?`<div class="nextsz"><b>次は${r.focus.next}穴${r.focus.next>r.focus.from?' ↑':r.focus.next<r.focus.from?' ↓':''}</b><span>${r.focus.why}</span></div>`:''}
+    ${r.focus?`<div class="nextsz"><b>次は${r.focus.next}語${r.focus.next>r.focus.from?' ↑':r.focus.next<r.focus.from?' ↓':''}</b><span>${r.focus.why}</span></div>`:''}
     ${r.quests.length?`<div class="newbadge">目標達成：${r.quests.map(k=>k==='m'?'最低ノルマ':Q_NAME[k]).join('・')}</div>`:''}
     <div class="sumbox">
       <div class="sumrow"><span class="k">獲得ポイント</span><span class="v" id="gain">${r.gain}pt</span></div>
       ${r.clear?`<div class="sumrow"><span class="k">タイムボーナス</span><span class="v">${tb}</span></div>`:''}
-      ${r.avg!==null?`<div class="sumrow"><span class="k">1穴の平均時間</span><span class="v">${r.avg.toFixed(1)}秒</span></div>`:''}
+      ${r.avg!==null?`<div class="sumrow"><span class="k">1語の平均時間</span><span class="v">${r.avg.toFixed(1)}秒</span></div>`:''}
       <div class="sumrow"><span class="k">予想点</span><span class="v">${r.ps}/50${r.prev!==null&&r.ps!==r.prev?` <span class="${r.ps>r.prev?'up':'down'}">${r.ps>r.prev?'+':''}${r.ps-r.prev}</span>`:''}</span></div>
-      <div class="sumrow"><span class="k">復習待ち</span><span class="v">${dueCount()}問</span></div>
+      <div class="sumrow"><span class="k">今日の復習</span><span class="v">${(n=>n?`残り${n}語`:'終わりました')(rvRest())}</span></div>
     </div>
     <div class="seg-lbl">習熟ランク</div><div class="sumbox" style="margin-top:6px">${rows}</div>
     ${r.kbs&&r.kbs.length?`<div class="seg-lbl">論点のバッジが上がりました</div><div class="sumbox" style="margin-top:6px">${r.kbs.map(b=>`<div class="rankmove"><span>${escHtml(b.name)} ${impNm(b.name)}<br><small>${KACH[b.k].n} ${kText(b.k,b.lv-1)}</small></span>${kBadge(b.k,b.lv,84)}</div>`).join('')}</div>`:''}`;
@@ -1985,7 +1986,7 @@ function subHead(t){ return `<h1 class="pt">${t}</h1>`; }
 function renderRewards(){
   if(rwForm){ app.innerHTML=`${subHead('券を作る')}<div class="seg-lbl">券の名前</div><input class="subjinput" id="rwname" maxlength="30" placeholder="例：ビール1缶、映画1本">
       <div class="seg-lbl">必要ポイント</div><input class="subjinput" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="例：1000">
-      <p class="hint">クリアしたゲームは、正解1穴＝10ptが基本です。1,000ptなら100穴分です。スロットで当たると、さらに増えます。</p>`;
+      <p class="hint">クリアしたゲームは、正解1語＝10ptが基本です。1,000ptなら100語分です。スロットで当たると、さらに増えます。</p>`;
     setNav(); setDock(`<div class="drow">${sq('close','やめる','rwForm=false;render()')}${big('この券を追加','addTicket()','gold','plus')}</div>`); return; }
   app.innerHTML=`
     <div class="hero" style="${heroBg('#eeb02c')};text-align:center"><small>いま使えるポイント</small><div style="font-size:48px;font-weight:800;line-height:1.2;color:var(--warn)">${wallet.points.toLocaleString()}<span style="font-size:20px"> pt</span></div></div>
@@ -2027,14 +2028,14 @@ function renderBadges(){
 // 表の枠を、下のボタンのすぐ上までの高さにする
 function fitMedal(){ const w=$('.mtw'); if(!w) return; const h=Math.max(260,window.innerHeight-(w.getBoundingClientRect().top+window.scrollY)-$('#bottom').offsetHeight); w.style.height=h+'px'; w.style.setProperty('--h',h+'px'); }
 window.addEventListener('resize',fitMedal);
-// 次の昇格の条件。判定は同じ論点で20穴たまるごと。20穴ちょうどで判定した時の、許されるミスの数で示す
+// 次の昇格の条件。判定は同じ論点で20語たまるごと。20語ちょうどで判定した時の、許されるミスの数で示す
 function nextUp(r){ const need=r.t===6&&r.s===3?null:TIERS[r.t&&r.s<3?r.t:r.t+1].r; if(need===null) return null; const a=r.acc||{ok:0,total:0}, left=20-a.total, ok=Math.ceil(need*20/100-1e-9), miss=20-ok-(a.total-a.ok);
   return {need,to:nextRank({...r,run:r.run||[0,0,0,0,0,0,0]},need,100),a,left,miss}; }
 function medalHint(sid,kid){ const d=medalRows(sid).find(x=>x.k.id===kid), u=nextUp(d.r); let big,sub,rule='';
   if(!u){ big='最高ランクに到達しています'; sub='次の判定でも全問正解なら、マスターランク クラス3のままです。'; }
-  else { const up=u.to.t>d.r.t?'昇格':'昇級'; rule=`20穴の判定で、正答率${u.need===100?'100%（全問正解）':u.need+'%以上'}<br><small>${tierName(u.to.t)}の基準${up==='昇級'?'をもう一度達成すると、クラスが1つ上がります':u.to.s>1?`を${u.to.s}回以上続けて達成することになるので、クラス${u.to.s}から始まります`:''}</small>`; const to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
-    if(u.miss<0){ big=`まず、あと${u.left}穴で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20穴の判定では${to}に届きません。次の20穴で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と${up}です。`; }
-    else { big=`あと${u.left}穴、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に${up}`; sub=`判定は、この論点を20穴解くごとです（20穴をこえて終わるゲームもあるので、ミスの数は目安です）。${u.a.total?`今は${u.a.total}穴のうち${u.a.ok}穴正解です。`:''}`; } }
+  else { const up=u.to.t>d.r.t?'昇格':'昇級'; rule=`20語の判定で、正答率${u.need===100?'100%（全問正解）':u.need+'%以上'}<br><small>${tierName(u.to.t)}の基準${up==='昇級'?'をもう一度達成すると、クラスが1つ上がります':u.to.s>1?`を${u.to.s}回以上続けて達成することになるので、クラス${u.to.s}から始まります`:''}</small>`; const to=`<span style="white-space:nowrap;color:${TIERS[u.to.t].c}">${rankName(u.to)}</span>`;
+    if(u.miss<0){ big=`まず、あと${u.left}語で判定を終えましょう`; sub=`今回はもう${u.a.total-u.a.ok}つまちがえていて、20語の判定では${to}に届きません。次の20語で${20-Math.ceil(u.need*20/100-1e-9)?`ミスを${20-Math.ceil(u.need*20/100-1e-9)}つまでに抑える`:'全問正解する'}と${up}です。`; }
+    else { big=`あと${u.left}語、${u.miss?`ミス${u.miss}つまで`:'全問正解'}で${to}に${up}`; sub=`判定は、この論点を20語解くごとです（20語をこえて終わるゲームもあるので、ミスの数は目安です）。${u.a.total?`今は${u.a.total}語のうち${u.a.ok}語正解です。`:''}`; } }
   const e=document.createElement('div'); e.id='mh'; e.innerHTML=`<div class="mhb" role="dialog" aria-modal="true" aria-label="次の昇格までのヒント"><div class="mhn">${escHtml(d.k.name)} ${impTag(d.p)}</div><div class="mhm">${medalPic(d.r,76)}${u?`<span>→</span>${medalPic(u.to,96)}`:''}</div>${rule?`<dl class="hw"><dt>次の${u.to.t>d.r.t?'昇格':'昇級'}の基準</dt><dd>${rule}</dd><dt>残りの条件</dt><dd style="font-size:18px">${big}</dd><dd class="hint">${sub}</dd></dl>`:`<p class="mht">${big}</p><p class="hint" style="margin:0 0 16px">${sub}</p>`}<button class="big">閉じる</button></div>`;
   e.onclick=x=>{ if(x.target===e||x.target.closest('button')) e.remove(); }; document.body.appendChild(e); e.querySelector('button').focus(); }
 
@@ -2101,7 +2102,7 @@ function subjData(s){
   const komas=komasOf(s.id), log=sget(s.id,'gameLog',[]), rk=sget(s.id,'ranks',{}), bl=sget(s.id,'blanks',{}), ur=sget(s.id,'userRanges',{}), st=sget(s.id,'stats',{}), set=effSet(sget(s.id,'settings',{}));
   const now=Date.now(), last=log.length?log[log.length-1].at:null, r10=log.slice(-10), p10=log.slice(-20,-10); let due=0,fresh=0,weak=[];
   const on=impSel(set,komas); const topics=komas.map(k=>{ const g=log.filter(x=>x.koma&&x.koma[k.id]), r=rk[k.id]||{t:0,s:0};
-    k.items.forEach(it=>{ const pr=plainAndRanges(it.text), pt=buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur), z=on.includes(impOf(k,set))?itemState({blanks:pt.filter(p=>p.bid)},id=>bl[id]):''; if(z==='due')due++; if(z==='new')fresh++;
+    k.items.forEach(it=>{ const pr=plainAndRanges(it.text), pt=buildParts({id:it.id,_plain:pr.plain,_defRanges:pr.ranges},ur), z=on.includes(impOf(k,set))?itemState({blanks:pt.filter(p=>p.bid)},id=>bl[id]):''; if(z) due+=dueN(pt.filter(p=>p.bid),id=>bl[id]); if(z==='new')fresh++;
       pt.forEach(p=>{ const b=p.bid&&bl[p.bid]; if(b&&b.reps>=2&&b.ok/b.reps<=.6) weak.push({w:p.v,q:it.q,ok:b.ok,n:b.reps}); }); });
     return {name:k.name,p:impOf(k,set),r,val:rankVal(r),n:g.length,holes:g.slice(-10).reduce((n,x)=>n+x.koma[k.id].total,0),rate:rateOf(g.slice(-10).map(x=>x.koma[k.id])),last:g.length?g[g.length-1].at:null}; });
   weak.sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n);
@@ -2118,7 +2119,7 @@ function reviewSubject(d){
   const up=d.prev!==null?d.rate-d.prev:0, fast=d.psec&&d.sec?1-d.sec/d.psec:0, tt=d.topics.filter(t=>t.holes>=10&&t.rate!==null).sort((a,b)=>b.rate-a.rate), base=`直近${Math.min(10,d.n)}ゲーム`;
   if(up>=3) good.push(`正答率が、その前の10ゲームより${P(up)}ポイント上がりました。`);
   if(d.rate>=d.need) good.push(`${base}の正答率は${P(d.rate)}%で、クリアの目安${d.need}%に届いています。`);
-  if(fast>=.1) good.push(`1穴あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に縮まりました。`);
+  if(fast>=.1) good.push(`1語あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に縮まりました。`);
   if(d.streak>=2) good.push(`${d.streak}日続けて取り組んでいます。学習を続ける人の記録です。`);
   if(tt.length>1) good.push(`「${tt[0].name}」は正答率${P(tt[0].rate)}%で、いちばん安定しています。`);
   if(!good.length) good.push(`${d.n}ゲームを最後まで解き切りました。弱点を見つける土台ができています。`);
@@ -2126,11 +2127,12 @@ function reviewSubject(d){
   if(d.rate<d.need) grow.push(`${base}の正答率は${P(d.rate)}%です。クリアの目安${d.need}%まで、あと${Math.max(1,d.need-P(d.rate))}ポイントです。`);
   if(tt.length>1&&tt[tt.length-1].rate<tt[0].rate-5) grow.push(`「${tt[tt.length-1].name}」は正答率${P(tt[tt.length-1].rate)}%で、伸びる余地がいちばん大きい論点です。`);
   if(up<=-3) grow.push(`正答率が、その前の10ゲームより${P(-up)}ポイント下がっています。`);
-  if(fast<=-.15) grow.push(`1穴あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に延びています。`);
+  if(fast<=-.15) grow.push(`1語あたりの時間が${F1(d.psec)}秒から${F1(d.sec)}秒に延びています。`);
   if(d.fresh) grow.push(`まだ解いていない小論点が${d.fresh}問あります。`);
   if(!grow.length) grow.push('今の記録では、目立つ弱点はありません。難しい出題レベルでの速さが次の伸びしろです。');
   if(d.gap>=3) next=`${d.gap}日空いています。今日は1ゲームだけ再開しましょう。`;
-  else if(d.due) next=`復習待ちが${d.due}問あります。今日の論点を進めてから、復習に移りましょう。`;
+  else if(d.s.id===currentSubjectId&&ITEMS.length){ const q=getQuest(), t=Math.max(0,q.t-q.td), r=Math.max(0,q.r-q.rd), l=[t?`新規論点${t}語`:'',r?`復習${r}語`:''].filter(x=>x).join('と'); next=l?`今日の目標は、残り${l}です。「学習スタート」を押すと、先にやる問題から順に出ます。`:'今日の目標は終わっています。余力があれば、グラフの「優先度」で弱い論点を選んで1ゲーム遊びましょう。'; }
+  else if(d.due) next=`復習待ちが${d.due}語あります。`;
   else if(d.fresh) next='復習待ちはありません。「学習スタート」で新しい問題に進みましょう。';
   else next='今日の復習は終わっています。余力があれば、弱い論点を選んで1ゲーム遊びましょう。';
   if(d.n<3) next+=`（まだ${d.n}ゲームなので、傾向は参考程度です）`;
@@ -2147,14 +2149,14 @@ function reviewAll(ds){
   if(none.length) grow.push(`「${none[0].s.title}」は、まだ始めていません。`);
   if(!grow.length) grow.push('科目の間に大きな偏りはありません。各科目のページで、弱い単語を確かめましょう。');
   const t=gap.gap>=3?gap:pl.slice().sort((a,b)=>b.due-a.due)[0];
-  return {good:good.slice(0,2),grow:grow.slice(0,2),next:t.due?`今日は「${t.s.title}」を1ゲーム遊びましょう。復習待ちが${t.due}問あります。`:'復習待ちはありません。伸びしろの大きい科目を1ゲーム遊びましょう。'};
+  return {good:good.slice(0,2),grow:grow.slice(0,2),next:t.due?(r=>r===0?`「${t.s.title}」の今日の復習は終わっています。余力があれば、伸びしろの大きい科目を1ゲーム遊びましょう。`:`今日は「${t.s.title}」を1ゲーム遊びましょう。${r?`今日の復習が残り${r}語あります。`:`復習待ちが${t.due}語あります。`}`)(t.s.id===currentSubjectId&&ITEMS.length?rvRest():null):'復習待ちはありません。伸びしろの大きい科目を1ゲーム遊びましょう。'};
 }
 function reviewHtml(r){ const row=(c,l,a)=>a.length?`<div class="rv ${c}"><b>${l}</b>${a.map(x=>`<p>${escHtml(x).replace(/(正答率は?)(\d+)%/g,(m,t,p)=>t+rateSp(+p))}</p>`).join('')}</div>`:''; return `<div class="seg-lbl">講評</div><div class="sumbox" style="margin-top:6px">${row('g','良い点',r.good)}${row('w','伸びしろ',r.grow)}${row('n','次の一手',[r.next])}</div>`; }
 function lastText(d){ if(!d.last)return 'まだ'; const t=dOf(d.last); return `<span class="${d.gap>=3?'late':''}">${t.getMonth()+1}/${t.getDate()}（${d.gap?d.gap+'日前':'今日'}）</span>`; }
 const pct=x=>x===null?'—':rateSp(P(x)), secT=x=>x===null?'—':F1(x)+'秒';
 function row(k,v){ return `<div class="sumrow"><span class="k">${k}</span><span class="v">${v}</span></div>`; }
 function myHero(r,label,rate,streak,sec,c){ return `<div class="hero" style="${heroBg(c)}"><div class="rkhero au">${INSIG.auraMedal(r.t,r.s,168)}<div><small>${label}</small><div class="nm" style="color:${TIERS[r.t].c}">${rankName(r)}</div></div></div>
-    <div class="hrow" style="margin-top:14px">${ring((rate||0)/100,104,c,`<b style="font-size:24px">${pct(rate)}</b><small>正答率</small>`)}<div class="tiles" style="grid-template-columns:1fr">${tile('fire','連続日数',streak+'日','#ffb35c')}${tile('clock','1穴の平均時間',secT(sec),'#d0b3ff')}</div></div></div>`; }
+    <div class="hrow" style="margin-top:14px">${ring((rate||0)/100,104,c,`<b style="font-size:24px">${pct(rate)}</b><small>正答率</small>`)}<div class="tiles" style="grid-template-columns:1fr">${tile('fire','連続日数',streak+'日','#ffb35c')}${tile('clock','1語の平均時間',secT(sec),'#d0b3ff')}</div></div></div>`; }
 function gameBars(d){ const g=d.log.slice(-10); if(g.length<2)return ''; // 直近10ゲームの正答率とクリアの目安
   return `<div class="sumbox"><b>直近${g.length}ゲームの正答率</b><span class="hint" style="margin:0;font-size:13px">　点線：クリアの目安${d.need}%</span><div class="bars"><u style="bottom:${d.need}%"></u>${g.map(x=>{ const v=x.ok/x.total*100; return `<div><i style="height:${v}%;background:${rateCol(Math.floor(v),100)}"></i></div>`; }).join('')}</div><div class="bl">${g.map(x=>rateSp(Math.floor(x.ok/x.total*100),Math.floor(x.ok/x.total*100))).join('')}</div></div>`; }
 function openMy(id){ if(id!=='all'&&id!==currentSubjectId) switchSubject(id); scope=id; myK=null; view='mypage'; render(); showEvents(); }
@@ -2169,8 +2171,8 @@ function renderMy(){
   } else if(cur){ const d=cur;
     h=`${myHero(valRank(d.val),d.topics.length+'論点の平均ランク',d.rate,d.streak,d.sec,d.s.headColor||'#4f9dff')}${gameBars(d)}
       ${reviewHtml(reviewSubject(d))}
-      <div class="sumbox">${row('最後にプレイした日',lastText(d))}${row('遊んだゲーム',d.n+'ゲーム')}${row('全期間の正答率',pct(d.all))}${row('学習時間の累計',minText(d.time))}${row('復習待ち',d.due+'問')}</div>
-      ${d.s.id===currentSubjectId?`<div class="seg-lbl">習熟度</div>${finCard(ITEMS,true,d.speed)}${KP.html()}`:''}
+      <div class="sumbox">${row('最後にプレイした日',lastText(d))}${row('遊んだゲーム',d.n+'ゲーム')}${row('全期間の正答率',pct(d.all))}${row('学習時間の累計',minText(d.time))}${row('復習待ち',d.s.id===currentSubjectId&&ITEMS.length?`${d.due}語（今日の残り${rvRest()}語）`:d.due+'語')}</div>
+      ${d.s.id===currentSubjectId?`<div class="seg-lbl">習熟度</div>${finCard(ITEMS,true,d.speed)}`:''}
       ${d.weak.length?`<div class="seg-lbl">まちがいが多い単語</div><div class="sumbox" style="margin-top:6px">${d.weak.slice(0,5).map(w=>row(`${escHtml(w.w)}<br><small>${escHtml(w.q)}</small>`,`${w.ok}/${w.n}正解`)).join('')}</div>`:''}
       <div class="seg-lbl">論点ごとのランク</div><div class="sumbox" style="margin-top:6px">${d.topics.map(t=>`<div class="rankmove"><span>${escHtml(t.name)}<br>${impTag(t.p)}</span><span class="rkr">${rankChip(t.r).replace(" クラス","<br>クラス")}<b>${pct(t.rate)}</b></span></div>`).join('')}</div>
       <p class="note">${rcLegend()}<br>上の平均正答率と平均時間は、直近10ゲームの数字です。レベル別の正答率は、バージョン5.1に入れ替えた後の記録です。</p>`; }
