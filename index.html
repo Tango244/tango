@@ -157,6 +157,7 @@
   .zr{display:flex;align-items:flex-end;gap:10px;height:42px;}.zx{flex:none;}.zx svg{display:block;}.zb{position:relative;border-radius:0 0 0 6px;overflow:hidden;}.zl{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:12px;color:var(--sub);}.zl strong{font-size:15px;}
   .cr{position:relative;height:0;z-index:1;}.cr span{position:absolute;top:4px;display:flex;align-items:center;gap:3px;font-size:12px;line-height:13px;font-weight:700;color:var(--sub);}.crn{flex:none;}.crn path{fill:none;stroke:#8c96aa;}.on>.crn path{fill:#ffc94d;stroke:#ffc94d;}.cr .on{color:#ffd87a;}.sn{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:13px;color:#ffd87a;white-space:nowrap;letter-spacing:-.02em;}.sn b{color:#ffe7ad;}.sn>span{margin-left:auto;color:var(--sub);}
   #bottom .drow.rdr{margin-top:0;}#bottom .bra .slim.qt{flex:none;width:60px;flex-direction:column;gap:1px;padding:4px 2px;font-size:12px;}.bra .slim{white-space:nowrap;}
+  .act{position:relative;margin-top:12px;}.act .drow,.act .idle{padding-left:68px;}.act .idle{font-size:14px;min-height:64px;}.act .qt{position:absolute;left:0;bottom:5px;z-index:21;width:60px;min-height:64px;flex-direction:column;gap:1px;padding:4px 2px;font-size:12px;line-height:1.4;}.act:has(.idle){justify-content:flex-end;}.kb .act .qt{display:none;}.kb .act{margin-top:0;}.kb .act .drow,.kb .act .idle{padding-left:0;}
   .brv.cur{outline:2px solid #fff;outline-offset:2px;}
   .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0 4px;font-size:14px;}.tot>b{color:var(--sub);}.tn{display:flex;gap:20px;margin:4px 0 8px;}.tn span{color:var(--sub);}.tn b{font-size:22px;color:var(--ink);margin-right:3px;}.tot small{display:block;margin-top:6px;color:var(--sub);font-size:13px;}.tot .bar{height:6px;}
@@ -444,7 +445,7 @@ function initSrs(id){ if(!srs[id]) srs[id]={interval:0,due:0,reps:0,ease:2.3}; r
 ITEMS.forEach(it=>initSrs(it.id));
 
 let stats=LS.get('stats',{streak:0,lastDay:null,totalSessions:0,scoreHist:[]});
-const CKEYS=['mode','manualRank','sizeSel','pick','clearRate','autoScroll','rvMax','newK','confirm','weakUp','ansShow'], CBASE={confirm:true,weakUp:true,ansShow:'w',newK:'a',rvMax:'a',mode:'auto',manualRank:'b',sizeSel:0,pick:{f:'a',w:'a',i:'a',v:'a'},clearRate:0,autoScroll:true}; // 全科目で共通にできる項目
+const CKEYS=['mode','manualRank','sizeSel','pick','clearRate','autoScroll','rvMax','newK','confirm','weakUp','ansShow','brHide','cfHide'], CBASE={brHide:false,cfHide:true,confirm:true,weakUp:true,ansShow:'w',newK:'a',rvMax:'a',mode:'auto',manualRank:'b',sizeSel:0,pick:{f:'a',w:'a',i:'a',v:'a'},clearRate:0,autoScroll:true}; // 全科目で共通にできる項目
 const cOf=x=>{ const o={}; CKEYS.forEach(k=>o[k]=x&&x[k]!==undefined?x[k]:CBASE[k]); return o; };
 let common=GS.get('common',null);
 if(!common){ // 1.9までの設定を引き継ぐ：いま使っている科目の設定を共通にし、違う設定にしていた科目はその科目だけの設定として残す
@@ -683,16 +684,22 @@ function pairUp(l,mean){ // 語の多い論点と少ない論点を組み、ど�
   for(let go=true,t=0;go&&t<200;t++){ go=false; for(let a=0;a<P.length;a++)for(let b=0;b<a;b++)for(const x of [0,1])for(const y of [0,1]){ const p=P[a],q=P[b]; if(f(q[y],p[1-x])+f(p[x],q[1-y])<f(p[0],p[1])+f(q[0],q[1])-1e-9){ const z=p[x]; p[x]=q[y]; q[y]=z; go=true; } } }
   return {P,rest}; }
 const newK=()=>settings.newK==='a'||!settings.newK?autoNow().nk:settings.newK;
-function makePair(){ // まだ1周していない論点を A→B→C の順に。すべて1周したら、30日たった論点を古い順に
-  const all=komasIn().map(k=>({id:k.id,h:kHoles(k.id),i:KOMA_DATA.indexOf(k),w:impOf(k)})), mean=w=>{ const g=all.filter(x=>x.w===w); return g.reduce((n,x)=>n+x.h,0)/g.length; };
-  let l=all.filter(x=>!lapOver(x.id)), re=false, K=newK(); if(!l.length){ if(pickRaw('v')==='a') return []; re=true; l=all.filter(x=>lapAge(x.id)>=LAP_DAYS).sort((a,b)=>laps[a.id].done-laps[b.id].done); } if(!l.length) return [];
-  const go=x=>!re&&kItems(x.id).some(begun), w=re?l[0].w:['A','B','C'].find(v=>l.some(x=>x.w===v)), g=l.filter(x=>x.w===w), o=l.filter(x=>x.w!==w); let pr;
-  if(K===1&&!re) return [(l.find(go)||g[0]).id];
-  if(g.length>1){ const rank=p=>re?Math.min(...p.map(x=>l.indexOf(x))):(p.some(go)?0:1000)+Math.min(...p.map(x=>x.i)); pr=pairUp(g,mean(w)).P.sort((a,b)=>rank(a)-rank(b))[0]; }
-  else { pr=[g[0]]; if(o.length){ const v=re?o[0].w:['A','B','C'].find(z=>o.some(x=>x.w===z)), m=mean(v); pr.push(o.filter(x=>x.w===v).reduce((a,x)=>Math.abs(x.h-m)<Math.abs(a.h-m)?x:a)); } } // 余った1論点は、次の重要度の平均に近い論点と組む
-  if(K===3&&!re){ const x=l.find(x=>!pr.includes(x)&&x.w===w)||l.find(x=>!pr.includes(x)); if(x) pr.push(x); }
-  if(re){ pr.forEach(x=>laps[x.id]={start:Date.now(),done:0}); LS.set('laps',laps); }
-  return pr.sort((a,b)=>(go(b)?1:0)-(go(a)?1:0)||a.i-b.i).map(x=>x.id); }
+const chapOf=k=>(k.book||'')+'/'+((/^(.*K\d+[a-z]?)-/.exec(k.id)||[])[1]||(/^(\S+)\s/.exec(k.name)||[])[1]||k.id); // 章：idの「K章-節」か、論点名の先頭の語
+function newOrder(){ // 1周していない論点の順番。途中の論点 → 重要度Aのある章（学び始めた章が先） → ほかの章。章の中は問題集の順
+  const C={}; komasIn().forEach(k=>{ const c=C[chapOf(k)]=C[chapOf(k)]||{a:false,on:false,i:KOMA_DATA.indexOf(k),l:[]}, left=lapLeft(k.id), go=kItems(k.id).some(begun); if(impOf(k)==='A') c.a=true; if(go) c.on=true; if(left) c.l.push({id:k.id,h:left,go}); });
+  const r=c=>c.a?(c.on?0:1):2, l=Object.values(C).sort((a,b)=>r(a)-r(b)||a.i-b.i).flatMap(c=>c.l); return [...l.filter(x=>x.go),...l.filter(x=>!x.go)]; }
+function makeNew(l,K){ // 先頭から順にK論点。自動の時は、語数が平均×Kにいちばん近くなる所で区切る（1〜K+1論点）
+  if(settings.newK!=='a'&&settings.newK) return l.slice(0,K).map(x=>x.id); const ks=komasIn(), m=K*ks.reduce((n,k)=>n+kHoles(k.id),0)/ks.length; let n=0, best=1, d=1/0;
+  l.slice(0,K+1).forEach((x,i)=>{ n+=x.h; if(Math.abs(n-m)<d){ d=Math.abs(n-m); best=i+1; } }); return l.slice(0,best).map(x=>x.id); }
+function makePair(){ // まだ1周していない論点は newOrder の順。すべて1周したら、30日たった論点を古い順に
+  const nl=newOrder(); if(nl.length) return makeNew(nl,Math.max(1,newK()));
+  if(pickRaw('v')==='a') return []; const all=komasIn().map(k=>({id:k.id,h:kHoles(k.id),i:KOMA_DATA.indexOf(k),w:impOf(k)})), mean=w=>{ const g=all.filter(x=>x.w===w); return g.reduce((n,x)=>n+x.h,0)/g.length; };
+  const l=all.filter(x=>lapAge(x.id)>=LAP_DAYS).sort((a,b)=>laps[a.id].done-laps[b.id].done); if(!l.length) return [];
+  const g=l.filter(x=>x.w===l[0].w), o=l.filter(x=>x.w!==l[0].w); let pr;
+  if(g.length>1){ const rank=p=>Math.min(...p.map(x=>l.indexOf(x))); pr=pairUp(g,mean(l[0].w)).P.sort((a,b)=>rank(a)-rank(b))[0]; }
+  else { pr=[g[0]]; if(o.length){ const v=o[0].w, m=mean(v); pr.push(o.filter(x=>x.w===v).reduce((a,x)=>Math.abs(x.h-m)<Math.abs(a.h-m)?x:a)); } } // 余った1論点は、次の重要度の平均に近い論点と組む
+  pr.forEach(x=>laps[x.id]={start:Date.now(),done:0}); LS.set('laps',laps);
+  return pr.sort((a,b)=>a.i-b.i).map(x=>x.id); }
 function getPlan(next){ // 今日の論点。解き切れなかった論点は翌日に持ち越し、終わるまで新しい2論点は足さない
   const ok=new Set(komasIn().map(k=>k.id)), today=dayKey(); let p=plan||{day:'',kids:[]}; const kids=p.kids.filter(k=>ok.has(k)), open=kids.filter(k=>!lapOver(k));
   let ks=next?[]:p.day===today?kids:open; if(!ks.length) ks=makePair();
@@ -1075,7 +1082,7 @@ function renderHome(){
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
 const menuC=(ic,t,sub,act)=>`<button class="menu tap" onclick="${act}">${icon(ic)}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${icon('right')}</button>`;
 const secC=(t,h)=>`<h2 class="sec">${t}</h2>${h?`<p class="hint" style="margin:0 0 6px">${h}</p>`:''}`;
-function whyBox(S){ const a=autoNow(), L=['弱め','標準','強め'], G=['短め','標準','長め'], l=[['nk','1日の新規論点',a.nk?a.nk+'論点':'なし'],['f','忘却曲線',L[a.f]],['w','苦手',L[a.w]],['i','重要度',L[a.i]],['rv','復習の上限',a.rv+'語'],['v','復習の間隔',G[a.v]]].filter(([k])=>k==='nk'?(S.newK??'a')==='a':k==='rv'?S.rvMax==='a':pickRaw(k,S)==='a');
+function whyBox(S){ const a=autoNow(), L=['弱め','標準','強め'], G=['短め','標準','長め'], l=[['nk','1日の新規論点',a.nk?'約'+a.nk+'論点':'なし'],['f','忘却曲線',L[a.f]],['w','苦手',L[a.w]],['i','重要度',L[a.i]],['rv','復習の上限',a.rv+'語'],['v','復習の間隔',G[a.v]]].filter(([k])=>k==='nk'?(S.newK??'a')==='a':k==='rv'?S.rvMax==='a':pickRaw(k,S)==='a');
   return l.length?`<details class="why"><summary>今日の自動の判断</summary>${l.map(([k,n,v])=>`<p><b>${n}：${v}</b><br>${a.why[k]}</p>`).join('')}</details>`:''; }
 function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけの設定の画面で使い回す
   return `${segC('1ゲームの語数',[[0,S.sizeSel?'自動':`自動<br><small>今は${autoSize()}語</small>`,'flex:1.4'],[10,'10'],[15,'15'],[20,'20'],[30,'30']].map(([v,l,st])=>[l,(S.sizeSel||0)===v,`setC('sizeSel',${v})`,st,!S.sizeSel&&v===autoSize()]))}
@@ -1086,7 +1093,7 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <div class="seg-lbl">おまかせ出題で重く見るもの</div>
     ${[['f','忘却曲線','忘れていそう'],['w','苦手','正答率が低い'],['i','重要度','A→B→C']].map(([k,l,h])=>`<div class="pkr"><div><b>${l}</b><small>${h}</small></div>${segC('',[['a','自動'],[0,'弱め'],[1,'標準'],[2,'強め']].map(([v,t])=>[t,pickRaw(k,S)===v,v==='a'?`setPick('${k}','a')`:`setPick('${k}',${v})`,'',pickRaw(k,S)==='a'&&pickOf(k,S)===v]))}</div>`).join('')}
     <p class="hint" style="margin:8px 0 0">「自動」は、<b>${mdAt(horizon())}に出題範囲の${goalOf().pct}%を思い出せる</b>ことを目標に、残りの日数とあなたの記録から逆算します。1日の最初に決めて、その日は変えません。薄く光っているのが、今日の${escHtml(curSubject().title)}の設定です。</p>${whyBox(S)}
-    ${segC('1日の新規論点',[['a','自動'],[1,'1論点'],[2,'2論点'],[3,'3論点']].map(([v,l])=>[l,(S.newK??'a')===v,v==='a'?"setC('newK','a')":`setC('newK',${v})`,'',(S.newK??'a')==='a'&&autoNow().nk===v]))}
+    ${segC('1日の新規論点',[['a','自動'],[1,'1論点'],[2,'2論点'],[3,'3論点']].map(([v,l])=>[l,(S.newK??'a')===v,v==='a'?"setC('newK','a')":`setC('newK',${v})`,'',(S.newK??'a')==='a'&&autoNow().nk===v]))}<p class="hint" style="margin:6px 0 0">重要度Aのある章から、章ごとに問題集の順で進みます。</p>
     <p class="hint" style="margin:8px 0 0">変えた数は、次に新しい論点へ進む時から使います。</p>
     ${segC('1日の復習の上限（科目ごと）',[['a',S.rvMax==='a'?`自動<br><small>今日は${autoNow().rv}語</small>`:'自動','flex:1.5'],[30,'30語'],[60,'60語'],[90,'90語'],[0,'なし']].map(([v,l,st])=>[l,(S.rvMax??'a')===v,v==='a'?"setC('rvMax','a')":`setC('rvMax',${v})`,st,S.rvMax==='a'&&autoNow().rv===v]))}
     <p class="hint" style="margin:8px 0 0">今日の新規論点を解き終えると、この語数まで復習が出ます。</p>
@@ -1098,6 +1105,9 @@ function commonCtl(S){ // 共通の項目。全科目の画面と、科目だけ
     <p class="hint" style="margin:8px 0 0">記録表で論点を開いた時に、最初からチェックが付いているものです。</p>
     ${segC('確認モード',[['あり',S.confirm!==false,"setC('confirm',true)"],['なし',S.confirm===false,"setC('confirm',false)"]])}
     <p class="hint" style="margin:8px 0 0">「あり」は、1ゲームを最後まで解いた後に、まちがえた問題だけを文章ごと見直します。「なし」は、すぐに結果の画面へ進みます。</p>
+    ${segC('閲覧モードを開いた時',[['全てを閲覧',S.brHide!==true,"setC('brHide',false)"],['全てを隠す',S.brHide===true,"setC('brHide',true)"]])}
+    ${segC('確認モードを開いた時',[['全てを閲覧',S.cfHide===false,"setC('cfHide',false)"],['全てを隠す',S.cfHide!==false,"setC('cfHide',true)"]])}
+    <p class="hint" style="margin:8px 0 0">「全てを隠す」は、頭文字だけが見える状態で始まります。開いた後も、下のボタンでいつでも切り替えられます。「選択した箇所を読み直す」は、閲覧モードと同じです。</p>
     ${segC('自動スクロール',[['ON',S.autoScroll,"setC('autoScroll',true)"],['OFF',!S.autoScroll,"setC('autoScroll',false)"]])}
     <p class="hint" style="margin:8px 0 0">答えた後、次の空欄が見やすい高さに来るように画面を動かします。1画面に収まる短い問題では動きません。</p>`; }
 function sumText(S){ const L=['弱め','標準','強め'], p=k=>pickOf(k,S), au=k=>pickRaw(k,S)==='a'?'（自動）':''; return [S.sizeSel?S.sizeSel+'語':'語数は自動',S.mode==='auto'?'レベルは自動':RANK_LV[S.manualRank]+'で一律','クリア'+(S.clearRate?S.clearRate+'%':'は自動'),'復習は'+(S.rvMax==='a'?`自動（今日は${autoNow().rv}語まで）`:S.rvMax??'a'?`1日${S.rvMax??'a'}語まで`:'上限なし'),'間隔'+['短め','標準','長め'][p('v')]+au('v'),'忘却'+L[p('f')]+au('f'),'苦手'+L[p('w')]+au('w'),'重要度'+L[p('i')]+au('i'),'新規は'+((S.newK??'a')==='a'?'自動':S.newK+'論点'),'苦手克服は'+(S.weakUp===false?'オフ':'オン'),'確認モードは'+(S.confirm===false?'なし':'あり')].join(' ・ '); }
@@ -1115,7 +1125,7 @@ const cutPick=()=>$('#whH').v+$('#whM').v/60;
 function cutBtn(){ const b=$('#whB'), m=$('#whM'); if(!b||$('#whH').v===undefined||m.v===undefined) return; const h=cutPick(), same=hhmm(h)===hhmm(cutH()); b.disabled=same; b.innerHTML=same?`今は<br>${hhmm(h)}`:`${hhmm(h)}<br>に変える`; }
 function saveCut(){ const h=cutPick(); setDayCut(h); refresh(); toast(`1日の境目を${hhmm(h)}にしました`); }
 // ===== バージョン情報：先頭が今の版。ホームの下の番号もここから出す =====
-const VERS=[['6.4','2027/1/2','閲覧・確認モードのボタンの並びを変更。一時停止を真ん中に'],['6.3','2027/1/2','閲覧モードと確認モードに「前の語」「次の語」を追加'],['6.2','2027/1/2','苦手克服や復習で、今回は聞かない語を緑の文字で表示'],['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
+const VERS=[['6.6','2027/1/2','閲覧・確認モードを開いた時の表示を設定で選べるように。問題を解く画面のボタンの並びを閲覧モードにそろえた'],['6.5','2027/1/2','新しい論点の順番を変更。重要度Aのある章から、章ごとに問題集の順で進む'],['6.4','2027/1/2','閲覧・確認モードのボタンの並びを変更。一時停止を真ん中に'],['6.3','2027/1/2','閲覧モードと確認モードに「前の語」「次の語」を追加'],['6.2','2027/1/2','苦手克服や復習で、今回は聞かない語を緑の文字で表示'],['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
 const verCard=()=>`${secC('バージョン情報')}<div class="sumbox" style="margin-top:0">${row('今のバージョン',VERS[0][0])}${row('更新日',VERS[0][1])}<details class="vh"><summary>最近の変更を見る</summary>${VERS.map(([v,,t])=>`<p><b>${v}</b><span>${t}</span></p>`).join('')}</details></div>`;
 function drawSettings(){
   if(scope==='all'){
@@ -1245,7 +1255,7 @@ function readWord(d){ const l=[...document.querySelectorAll('.brv')], top=$('.br
 const readDock=(c,f,rest)=>{ readCur=null; readMoved=false; setDock(`<div class="drow cardrow rdr">${slim('前の語','readWord(-1)',false,'left')}${slim('一時停止','pauseGame()',false,'pause')}${slim('次の語','readWord(1)',false,'right')}</div><div class="drow bra">${rest}<button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div>`); };
 function renderConfirm(){ const n=cfm.list.length;
   app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ <i id="rdn">${cfm.i+1}</i> / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
-    <p class="hint" style="margin:0 0 4px">紫はまちがえた語、緑の文字は正解した語と、今回は出ていない語です。紫の所をタップすると、頭文字だけにできます。</p>
+    <p class="hint" style="margin:0 0 4px">紫の枠はまちがえた語、緑の文字は正解した語と、今回は出ていない語です。紫の枠をタップすると、答えと頭文字が切り替わります。</p>
     ${readCards(cfm.list.map(c=>{ const it=ITEMS.find(x=>x.id===c.id); return [it,`ミス ${c.ng.length}語`,it.parts.map(p=>p.t==='text'?escHtml(p.v):!c.ng.includes(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'ng','cfTap')).join(''),`${it.blanks.length}語のうちミス${c.ng.length}語`]; }))}
     ${big('結果を見る','cfEnd()','','chart')}`;
   readDock('cf','cfAll',''); readDraw(cfm.hid); readGo(cfm.i); cfm.max=Math.max(cfm.max||0,cfm.i); }
@@ -1260,17 +1270,18 @@ function browseList(picks,kind){ if(!picks.length) return []; if(settings.mode==
   const kid=picks[0][0].komaId; return kind==='topic'&&!brSeen()[kid]?freshItems(kid):[]; }
 const hardHoles=(picks,kind)=>!weakOn()||!['topic','review'].includes(kind)?[]:picks.flatMap(p=>askedOf(p).filter(b=>{ const x=blankState[b.bid]; return x&&x.wd>=3; }).map(b=>[p[0],b.bid]));
 function beginGame(picks,name,kind){ let l=browseList(picks,kind); const hard=l.length?[]:hardHoles(picks,kind), manual=settings.mode==='manual'; if(hard.length) l=[...new Set(hard.map(x=>x[0]))]; if(!l.length) return startGame(picks,name,kind);
-  const kid=manual||hard.length?null:picks[0][0].komaId, at=kid?l.findIndex(it=>it.id===brPos()[kid]):0; brw={kid,list:l,i:Math.max(0,at),max:Math.max(0,at),hid:new Set(),only:hard.length?new Set(hard.map(x=>x[1])):null,wd:hard.map(x=>x[1]),go:[picks,name,kind]}; touchedAt=Date.now(); view='browse'; render(); }
+  const kid=manual||hard.length?null:picks[0][0].komaId, at=kid?l.findIndex(it=>it.id===brPos()[kid]):0; brw={kid,list:l,i:Math.max(0,at),max:Math.max(0,at),hid:new Set(),only:hard.length?new Set(hard.map(x=>x[1])):null,wd:hard.map(x=>x[1]),go:[picks,name,kind]}; if(settings.brHide===true) brw.hid=brAllHid(); touchedAt=Date.now(); view='browse'; render(); }
 const brOn=b=>!brw.only||brw.only.has(b);
 function renderBrowse(){ const n=brw.list.length, rr=!brw.go;
   app.innerHTML=`<div class="brb"><span><b>${rr?'読み直し':'閲覧モード'}</b><small>${brw.wd&&brw.wd.length?'3日続けてまちがえた問題':rr?'選択した箇所':'答えを見ながら読む'} ・ <i id="rdn">${brw.i+1}</i> / ${n}問</small></span><button onclick="${rr?'brBack()':'brSkip()'}">${rr?'読み直しを終える':'問題へ進む'}${icon('right')}</button></div>
-    <p class="hint" style="margin:0 0 4px">${brw.only?'枠の付いた語をタップすると、頭文字だけにできます。緑の文字だけの語は、今回の対象ではない語です。':'緑の所をタップすると、頭文字だけにできます。'}</p>
+    <p class="hint" style="margin:0 0 4px">${brw.only?'枠の付いた語をタップすると、答えと頭文字が切り替わります。緑の文字だけの語は、今回の対象ではない語です。':'枠の付いた語をタップすると、答えと頭文字が切り替わります。'}</p>
     ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}語`:brw.only?`続けてミス ${c}語`:'Lv.1',it.parts.map(p=>p.t==='text'?escHtml(p.v):!brOn(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'','brTap')).join(''),`${it.blanks.length}語`]; }))}
     ${rr?big('論点の記録に戻る','brBack()','','left'):big('問題を始める','brEnd()','','play')}`;
   readDock('','brAll',rr?'':`<button class="slim qt" onclick="brQuit()">${icon('close')}終了</button>`); readDraw(brw.hid); readGo(brw.i); if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:brw.list[brw.i].id}); }
 function brBack(){ brw=null; view='rec'; render(); window.scrollTo(0,recPos2); }
 function brTap(bid){ readMark(bid); if(!brw.hid.delete(bid)) brw.hid.add(bid); readDraw(brw.hid); }
-function brAll(h){ brw.hid=new Set(h?brw.list.flatMap(it=>it.blanks.map(b=>b.bid)).filter(brOn):[]); readDraw(brw.hid); }
+const brAllHid=()=>new Set(brw.list.flatMap(it=>it.blanks.map(b=>b.bid)).filter(brOn));
+function brAll(h){ brw.hid=h?brAllHid():new Set(); readDraw(brw.hid); }
 function askBox(t,sub,yes,no,fn){ const e=document.createElement('div'); e.className='askb'; e.id='ask'; e.innerHTML=`<div class="mhb" role="alertdialog" aria-modal="true" aria-label="${t}"><p class="mht">${t}</p><p class="hint" style="margin:0 0 18px">${sub}</p><button class="big" data-y="1">${yes}</button><button class="slim" data-n="1">${no}</button></div>`;
   e.onclick=x=>{ const y=x.target.closest('[data-y]'); if(y||x.target===e||x.target.closest('[data-n]')) e.remove(); if(y) fn(); }; document.body.appendChild(e); e.querySelector('[data-n]').focus(); }
 function brSkip(){ readAt(); const r=brw.list.length-1-brw.max; if(r<=0) return brEnd(); askBox('閲覧を終えて、問題を始めますか？',`まだ読んでいない問題が${r}問あります。`,'問題を始める','閲覧を続ける',brEnd); }
@@ -1292,7 +1303,7 @@ let szOpen=false; function setGameSize(n){ szOpen=false; setC('sizeSel',n); }
 
 function srcText(it){ const k=KOMA_DATA.find(x=>x.id===it.komaId), b=booksOf(currentSubjectId).find(x=>x.id===bookOf(k)); return b.short+(it.src?' '+it.src:''); }
 function renderCard(){
-  if(qIdx>=queue.length){ finishGame(); if(settings.confirm!==false&&sessionLog.miss.length){ cfm={list:sessionLog.miss,i:0,hid:new Set(),seen:0}; view='confirm'; window.scrollTo(0,0); return renderConfirm(); } view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
+  if(qIdx>=queue.length){ finishGame(); if(settings.confirm!==false&&sessionLog.miss.length){ cfm={list:sessionLog.miss,i:0,hid:new Set(settings.cfHide!==false?sessionLog.miss.flatMap(x=>x.ng):[]),seen:0}; view='confirm'; window.scrollTo(0,0); return renderConfirm(); } view='sessionend'; window.scrollTo(0,0); return renderSessionEnd(); }
   const it=curCard();
   // 保存済みの判定状態を復元（小論点を移動しても保持）。無ければ初期化。
   if(cardProgress[it.id]){ curBlankStatus=Object.assign({},cardProgress[it.id]); }
@@ -1317,8 +1328,8 @@ function renderCard(){
     <div class="chead"><span>${escHtml(it.group.replace(/^[0-9]+\./,''))}</span><span>${sessionLog.title==='苦手克服'?'苦手克服':settings.mode==='auto'?'自動':RANK_LV[settings.manualRank]+' 一律'}</span></div>
     <div class="qcard"><div class="q">${escHtml(it.q)}</div>${it.blanks.some(b=>sessionLog.redo.includes(b.bid))?'<p class="rdt"><b>もう一度</b>さっきのゲームでまちがえた語です</p>':''}<div class="body" id="body">${bodyHtml}</div>
       <div class="srcl">出典：${escHtml(srcText(it))}</div><div class="meta">${impTag(it.importance)}<span>${it.blanks.length}語 ・ ${srs[it.id].reps===0?'初回':'復習'+srs[it.id].reps+'回'}</span></div></div>`;
-  setDock(`<div class="act"><div id="judgerow"></div><div id="controls"></div></div>
-    <div class="drow cardrow">${slim('終了','exitTap(this)',false,'close')}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の問','cardMove(-1)',navTarget(-1)<0,'left')}${slim('次の問','cardMove(1)',navTarget(1)<0,'right')}</div>`);
+  setDock(`<div class="drow cardrow rdr">${slim('前の問','cardMove(-1)',navTarget(-1)<0,'left')}${slim('一時停止','pauseGame()',false,'pause')}${slim('次の問','cardMove(1)',navTarget(1)<0,'right')}</div>
+    <div class="act"><div id="judgerow"></div><div id="controls"></div><button class="slim qt" onclick="exitTap(this)">${icon('close')}終了</button></div>`);
   clockReset(); renderJudgeRow(); updateControls();
 }
 // 小論点を移動（全問回答不要）。判定済みの状態は保持。
@@ -1407,7 +1418,7 @@ function allJudged(){
 }
 let judgedAt=0; // 判定ボタンの連打で「次へ」まで押してしまうのを防ぐ
 function nextTap(){ if(Date.now()-judgedAt>350) commitCard(); }
-function exitTap(el){ if(el.dataset.sure) return exitToMenu(); const h=el.innerHTML; el.dataset.sure=1; el.textContent='押すと終了'; setTimeout(()=>{ if(el.isConnected){ delete el.dataset.sure; el.innerHTML=h; } },2500); }
+function exitTap(el){ if(el.dataset.sure) return exitToMenu(); const h=el.innerHTML; el.dataset.sure=1; el.innerHTML='押すと<br>終了'; setTimeout(()=>{ if(el.isConnected){ delete el.dataset.sure; el.innerHTML=h; } },2500); }
 function updateControls(){
   const c=$('#controls'), it=curCard(), st=v=>it.blanks.filter(b=>curBlankStatus[b.bid]===v), left=st('hidden').length;
   if(allJudged()){ c.innerHTML=`<div class="ask">${it.blanks.length}語中 ${st('correct').length}正解</div><div class="drow">${big('次へ','nextTap()','','right')}</div>`; return; }
@@ -1800,7 +1811,7 @@ const ckRow=(on,act,num)=>`<div class="ckr">${[['g','得意'],['y','通常'],['w
 function awTap(k){ if(!aw.delete(k)) aw.add(k); keepY(); }
 function ansTap(k){ const S=forAll()||!settings.own?common:settings, a=S.ansShow??'w'; setC('ansShow',['g','y','w'].filter(x=>x===k?!a.includes(x):a.includes(x)).join('')); }
 const awIts=its=>its.map(it=>[it,it.blanks.filter(b=>aw.has(stOf(blankState[b.bid])))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
-function reRead(id){ const l=awIts(ITEMS.filter(it=>it.komaId===myK&&(!id||it.id===id))); if(!l.length) return; recPos2=window.scrollY; brw={kid:null,list:l.map(x=>x[0]),i:0,max:0,hid:new Set(),only:new Set(l.flatMap(x=>x[1].map(b=>b.bid))),go:null}; touchedAt=Date.now(); view='browse'; render(); }
+function reRead(id){ const l=awIts(ITEMS.filter(it=>it.komaId===myK&&(!id||it.id===id))); if(!l.length) return; recPos2=window.scrollY; brw={kid:null,list:l.map(x=>x[0]),i:0,max:0,hid:new Set(),only:new Set(l.flatMap(x=>x[1].map(b=>b.bid))),go:null}; if(settings.brHide===true) brw.hid=brAllHid(); touchedAt=Date.now(); view='browse'; render(); }
 function ansBox(its){ const st=b=>stOf(blankState[b.bid]), l=its.map(it=>({it,w:it.blanks.filter(b=>st(b)==='w'),s:it.blanks.filter(b=>aw.has(st(b))),n:it.blanks.length})), m=stMix(its.flatMap(i=>i.blanks)); if(!m.t) return '';
   const top=aw.has('w')?l.filter(x=>x.w.length>=3||x.w.length>=2&&x.w.length/x.n>=.4).sort((a,b)=>b.w.length-a.w.length||b.w.length/b.n-a.w.length/a.n).slice(0,5):[], tn=top.reduce((n,x)=>n+x.w.length,0), ot=l.filter(x=>x.s.length&&!top.includes(x)), only=aw.size===1&&aw.has('w'), sel=l.filter(x=>x.s.length);
   const chip=b=>{ const x=blankState[b.bid]; return `<span class="wd ${st(b)}">${escHtml(b.v)} <small>${x.ok}/${x.reps}</small></span>`; }, q=(x,r)=>`<div class="an"><div class="at"><button onclick="reRead('${x.it.id}')">${escHtml(x.it.q)}</button>${r?`<span>${x.n}語中 <b>${x.w.length}</b></span>`:''}</div><div class="aw">${x.s.map(chip).join('')}</div></div>`;
