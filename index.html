@@ -152,6 +152,7 @@
   .kpp{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;}.kpp button:last-child{grid-column:1/4;}.kpw{margin:10px 2px;font-size:14px;line-height:1.6;color:#b9c4d6;}.kpw b{color:var(--ink);}.kpb{margin-top:10px;padding-left:12px;padding-right:12px;}.kpb svg#kpg{display:block;width:100%;cursor:pointer;touch-action:manipulation;}#kpg text{font-size:12px;fill:var(--sub);}
   .kpo{display:grid;gap:8px;margin:10px 0;}.kpo label{display:flex;align-items:center;gap:12px;font-weight:700;}.kpo span{width:20px;}.kpo select{flex:1;min-width:0;min-height:48px;border-radius:12px;background:var(--card2);color:var(--ink);border:1px solid var(--line);font-size:16px;font-family:inherit;padding:0 12px;}
   .kps{border-top:1px solid #56627a;margin-top:12px;padding-top:12px;}.kps>b{font-size:16px;}.kps .sb{margin-top:10px;}.kps p{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--sub);}.kpt{padding-top:2px;padding-bottom:2px;margin-top:0;}.kpt button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;cursor:pointer;font-size:14px;line-height:1.45;}.kpt button+button{border-top:1px solid #56627a;}.kpt button:focus-visible{outline:2px solid var(--accent);}.kpt b{flex:none;width:24px;height:24px;border-radius:50%;background:#e8edf6;color:#12151c;text-align:center;line-height:24px;font-size:13px;}.kpt span:nth-child(2){flex:1;min-width:0;}
+  .vh summary{min-height:44px;display:flex;align-items:center;color:#8fc3ff;font-size:14px;font-weight:700;cursor:pointer;}.vh p{display:flex;gap:12px;margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--sub);}.vh b{flex:none;width:30px;color:var(--ink);}
   .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0 4px;font-size:14px;}.tot>b{color:var(--sub);}.tn{display:flex;gap:20px;margin:4px 0 8px;}.tn span{color:var(--sub);}.tn b{font-size:22px;color:var(--ink);margin-right:3px;}.tot small{display:block;margin-top:6px;color:var(--sub);font-size:13px;}.tot .bar{height:6px;}
   .td{padding:16px;}.td .chead{margin-bottom:4px;}.td .chead span{font-size:13px;color:var(--sub);}.tdr{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;margin:8px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);text-align:left;font-family:inherit;}.tdr.now{border-color:var(--accent);}.tdr .mid{flex:1;min-width:0;display:block;}.tdr b{display:block;font-size:15px;line-height:1.4;}.tdr small{display:block;font-size:13px;color:var(--sub);margin:2px 0 6px;}.tdr .bar{display:block;height:6px;}.tdr .ck{flex:none;color:var(--sub);}.tdr.now .ck{color:var(--accent);}.nx{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
@@ -1051,7 +1052,7 @@ function renderHome(){
         <div class="tiles">${tile('fire','連続',curStreak(stats)+'日','#ffb35c')}${tile('target','今日',(quest?quest.n:0)+'語','#7be0a6')}${tile('again','復習の残り',due+'語','#8fc3ff')}${tile('clock','学習',(d=>minText(d.m,d.s))(logDay(dayKey())),'#d0b3ff')}</div></div></div>
     ${ITEMS.length?`${todayCard()}`
     :`<div class="sumbox"><b>この科目にはまだ問題がありません</b><p class="hint" style="margin-bottom:0">「教材」のページで書籍を登録すると、今日解く論点が出ます。</p><button class="btn" onclick="go('shelf')">教材を登録する</button></div>`}
-    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン 5.9</p>`;
+    <p class="note">教材と学習記録は、この端末の中だけに保存されます。<br>バージョン ${VERS[0][0]}</p>`;
   setDock(`${ITEMS.length&&szOpen?sizeSeg():''}<div class="drow">${ITEMS.length?`<button class="sq szb ${szOpen?'on':''}" aria-expanded="${szOpen}" aria-label="1ゲームの語数を変える" onclick="szOpen=!szOpen;renderHome()"><b>${gameSize()}語</b>${settings.sizeSel?'固定':'自動'}${icon(szOpen?'down':'up')}</button>`:''}<button class="big" ${ITEMS.length?'':'disabled'} onclick="startSession()">${icon('play')}<span>${step&&step.type==='done'?'先へ進む':'学習スタート'}<br><small class="nx">${!step?'問題がありません':step.type==='done'?'今日の分は終わりました':(browseList(step.picks,step.type).length?'閲覧モードから':picksN(step.picks)+'語')+' ・ '+escHtml(step.label)}</small></span></button></div>`);
 }
 const segC=(l,opts)=>`${l?`<div class="seg-lbl">${l}</div>`:''}<div class="seg">${opts.map(([t,on,act,st,as])=>`<button class="${on?'on':as?'as':''}" aria-pressed="${!!on}" ${st?`style="${st}"`:''} onclick="${act}">${t}</button>`).join('')}</div>`;
@@ -1096,9 +1097,12 @@ function wheels(){ const c=Math.round(cutH()*60); [['#whH',Math.floor(c/60)],['#
 const cutPick=()=>$('#whH').v+$('#whM').v/60;
 function cutBtn(){ const b=$('#whB'), m=$('#whM'); if(!b||$('#whH').v===undefined||m.v===undefined) return; const h=cutPick(), same=hhmm(h)===hhmm(cutH()); b.disabled=same; b.innerHTML=same?`今は<br>${hhmm(h)}`:`${hhmm(h)}<br>に変える`; }
 function saveCut(){ const h=cutPick(); setDayCut(h); refresh(); toast(`1日の境目を${hhmm(h)}にしました`); }
+// ===== バージョン情報：先頭が今の版。ホームの下の番号もここから出す =====
+const VERS=[['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
+const verCard=()=>`${secC('バージョン情報')}<div class="sumbox" style="margin-top:0">${row('今のバージョン',VERS[0][0])}${row('更新日',VERS[0][1])}<details class="vh"><summary>最近の変更を見る</summary>${VERS.map(([v,,t])=>`<p><b>${v}</b><span>${t}</span></p>`).join('')}</details></div>`;
 function drawSettings(){
   if(scope==='all'){
-    app.innerHTML=`${tgBar()}${secC('目標')}${goalMenu()}${secC('バックアップ')}${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}
+    app.innerHTML=`${tgBar()}${secC('目標')}${goalMenu()}${secC('バックアップ')}${menuC('save','バックアップ','教材と記録の保存、元に戻す',"view='data';render()")}${verCard()}
       ${secC('1日の境目')}<div class="whs"><div class="whl" id="whH" data-n="24" role="listbox" aria-label="時" tabindex="0"></div><b>:</b><div class="whl" id="whM" data-n="60" role="listbox" aria-label="分" tabindex="0"></div><button class="whb" id="whB" onclick="saveCut()"></button></div>
       <p class="hint" style="margin:8px 0 0">${cutH()?`${hhmm(cutH())}より前に解いた分は、前の日の分になります。`:'夜中の0時に日付が変わります。'}今日の目標・復習・連続日数・学習ログ・記録表のすべてに効きます。${dayCut[dayCut.length-1][0]>Date.now()?`<b>${fmtClock(dayCut[dayCut.length-1][0])}から切り替わります。</b>`:''}変える前の記録の日付は動きません。</p>
       ${secC('全科目の共通設定','「共通に合わせる」科目すべてに効きます。科目ごとに変えたい時は、上の「設定する対象」で科目を選びます。')}${subjects.filter(x=>rawGet(x.id,'settings',{}).own).map(x=>`<div class="ownb"><span><b>${escHtml(x.title)}</b>は「この科目だけ変える」になっているため、ここの変更が届きません。</span><button onclick="unOwn('${x.id}')">共通に合わせる</button></div>`).join('')}${commonCtl(common)}`;
@@ -1107,7 +1111,7 @@ function drawSettings(){
   app.innerHTML=`${tgBar()}${secC(escHtml(x.title)+'の目標')}${goalMenu()}${secC(escHtml(x.title)+'の問題')}
     ${ITEMS.length?menuC('target','論点ごとの重要度','A・B・Cを自分で変える',"view='imps';render()")+menuC('pen','穴埋め箇所を編集','空欄を増やす・減らす・長さを変える','openEditPicker()'):''}
     ${menuC('books','科目名と見出し色','名前の変更、科目の削除',`editSubject(event,'${x.id}')`)}
-    ${menuC('save','バックアップ','全科目の教材と記録の保存、元に戻す',"view='data';render()")}
+    ${menuC('save','バックアップ','全科目の教材と記録の保存、元に戻す',"view='data';render()")}${verCard()}
     ${secC(escHtml(x.title)+'の学習設定')}${segC('',[['全科目の共通に合わせる',!own,'setOwn(false)'],['この科目だけ変える',own,'setOwn(true)']])}
     ${own?commonCtl(settings):`<div class="sumbox" style="margin-top:12px"><b>今の設定</b><p class="hint" style="margin:6px 0 0">${sumText(settings)}</p></div>${menuC('gear','共通設定を変える','対象を「全体」に切り替えます',"openSet('settings','all')")}`}`; }
 const WD='日月火水木金土', beforeT=n=>n?`${n}日前`:'当日';
