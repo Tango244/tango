@@ -156,6 +156,7 @@
   .lb{display:flex;gap:3px;margin-top:12px;}.lb div{flex:none;min-width:0;font-size:12px;line-height:1.45;white-space:nowrap;color:var(--sub);}.lb b,.lb strong{display:block;}.lb strong,.zl strong{font-size:14px;color:var(--ink);letter-spacing:-.02em;}.lb strong svg.ic,.zl strong svg.ic{width:14px;height:14px;stroke-width:3;color:#4fd08a;vertical-align:-2px;margin-left:1px;}
   .zr{display:flex;align-items:flex-end;gap:10px;height:42px;}.zx{flex:none;}.zx svg{display:block;}.zb{position:relative;border-radius:0 0 0 6px;overflow:hidden;}.zl{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:12px;color:var(--sub);}.zl strong{font-size:15px;}
   .cr{position:relative;height:0;z-index:1;}.cr span{position:absolute;top:4px;display:flex;align-items:center;gap:3px;font-size:12px;line-height:13px;font-weight:700;color:var(--sub);}.crn{flex:none;}.crn path{fill:none;stroke:#8c96aa;}.on>.crn path{fill:#ffc94d;stroke:#ffc94d;}.cr .on{color:#ffd87a;}.sn{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:13px;color:#ffd87a;white-space:nowrap;letter-spacing:-.02em;}.sn b{color:#ffe7ad;}.sn>span{margin-left:auto;color:var(--sub);}
+  #bottom .drow.rdr{margin-top:0;}#bottom .bra .slim.qt{flex:none;width:60px;flex-direction:column;gap:1px;padding:4px 2px;font-size:12px;}.bra .slim{white-space:nowrap;}
   .brv.cur{outline:2px solid #fff;outline-offset:2px;}
   .kd{display:flex;align-items:center;gap:8px;}.kd svg{flex:none;}.kn{font-size:17px;line-height:1.4;}.hrw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;}.hrw:first-child{border-top:0;padding-top:0;}.hrw .mid{flex:1;}.hrw .rt{text-align:right;font-size:18px;}
   .tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0 4px;font-size:14px;}.tot>b{color:var(--sub);}.tn{display:flex;gap:20px;margin:4px 0 8px;}.tn span{color:var(--sub);}.tn b{font-size:22px;color:var(--ink);margin-right:3px;}.tot small{display:block;margin-top:6px;color:var(--sub);font-size:13px;}.tot .bar{height:6px;}
@@ -1114,7 +1115,7 @@ const cutPick=()=>$('#whH').v+$('#whM').v/60;
 function cutBtn(){ const b=$('#whB'), m=$('#whM'); if(!b||$('#whH').v===undefined||m.v===undefined) return; const h=cutPick(), same=hhmm(h)===hhmm(cutH()); b.disabled=same; b.innerHTML=same?`今は<br>${hhmm(h)}`:`${hhmm(h)}<br>に変える`; }
 function saveCut(){ const h=cutPick(); setDayCut(h); refresh(); toast(`1日の境目を${hhmm(h)}にしました`); }
 // ===== バージョン情報：先頭が今の版。ホームの下の番号もここから出す =====
-const VERS=[['6.3','2027/1/2','閲覧モードと確認モードに「前の語」「次の語」を追加'],['6.2','2027/1/2','苦手克服や復習で、今回は聞かない語を緑の文字で表示'],['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
+const VERS=[['6.4','2027/1/2','閲覧・確認モードのボタンの並びを変更。一時停止を真ん中に'],['6.3','2027/1/2','閲覧モードと確認モードに「前の語」「次の語」を追加'],['6.2','2027/1/2','苦手克服や復習で、今回は聞かない語を緑の文字で表示'],['6.1','2027/1/2','今日の目標を苦手克服・新規論点・復習の3つに変更。ごほうびスロットを約50語ごとに変更'],['6.0','2027/1/2','設定画面にバージョン情報を追加'],['5.9','2027/1/2','「穴」を「語」に変更。科目の一覧に今日の論点と復習の数を表示'],['5.8','2027/1/2','グラフを「記録」のタブに移動。復習の数え方を統一'],['5.7','2027/1/2','論点ごとのグラフを追加'],['5.6','2027/1/2','苦手克服モード、得意・苦手の認定、習熟度、回答抽出を追加。閲覧・確認モードを縦スクロールに変更']];
 const verCard=()=>`${secC('バージョン情報')}<div class="sumbox" style="margin-top:0">${row('今のバージョン',VERS[0][0])}${row('更新日',VERS[0][1])}<details class="vh"><summary>最近の変更を見る</summary>${VERS.map(([v,,t])=>`<p><b>${v}</b><span>${t}</span></p>`).join('')}</details></div>`;
 function drawSettings(){
   if(scope==='all'){
@@ -1241,7 +1242,7 @@ function readWord(d){ const l=[...document.querySelectorAll('.brv')], top=$('.br
   if(c>=0) n=c+d; else { const k=l.findIndex(e=>e.getBoundingClientRect().bottom>top); n=k<0?(d>0?l.length:l.length-1):d>0?k:k-1; }
   if(n<0) return glideTo(0); if(n>=l.length) return glideTo(1e9); // 端まで来たら、いちばん上か、いちばん下のボタンへ
   readMark(l[n].dataset.bid); glideTo(window.scrollY+l[n].getBoundingClientRect().top-top-(end-top)*.3); }
-const readDock=(c,f,rest)=>{ readCur=null; readMoved=false; setDock(`<div class="drow bra"><button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div><div class="drow cardrow">${rest}${slim('一時停止','pauseGame()',false,'pause')}${slim('前の語','readWord(-1)',false,'left')}${slim('次の語','readWord(1)',false,'right')}</div>`); };
+const readDock=(c,f,rest)=>{ readCur=null; readMoved=false; setDock(`<div class="drow cardrow rdr">${slim('前の語','readWord(-1)',false,'left')}${slim('一時停止','pauseGame()',false,'pause')}${slim('次の語','readWord(1)',false,'right')}</div><div class="drow bra">${rest}<button class="slim all ${c}" onclick="${f}(false)">${icon('eye')}全てを閲覧</button><button class="slim" onclick="${f}(true)">${icon('eyeoff')}全てを隠す</button></div>`); };
 function renderConfirm(){ const n=cfm.list.length;
   app.innerHTML=`<div class="brb cf"><span><b>確認モード</b><small>まちがえた問題だけ ・ <i id="rdn">${cfm.i+1}</i> / ${n}問</small></span><button onclick="cfSkip()">確認を終える${icon('right')}</button></div>
     <p class="hint" style="margin:0 0 4px">紫はまちがえた語、緑の文字は正解した語と、今回は出ていない語です。紫の所をタップすると、頭文字だけにできます。</p>
@@ -1266,7 +1267,7 @@ function renderBrowse(){ const n=brw.list.length, rr=!brw.go;
     <p class="hint" style="margin:0 0 4px">${brw.only?'枠の付いた語をタップすると、頭文字だけにできます。緑の文字だけの語は、今回の対象ではない語です。':'緑の所をタップすると、頭文字だけにできます。'}</p>
     ${readCards(brw.list.map(it=>{ const c=it.blanks.filter(b=>brOn(b.bid)).length; return [it,rr?`${c}語`:brw.only?`続けてミス ${c}語`:'Lv.1',it.parts.map(p=>p.t==='text'?escHtml(p.v):!brOn(p.bid)?`<span class="okw">${escHtml(p.v)}</span>`:readHole(p,'','brTap')).join(''),`${it.blanks.length}語`]; }))}
     ${rr?big('論点の記録に戻る','brBack()','','left'):big('問題を始める','brEnd()','','play')}`;
-  readDock('','brAll',rr?'':slim('終了','brQuit()',false,'close')); readDraw(brw.hid); readGo(brw.i); if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:brw.list[brw.i].id}); }
+  readDock('','brAll',rr?'':`<button class="slim qt" onclick="brQuit()">${icon('close')}終了</button>`); readDraw(brw.hid); readGo(brw.i); if(brw.kid) LS.set('brpos',{...brPos(),[brw.kid]:brw.list[brw.i].id}); }
 function brBack(){ brw=null; view='rec'; render(); window.scrollTo(0,recPos2); }
 function brTap(bid){ readMark(bid); if(!brw.hid.delete(bid)) brw.hid.add(bid); readDraw(brw.hid); }
 function brAll(h){ brw.hid=new Set(h?brw.list.flatMap(it=>it.blanks.map(b=>b.bid)).filter(brOn):[]); readDraw(brw.hid); }
